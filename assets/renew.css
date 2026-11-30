@@ -101,7 +101,7 @@ body { font-family: var(--font-sans); font-size: 15.5px; line-height: 1.9; lette
 
 /* 見出しは文節で折り返す（「い」だけが次の行に落ちないように） */
 .nx-lp-hero__title, .nx-section-title, .nx-cta-band__title, .nx-info-card__title, .nx-step__title,
-.nx-faq-item__q, .nx-pricing__heading, .nx-related-card__title, .nx-contact-card__title { word-break: auto-phrase; text-wrap: balance; }
+.nx-faq-item__q, .nx-pricing__heading, .nx-related-card__title, .nx-contact-card__title { word-break: auto-phrase; text-wrap: balance; overflow-wrap: anywhere; }
 .nx-lead, .nx-lp-hero__lead, .nx-quote p { text-wrap: pretty; }
 
 .nx-nowrap { white-space: nowrap; }
