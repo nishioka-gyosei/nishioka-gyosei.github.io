@@ -1392,6 +1392,8 @@ body.drawer-open .dx .edit-preview { display: none; }
 .inv-page .d-subject { margin-top: 3mm; font-size: 10pt; display: flex; gap: 3mm; padding-left: 1mm; }
 .inv-page .d-subject .k { flex: 0 0 auto; color: #333; }
 .inv-page .d-lead { margin: 3.5mm 0 0; font-size: 10pt; padding-left: 1mm; }
+.inv-page .d-pay { margin: 2.2mm 0 0; padding: 1.6mm 2.6mm 1.6mm 3mm; border: .3mm solid #333; border-left: 1.4mm solid #222; background: #f2f3f5; font-size: 10pt; line-height: 1.55; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.inv-page .d-pay .em { font-size: 11pt; text-decoration: underline; text-decoration-thickness: .35mm; text-underline-offset: .9mm; }
 .inv-page .d-firm { font-size: 11.5pt; font-weight: 600; margin-top: 1.2mm; letter-spacing: .03em; }
 .inv-page .d-rep { font-size: 10pt; }
 .inv-page .d-from .d-small { font-size: 8.3pt; color: #222; }
@@ -2182,6 +2184,7 @@ body.drawer-open .dx .edit-preview { display: none; }
           <div class="field span-4"><label>口座名義</label><input type="text" data-dset="acctName"></div>
           <div class="field span-4"><label>口座名義（カナ・空欄なら非表示）</label><input type="text" data-dset="acctKana" placeholder="例：ﾆｼｵｶｷﾞｮｳｾｲｼｮｼｼﾞﾑｼｮ ..."></div>
           <div class="field span-4"><label>振込先の下に添える一文（空欄なら非表示）</label><input type="text" data-dset="bankNote"></div>
+          <div class="field span-4"><label>請求書の「お振込みのお願い」（ご請求の文のすぐ下に表示・空欄なら非表示）</label><input type="text" data-dset="payWithin"></div>
         </div>
       </div>
 
@@ -12589,6 +12592,7 @@ const DEFAULT_SETTINGS = {
   acctName: NEW_ACCT_NAME,
   acctKana: '',
   bankNote: '',
+  payWithin: '請求日から2週間以内に、下記の口座へお振り込みくださいますようお願いいたします。',
   noPrefix: 'R8-',
   noSeq: 1,
   autoYearPrefix: true,
@@ -13985,7 +13989,7 @@ function buildPage(d, type, opt) {
     inner = head +
       `<div class="d-parties"><div class="d-to">${toName}${toAddr}` +
       (d.subject ? `<div class="d-subject"><span class="k">件名</span><span>${esc(d.subject)}</span></div>` : '') +
-      `<p class="d-lead">${M.lead}</p></div><div class="d-from">${issuerHtml(opt)}</div></div>` +
+      `<p class="d-lead">${M.lead}</p>${isInv && settings.payWithin ? `<p class="d-pay">${esc(settings.payWithin).replace(/([0-9０-９一二三四五六七八九十]+(?:週間|日|か月|ヶ月|カ月)以内)/, '<span class="em">$1</span>')}</p>` : ''}</div><div class="d-from">${issuerHtml(opt)}</div></div>` +
       `<div class="d-amount"><span class="lbl">${isEst ? 'お見積金額' : 'ご請求金額'}</span><span class="val">¥${fmtInt(t.grand)}<small>（税込）</small></span></div>` +
       (subs.length ? `<div class="d-sub">${subs.map(x => `<span>${x}</span>`).join('')}</div>` : '') +
       `<div class="d-sec">報酬明細</div>${linesTable(d.fees, 'fee', t, { pad: 4 })}` +
