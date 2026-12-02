@@ -266,7 +266,7 @@
 :root {
   --ink: #14171F; --ink-soft: #2A2D38; --paper: #F5F2EB; --paper-2: #FFFDF7; --cream: #EDE8DC;
   --crimson: #A8252B; --crimson-dark: #7A1A20; --gold: #B8934A; --gold-light: #D4B876;
-  --hairline: #D4CDBB; --hairline-soft: #E5DFCE; --muted: #6B6657; --line-green: #06C755;
+  --hairline: #D4CDBB; --hairline-soft: #E5DFCE; --muted: #6B6657; --line-green: #048639;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Noto Sans JP', system-ui, sans-serif; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.85; }
@@ -282,7 +282,7 @@ a { color: inherit; text-decoration: none; }
 .brand-en { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 11px; color: var(--muted); }
 .brand-tag { display: none; font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.3em; text-transform: uppercase; }
 .line-btn { background: var(--line-green); color: white; padding: 10px 16px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; }
-.line-btn:hover { background: #04a649; }
+.line-btn:hover { background: #036b2e; }
 @media (min-width: 640px) { .brand-name { font-size: 24px; } .brand-tag { display: inline-block; margin-left: 8px; } .badge-shield { width: 48px; height: 48px; } }
 
 .breadcrumb { max-width: 880px; margin: 0 auto; padding: 16px 20px 0; font-size: 12px; color: var(--muted); }
@@ -365,6 +365,7 @@ a { color: inherit; text-decoration: none; }
 .episode-card { margin: 20px 0; padding: 20px 22px 18px; background: linear-gradient(135deg, #FFFDF7 0%, #F5F2EB 100%); border: 1px solid var(--gold); position: relative; }
 .episode-card::before { content: 'CASE'; position: absolute; top: -10px; left: 20px; padding: 3px 12px; background: var(--crimson); color: var(--paper); font-family: 'Bodoni Moda', serif; font-size: 10px; letter-spacing: 0.3em; }
 .episode-card h4 { font-family: 'Shippori Mincho B1', serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.article-body .episode-card h3 { font-family: 'Shippori Mincho B1', serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 10px; margin: 0 0 10px; padding-left: 0; border-left: 0; font-weight: 700; }
 .episode-card p { margin: 8px 0; font-size: 14px; line-height: 1.9; }
 
 .monologue { margin: 32px 0; padding: 24px 28px; background: var(--paper-2); border-left: 4px solid var(--ink); position: relative; font-family: 'Shippori Mincho B1', serif; }
@@ -409,7 +410,7 @@ a { color: inherit; text-decoration: none; }
 .end-cta-btn-primary { background: var(--crimson); color: white; }
 .end-cta-btn-primary:hover { background: var(--crimson-dark); }
 .end-cta-btn-line { background: var(--line-green); color: white; }
-.end-cta-btn-line:hover { background: #04a649; }
+.end-cta-btn-line:hover { background: #036b2e; }
 .end-cta-btn-ghost { background: transparent; color: var(--gold-light); border: 1px solid var(--gold); }
 .end-cta-btn-ghost:hover { background: rgba(184,147,74,0.1); }
 
@@ -463,7 +464,7 @@ aside.nk-judge p.nk-judge__title{margin:0 0 8px;padding:0;border:0;font-family:'
 aside.nk-judge p.nk-judge__desc{margin:0 0 16px;padding:0;font-size:14px;color:#D9D3C5;background:none}
 aside.nk-judge .nk-judge__btns{display:flex;flex-wrap:wrap;gap:10px}
 aside.nk-judge a.nk-judge__line,aside.nk-judge a.nk-judge__more{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px;line-height:1.4}
-aside.nk-judge a.nk-judge__line{background:#06C755;color:#fff}
+aside.nk-judge a.nk-judge__line{background:#048639;color:#fff}
 aside.nk-judge a.nk-judge__more{background:transparent;color:#D4B876;border:1px solid #D4B876}
 aside.nk-judge a:hover{opacity:.9}
 aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
@@ -666,7 +667,7 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
 <h2>4. 現地確認で「不合格」になるよくあるパターン</h2>
 
 <div class="episode-card">
-  <h4>パターン①：図面の数値と実態が一致しない</h4>
+  <h3>パターン①：図面の数値と実態が一致しない</h3>
   <table style="margin:12px 0 0;">
     <thead><tr><th>図面の記載</th><th>実態（現地確認時）</th><th>結果</th></tr></thead>
     <tbody>
@@ -680,7 +681,7 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
 </div>
 
 <div class="episode-card">
-  <h4>パターン②：不動産業者提供の図面をそのまま使った</h4>
+  <h3>パターン②：不動産業者提供の図面をそのまま使った</h3>
   <p>申請者の方が不動産業者から「申請用の図面」を受け取ってそのまま提出しようとするケースがあります。実務上、これはほぼ毎回問題になります。</p>
   <ul style="margin:10px 0 0 20px;">
     <li>寸法が外法（壁の外側から外側）で記載されており、実際の客室面積より大きく見える</li>
@@ -691,7 +692,7 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
 </div>
 
 <div class="episode-card">
-  <h4>パターン③：内装工事後に設備を変更した</h4>
+  <h3>パターン③：内装工事後に設備を変更した</h3>
   <p>申請後に「もう少し照明を暗くしたい」「ボックス席を個室風にしたい」という理由で設備を変更するケースがあります。許可取得前の変更は、必ず申請書類・図面と照合してください。</p>
 </div>
 

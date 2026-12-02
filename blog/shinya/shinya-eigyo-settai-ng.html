@@ -260,7 +260,7 @@
 :root{
   --ink:#14171F; --paper:#F5F2EB; --paper-2:#FFFDF7; --cream:#EDE8DC;
   --crimson:#A8252B; --gold:#B8934A; --gold-light:#D4B876;
-  --hairline:#D4CDBB; --muted:#6B6657; --line-green:#06C755; --leaf:#3f6b3a;
+  --hairline:#D4CDBB; --muted:#6B6657; --line-green:#048639; --leaf:#3f6b3a;
   --ng-bg:#FBEDED; --ng-line:#C9433F; --ok-bg:#EDF4EC; --ok-line:#4F8049;
   --font-min:'Shippori Mincho B1','Yu Mincho',serif;
   --font-sans:'Noto Sans JP',system-ui,sans-serif;
@@ -326,6 +326,7 @@ p strong{color:var(--ink); font-weight:700; background:linear-gradient(transpare
 .split{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:24px 0;}
 .split__card{border:1px solid var(--hairline); border-radius:10px; padding:20px 20px; background:var(--paper-2);}
 .split__card h4{font-family:var(--font-min); font-size:15px; color:var(--ink); margin-bottom:8px;}
+.split__card h3 { font-family:var(--font-min); font-size:15px; color:var(--ink); margin-bottom:8px; margin: 0 0 8px; padding-left: 0; border-left: 0; font-weight: 700; }
 .split__card p{font-size:13.5px; color:#444; margin:0; line-height:1.8;}
 .split__card .tag{display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#2d4f7c; border-radius:3px; padding:2px 9px; margin-bottom:10px;}
 .split__card.kyoka .tag{background:var(--crimson);}
@@ -392,7 +393,7 @@ p strong{color:var(--ink); font-weight:700; background:linear-gradient(transpare
 .foot__back{display:inline-flex; align-items:center; gap:7px; margin-top:24px; padding:11px 24px; border:1px solid var(--gold); border-radius:99px; color:var(--gold-light); font-size:12px; letter-spacing:.08em; transition:all .2s ease;}
 .foot__back:hover{background:var(--gold); color:var(--ink);}
 
-.fab{position:fixed; right:20px; bottom:20px; z-index:200; background:var(--line-green); color:#fff; font-weight:700; font-size:13px; padding:13px 19px; border-radius:99px; box-shadow:0 12px 30px rgba(6,199,85,.4); display:inline-flex; align-items:center; gap:7px; transition:all .2s ease;}
+.fab{position:fixed; right:20px; bottom:20px; z-index:200; background:var(--line-green); color:#fff; font-weight:700; font-size:13px; padding:13px 19px; border-radius:99px; box-shadow:0 12px 30px rgba(4,134,57,.35); display:inline-flex; align-items:center; gap:7px; transition:all .2s ease;}
 .fab:hover{transform:translateY(-2px);}
 
 @media(max-width:560px){
@@ -423,7 +424,7 @@ aside.nk-judge p.nk-judge__title{margin:0 0 8px;padding:0;border:0;font-family:'
 aside.nk-judge p.nk-judge__desc{margin:0 0 16px;padding:0;font-size:14px;color:#D9D3C5;background:none}
 aside.nk-judge .nk-judge__btns{display:flex;flex-wrap:wrap;gap:10px}
 aside.nk-judge a.nk-judge__line,aside.nk-judge a.nk-judge__more{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px;line-height:1.4}
-aside.nk-judge a.nk-judge__line{background:#06C755;color:#fff}
+aside.nk-judge a.nk-judge__line{background:#048639;color:#fff}
 aside.nk-judge a.nk-judge__more{background:transparent;color:#D4B876;border:1px solid #D4B876}
 aside.nk-judge a:hover{opacity:.9}
 aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
@@ -431,6 +432,10 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
 </style>
 <!-- /seo:judge-card-css -->
 <link rel="stylesheet" href="../../assets/renew-blog.css">
+<style id="a11y-contrast">
+/* 文字と背景の色の差を4.5:1以上に */
+.judge-item__head .no { color: #86621f !important; }
+</style>
 </head>
 <body>
 
@@ -499,12 +504,12 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
   <div class="split">
     <div class="split__card kyoka">
       <span class="tag">許可</span>
-      <h4>接待をしたい</h4>
+      <h3>接待をしたい</h3>
       <p>風俗営業の許可が必要。ただし深夜0時以降は営業できない。</p>
     </div>
     <div class="split__card">
       <span class="tag">届出</span>
-      <h4>深夜に営業したい</h4>
+      <h3>深夜に営業したい</h3>
       <p>深夜営業の届出でOK。ただし接待は一切できない。</p>
     </div>
   </div>

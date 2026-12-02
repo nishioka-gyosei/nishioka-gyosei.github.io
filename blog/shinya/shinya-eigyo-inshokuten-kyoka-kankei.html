@@ -247,7 +247,7 @@
 :root{
   --ink:#14171F; --paper:#F5F2EB; --paper-2:#FFFDF7; --cream:#EDE8DC;
   --crimson:#A8252B; --gold:#B8934A; --gold-light:#D4B876;
-  --hairline:#D4CDBB; --muted:#6B6657; --line-green:#06C755; --leaf:#3f6b3a;
+  --hairline:#D4CDBB; --muted:#6B6657; --line-green:#048639; --leaf:#3f6b3a;
   --shinya:#2d4f7c;
   --font-min:'Shippori Mincho B1','Yu Mincho',serif;
   --font-sans:'Noto Sans JP',system-ui,sans-serif;
@@ -319,6 +319,7 @@ p strong{color:var(--ink); font-weight:700; background:linear-gradient(transpare
 .duo-card.hoken .tag{background:var(--leaf);}
 .duo-card.keisatsu .tag{background:var(--shinya);}
 .duo-card h4{font-family:var(--font-min); font-size:15.5px; color:var(--ink); margin-bottom:8px;}
+.duo-card h3 { font-family:var(--font-min); font-size:15.5px; color:var(--ink); margin-bottom:8px; margin: 0 0 8px; padding-left: 0; border-left: 0; font-weight: 700; }
 .duo-card p{font-size:13.5px; color:#444; margin:0; line-height:1.8;}
 
 /* 取り違えカード */
@@ -378,7 +379,7 @@ p strong{color:var(--ink); font-weight:700; background:linear-gradient(transpare
 .foot__back{display:inline-flex; align-items:center; gap:7px; margin-top:24px; padding:11px 24px; border:1px solid var(--gold); border-radius:99px; color:var(--gold-light); font-size:12px; letter-spacing:.08em; transition:all .2s ease;}
 .foot__back:hover{background:var(--gold); color:var(--ink);}
 
-.fab{position:fixed; right:20px; bottom:20px; z-index:200; background:var(--line-green); color:#fff; font-weight:700; font-size:13px; padding:13px 19px; border-radius:99px; box-shadow:0 12px 30px rgba(6,199,85,.4); display:inline-flex; align-items:center; gap:7px; transition:all .2s ease;}
+.fab{position:fixed; right:20px; bottom:20px; z-index:200; background:var(--line-green); color:#fff; font-weight:700; font-size:13px; padding:13px 19px; border-radius:99px; box-shadow:0 12px 30px rgba(4,134,57,.35); display:inline-flex; align-items:center; gap:7px; transition:all .2s ease;}
 .fab:hover{transform:translateY(-2px);}
 
 @media(max-width:560px){
@@ -409,7 +410,7 @@ aside.nk-judge p.nk-judge__title{margin:0 0 8px;padding:0;border:0;font-family:'
 aside.nk-judge p.nk-judge__desc{margin:0 0 16px;padding:0;font-size:14px;color:#D9D3C5;background:none}
 aside.nk-judge .nk-judge__btns{display:flex;flex-wrap:wrap;gap:10px}
 aside.nk-judge a.nk-judge__line,aside.nk-judge a.nk-judge__more{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px;line-height:1.4}
-aside.nk-judge a.nk-judge__line{background:#06C755;color:#fff}
+aside.nk-judge a.nk-judge__line{background:#048639;color:#fff}
 aside.nk-judge a.nk-judge__more{background:transparent;color:#D4B876;border:1px solid #D4B876}
 aside.nk-judge a:hover{opacity:.9}
 aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
@@ -495,12 +496,12 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
   <div class="duo">
     <div class="duo-card hoken">
       <span class="tag">保健所</span>
-      <h4>飲食店営業許可＝「食の安全」</h4>
+      <h3>飲食店営業許可＝「食の安全」</h3>
       <p>食品衛生法にもとづく許可。<b>衛生的な設備と管理体制があるか</b>をチェック。シンク・手洗い・冷蔵設備といった厨房まわりの基準や、食品衛生責任者の設置が中心。お酒や深夜営業の有無に関係なく、<b>飲食店なら必ず必要な土台の許可</b>。</p>
     </div>
     <div class="duo-card keisatsu">
       <span class="tag">警察</span>
-      <h4>深夜営業届＝「深夜の風俗環境」</h4>
+      <h3>深夜営業届＝「深夜の風俗環境」</h3>
       <p>風営法にもとづく届出。深夜0時以降に酒類を提供する営業は地域の風俗環境に影響しうるため、<b>どこで・どんな構造の店が・どんな営業をするのか</b>を届け出る。場所（用途地域）や客室の構造・照明が中心で、見ているのは衛生ではなく<b>環境と秩序</b>。</p>
     </div>
   </div>

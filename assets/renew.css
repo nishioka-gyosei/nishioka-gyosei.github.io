@@ -70,8 +70,8 @@ body { font-family: var(--font-sans); font-size: 15.5px; line-height: 1.9; lette
 .nx-btn { border-radius: 4px; font-size: 15px; letter-spacing: 0.03em; }
 .nx-btn--primary { background: var(--ai); border-color: var(--ai); color: #fff; }
 .nx-btn--primary:hover { background: var(--ai-2); transform: none; }
-.nx-btn--line, .nx-btn--primary[href*="lin.ee"] { background: #06c755; border-color: #06c755; color: #fff; }
-.nx-btn--line:hover, .nx-btn--primary[href*="lin.ee"]:hover { background: #05b04b; border-color: #05b04b; color: #fff; }
+.nx-btn--line, .nx-btn--primary[href*="lin.ee"] { background: #048639; border-color: #048639; color: #fff; }
+.nx-btn--line:hover, .nx-btn--primary[href*="lin.ee"]:hover { background: #036b2e; border-color: #036b2e; color: #fff; }
 
 /* ---------- 最初の画面：左に見出し、右に数字の札 ---------- */
 .nx-lp-hero { min-height: 0; background: #fff; padding: 112px 24px 64px; border-bottom: 1px solid var(--line); }
