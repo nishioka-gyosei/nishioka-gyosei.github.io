@@ -247,7 +247,7 @@
 :root{
   --ink:#14171F; --paper:#F5F2EB; --paper-2:#FFFDF7; --cream:#EDE8DC;
   --crimson:#A8252B; --gold:#B8934A; --gold-light:#D4B876;
-  --hairline:#D4CDBB; --muted:#6B6657; --line-green:#06C755; --leaf:#3f6b3a;
+  --hairline:#D4CDBB; --muted:#6B6657; --line-green:#048639; --leaf:#3f6b3a;
   --ng-bg:#FBEDED; --ng-line:#C9433F;
   --font-min:'Shippori Mincho B1','Yu Mincho',serif;
   --font-sans:'Noto Sans JP',system-ui,sans-serif;
@@ -326,6 +326,7 @@ p strong{color:var(--ink); font-weight:700; background:linear-gradient(transpare
 @media(max-width:520px){ .kondou .vs{grid-template-columns:1fr;} }
 .kondou .vs > div{background:rgba(255,255,255,.07); border-radius:8px; padding:14px 16px;}
 .kondou .vs h4{font-family:var(--font-min); font-size:14px; color:var(--gold-light); margin-bottom:6px;}
+.kondou .vs .vs__h { font-family:var(--font-min); font-size:14px; color:var(--gold-light); margin-bottom:6px; margin: 0 0 6px; padding-left: 0; border-left: 0; font-weight: 700; }
 .kondou .vs p{font-size:13px; color:#dcd8cd; margin:0; line-height:1.7;}
 
 .monologue{position:relative; background:var(--paper-2); border:1px solid var(--hairline); border-radius:10px; padding:30px 30px 28px; margin:38px 0;}
@@ -375,7 +376,7 @@ h2.sec::after{content:""; position:absolute; left:0; bottom:-2px; width:64px; he
 .foot__back{display:inline-flex; align-items:center; gap:7px; margin-top:24px; padding:11px 24px; border:1px solid var(--gold); border-radius:99px; color:var(--gold-light); font-size:12px; letter-spacing:.08em; transition:all .2s ease;}
 .foot__back:hover{background:var(--gold); color:var(--ink);}
 
-.fab{position:fixed; right:20px; bottom:20px; z-index:200; background:var(--line-green); color:#fff; font-weight:700; font-size:13px; padding:13px 19px; border-radius:99px; box-shadow:0 12px 30px rgba(6,199,85,.4); display:inline-flex; align-items:center; gap:7px; transition:all .2s ease;}
+.fab{position:fixed; right:20px; bottom:20px; z-index:200; background:var(--line-green); color:#fff; font-weight:700; font-size:13px; padding:13px 19px; border-radius:99px; box-shadow:0 12px 30px rgba(4,134,57,.35); display:inline-flex; align-items:center; gap:7px; transition:all .2s ease;}
 .fab:hover{transform:translateY(-2px);}
 
 @media(max-width:560px){
@@ -406,7 +407,7 @@ aside.nk-judge p.nk-judge__title{margin:0 0 8px;padding:0;border:0;font-family:'
 aside.nk-judge p.nk-judge__desc{margin:0 0 16px;padding:0;font-size:14px;color:#D9D3C5;background:none}
 aside.nk-judge .nk-judge__btns{display:flex;flex-wrap:wrap;gap:10px}
 aside.nk-judge a.nk-judge__line,aside.nk-judge a.nk-judge__more{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px;line-height:1.4}
-aside.nk-judge a.nk-judge__line{background:#06C755;color:#fff}
+aside.nk-judge a.nk-judge__line{background:#048639;color:#fff}
 aside.nk-judge a.nk-judge__more{background:transparent;color:#D4B876;border:1px solid #D4B876}
 aside.nk-judge a:hover{opacity:.9}
 aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
@@ -497,11 +498,11 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
     <p>深夜営業届を出していれば接待もして良い、という勘違いをされている方がとても多いです。深夜営業届と、風俗営業許可を混同してしまっているんですね。これは明確に違いますので、注意してください。</p>
     <div class="vs">
       <div>
-        <h4>深夜営業届（バーをイメージ）</h4>
+        <div class="vs__h">深夜営業届（バーをイメージ）</div>
         <p>深夜0時以降もお酒を出せる。ただし接待は許されない。</p>
       </div>
       <div>
-        <h4>風俗営業許可（1号）</h4>
+        <div class="vs__h">風俗営業許可（1号）</div>
         <p>接待ができる。ただし営業は原則深夜0時まで（繁華街などは例外あり）。</p>
       </div>
     </div>

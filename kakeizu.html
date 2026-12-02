@@ -795,7 +795,7 @@
   /* ===========================================================
      COLOR — Semantic
      =========================================================== */
-  --line-green: #06C755;   /* LINE brand — used for LINE CTA only */
+  --line-green: #048639;   /* LINE brand — used for LINE CTA only */
   --success:    #2f7d4f;
   --warning:    #c9a84c;   /* re-use gold */
   --danger:     #b23a3a;
@@ -2338,8 +2338,8 @@ html:not(.js) .nx-fab { opacity: 1; transform: none; pointer-events: auto; }
 .kk-hero .nx-lp-meta-item__val small { color: var(--text-mid); font-size: 12px; }
 .kk-hero .nx-lp-hero__buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .kk-hero .nx-btn { border-radius: 999px; }
-.kk-hero .nx-btn--primary { background: #06C755; border-color: #06C755; color: #fff; }
-.kk-hero .nx-btn--primary:hover { background: #05b04b; border-color: #05b04b; }
+.kk-hero .nx-btn--primary { background: #048639; border-color: #048639; color: #fff; }
+.kk-hero .nx-btn--primary:hover { background: #036b2e; border-color: #036b2e; }
 .kk-hero .nx-btn--outline { border-color: rgba(13,31,60,0.30); color: var(--navy); background: rgba(255,255,255,0.65); }
 .kk-hero .nx-btn--outline:hover { border-color: var(--kk-green); color: var(--kk-green); }
 .kk-hero__art svg { width: 100%; height: auto; display: block; }
@@ -2497,6 +2497,14 @@ html:not(.js) .nx-fab { opacity: 1; transform: none; pointer-events: auto; }
 @media (max-width: 600px) { .nx-lpvoice__grid { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="assets/renew.css">
+<style id="a11y-contrast">
+/* 文字と背景の色の差を4.5:1以上に */
+.kk-era--you { background-color: #86621f !important; }
+.kk-tl-end--old { color: #85603b !important; }
+.kk-ex__label { background-color: #3f7445 !important; }
+.kk-tl__item.is-closed { opacity: 1 !important; }
+.kk-tl__item.is-closed .kk-tl__ttl, .kk-tl__item.is-closed .kk-tl__desc { color: #63686e !important; }
+</style>
 </head>
 <body>
   <div id="root">

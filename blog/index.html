@@ -58,7 +58,7 @@
   --ink-light: #888;
   --hairline: #e0dbd0;
   --hairline-soft: #efeae0;
-  --line-green: #06C755;
+  --line-green: #048639;
 
   --font-jp: 'Noto Sans JP', system-ui, sans-serif;
   --font-serif: 'Noto Serif JP', 'Yu Mincho', serif;
@@ -1443,6 +1443,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .featured-main__cat { align-self: flex-start; position: relative; }
 </style>
 <link rel="stylesheet" href="../assets/renew-blog.css">
+<style id="a11y-contrast">
+/* 文字と背景の色の差を4.5:1以上に */
+.filter-btn__count { opacity: 1 !important; color: #5f646c; }
+.filter-btn.active .filter-btn__count { color: var(--gold-light); }
+.foot__links a { opacity: 1 !important; color: #b8c0cc !important; }
+</style>
 </head>
 <body>
 
@@ -1529,9 +1535,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <div class="section-divider__line"></div>
     </div>
     <div class="featured-grid" id="featuredGrid"><a class="featured-main" href="minpaku/ryokangyo-genkan-chouba.html">
-    <div class="featured-main__num">№141</div>
+    <div class="featured-main__num" aria-hidden="true">№141</div>
     <span class="featured-main__cat cat-minpaku">民泊・旅館業</span>
-    <h3 class="featured-main__title">旅館業の玄関帳場（フロント）は必要？ビデオカメラや自動チェックイン機で代えるときの広島市の基準</h3>
+    <h2 class="featured-main__title">旅館業の玄関帳場（フロント）は必要？ビデオカメラや自動チェックイン機で代えるときの広島市の基準</h2>
     <p class="featured-main__body">行政書士の実務の視点から、押さえておきたいポイントをまとめました。広島で手続きをお考えの方は、まずこちらをご一読ください。</p>
     <div class="featured-main__meta">
       <span class="featured-main__date">2026.11.29</span>
@@ -3221,9 +3227,9 @@ function renderFeatured(filtered) {
     ? '元広島県警察官13年の視点から、実務に直結するポイントをまとめました。' + (main.type === 'interview' ? '現場のリアルなインタビュー形式でお届けします。' : '広島で許認可をお考えの方は、まずこちらをご一読ください。')
     : '行政書士の実務の視点から、押さえておきたいポイントをまとめました。広島で手続きをお考えの方は、まずこちらをご一読ください。';
   const mainHtml = `<a class="featured-main" href="${main.url}">
-    <div class="featured-main__num">№${pad(main.num)}</div>
+    <div class="featured-main__num" aria-hidden="true">№${pad(main.num)}</div>
     <span class="featured-main__cat cat-${main.cat}">${mainCatLabel}</span>
-    <h3 class="featured-main__title">${main.title}</h3>
+    <h2 class="featured-main__title">${main.title}</h2>
     <p class="featured-main__body">${mainBody}</p>
     <div class="featured-main__meta">
       <span class="featured-main__date">${main.date}</span>

@@ -99,3 +99,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
   /* LINEボタンは小さく */
   .fab { right: 12px; bottom: 12px; padding: 10px 14px; font-size: 12px; box-shadow: 0 6px 16px rgba(6,199,85,0.35); }
 }
+
+/* 濃い紺の「結論」ボックスの中の赤字・緑字を読みやすく（コントラスト4.5:1以上） */
+.conclusion-box .ng { color: #ff8a8f; }
+.conclusion-box .ok { color: #8fd3a8; }
+
+/* 文字と背景の色の差を4.5:1以上に（金色の文字・金色の地の白文字・薄赤/薄緑の地の文字） */
+.callout-label, .rel-card__cat, .rule-card-num, .card3__no, .cost-card-label, .h2step { color: #86621f !important; }
+.cat-tag, .appcard__head, .mapsec__cat, .badge-caution, .sumcard__head { background-color: #86621f !important; }
+.judge-col.ng .judge-col__label, .judge-head.ng, .warnbox__ttl, .warn__ttl, .caution__ttl, .penalty__who { color: #b02f2b !important; }
+.judge-col.ok .judge-col__label, .judge-head.ok { color: #3c6b37 !important; }

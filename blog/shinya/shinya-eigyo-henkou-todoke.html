@@ -265,7 +265,7 @@
 :root {
   --ink: #14171F; --ink-soft: #2A2D38; --paper: #F5F2EB; --paper-2: #FFFDF7; --cream: #EDE8DC;
   --crimson: #A8252B; --crimson-dark: #7A1A20; --gold: #B8934A; --gold-light: #D4B876;
-  --hairline: #D4CDBB; --hairline-soft: #E5DFCE; --muted: #6B6657; --line-green: #06C755;
+  --hairline: #D4CDBB; --hairline-soft: #E5DFCE; --muted: #6B6657; --line-green: #048639;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Noto Sans JP', system-ui, sans-serif; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.85; }
@@ -282,7 +282,7 @@ a { color: inherit; text-decoration: none; }
 .brand-en { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 11px; color: var(--muted); }
 .brand-tag { display: none; font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.3em; text-transform: uppercase; }
 .line-btn { background: var(--line-green); color: white; padding: 10px 16px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; }
-.line-btn:hover { background: #04a649; }
+.line-btn:hover { background: #036b2e; }
 @media (min-width: 640px) { .brand-name { font-size: 24px; } .brand-tag { display: inline-block; margin-left: 8px; } .badge-shield { width: 48px; height: 48px; } }
 
 /* BREADCRUMB */
@@ -345,6 +345,7 @@ a { color: inherit; text-decoration: none; }
 .episode-card { margin: 36px 0; padding: 28px 28px 24px; background: linear-gradient(135deg, #FFFDF7 0%, #F5F2EB 100%); border: 1px solid var(--gold); position: relative; }
 .episode-card::before { content: 'CASE'; position: absolute; top: -10px; left: 20px; padding: 3px 12px; background: var(--crimson); color: var(--paper); font-family: 'Bodoni Moda', serif; font-size: 10px; letter-spacing: 0.3em; }
 .episode-card h4 { font-family: 'Shippori Mincho B1', serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+.article-body .episode-card h3 { font-family: 'Shippori Mincho B1', serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 12px; margin: 0 0 12px; padding-left: 0; border-left: 0; font-weight: 700; }
 .episode-card p { margin: 12px 0; font-size: 15px; line-height: 1.95; }
 
 /* MONOLOGUE */
@@ -390,7 +391,7 @@ a { color: inherit; text-decoration: none; }
 .end-cta-btn-primary { background: var(--crimson); color: white; }
 .end-cta-btn-primary:hover { background: var(--crimson-dark); }
 .end-cta-btn-line { background: var(--line-green); color: white; }
-.end-cta-btn-line:hover { background: #04a649; }
+.end-cta-btn-line:hover { background: #036b2e; }
 .end-cta-btn-ghost { background: transparent; color: var(--gold-light); border: 1px solid var(--gold); }
 .end-cta-btn-ghost:hover { background: rgba(184,147,74,0.1); }
 
@@ -454,7 +455,7 @@ aside.nk-judge p.nk-judge__title{margin:0 0 8px;padding:0;border:0;font-family:'
 aside.nk-judge p.nk-judge__desc{margin:0 0 16px;padding:0;font-size:14px;color:#D9D3C5;background:none}
 aside.nk-judge .nk-judge__btns{display:flex;flex-wrap:wrap;gap:10px}
 aside.nk-judge a.nk-judge__line,aside.nk-judge a.nk-judge__more{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px;line-height:1.4}
-aside.nk-judge a.nk-judge__line{background:#06C755;color:#fff}
+aside.nk-judge a.nk-judge__line{background:#048639;color:#fff}
 aside.nk-judge a.nk-judge__more{background:transparent;color:#D4B876;border:1px solid #D4B876}
 aside.nk-judge a:hover{opacity:.9}
 aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
@@ -697,19 +698,19 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
 <h2>5. 元警察官の視点：変更届でよくあるトラブル</h2>
 
 <div class="episode-card">
-  <h4>トラブル①「変更届が必要とは知らなかった」</h4>
+  <h3>トラブル①「変更届が必要とは知らなかった」</h3>
   <p>一番多いパターンです。深夜営業届は新規開始時に出して終わり、という認識の方が多く、変更の際の届出義務を知らないまま数年が経過していることがあります。「いつの間にか屋号が変わっていた」「代表者が変わっていたが届出していなかった」というケースは珍しくありません。</p>
   <p>もし現在、届出内容と実態が一致していない状態に気づいた場合は、速やかに管轄警察署または行政書士に相談することをおすすめします。過去の未届け期間があったとしても、早期に是正することで対応できる場合があります。</p>
   <p>なお、よくあるのは既存の店舗を引き継いだ際に、前の経営者から変更届の引継ぎがなかったために未届け状態に気づかないというケースです。居抜きで開業された方は、自分の名義で変更届が出ているかどうか、一度確認しておくことをおすすめします。</p>
 </div>
 
 <div class="episode-card">
-  <h4>トラブル②「内装工事のたびに図面を更新しなければならない」</h4>
+  <h3>トラブル②「内装工事のたびに図面を更新しなければならない」</h3>
   <p>内装を変えるたびに図面を更新・提出するのは手間ですが、これは法的な義務です。「小さな工事だから大丈夫だろう」と判断するのではなく、工事前に「変更届が必要か」を確認する習慣をつけることが大切です。</p>
 </div>
 
 <div class="episode-card">
-  <h4>トラブル③「移転を変更届で済ませようとした」</h4>
+  <h3>トラブル③「移転を変更届で済ませようとした」</h3>
   <p>住所移転を「変更届」で処理しようとするケースがありますが、これは誤りです。前述の通り、移転は「廃止＋新規開始届」の手続きになります。移転する店舗を抱えた状態で新しい届出が出ていない期間が生じると、無届営業になる恐れがあります。移転を検討している場合は、必ず事前に行政書士または警察署に相談した上でスケジュールを組んでください。</p>
 </div>
 
