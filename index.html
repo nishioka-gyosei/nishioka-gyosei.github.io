@@ -158,6 +158,10 @@
         {
           "@type": "AdministrativeArea",
           "name": "広島県"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "安芸郡府中町"
         }
       ],
       "knowsAbout": [
@@ -190,7 +194,9 @@
         "中古車販売の開業手続き",
         "キッチンカーの営業許可",
         "たばこ小売販売業許可",
-        "納骨堂・墓地の経営許可"
+        "納骨堂・墓地の経営許可",
+        "道路法第24条の承認（歩道の縁石切下げ）",
+        "特殊車両通行許可"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -274,10 +280,32 @@
           },
           {
             "@type": "Offer",
+            "price": "88000",
+            "priceCurrency": "JPY",
             "itemOffered": {
               "@type": "Service",
               "name": "道路使用・道路占用許可 申請代行",
               "url": "https://nishioka-gyosei.github.io/douroshiyou.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "88000",
+            "priceCurrency": "JPY",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "歩道の縁石切下げ（道路法24条の承認）の申請代行",
+              "url": "https://nishioka-gyosei.github.io/noriire.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "33000",
+            "priceCurrency": "JPY",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "特殊車両通行許可の申請代行",
+              "url": "https://nishioka-gyosei.github.io/tokusha.html"
             }
           },
           {
@@ -736,8 +764,8 @@
         "height": 630
       },
       "inLanguage": "ja",
-      "dateModified": "2026-12-01",
-      "lastReviewed": "2026-12-01",
+      "dateModified": "2026-12-04",
+      "lastReviewed": "2026-12-04",
       "reviewedBy": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -2326,8 +2354,22 @@ a.nx-police-tag { cursor: pointer; }
           <div class="nx-service-card__icon" aria-hidden="true">🚗</div>
           <h3 class="nx-service-card__title">道路使用・<wbr>占用許可</h3>
           <p class="nx-service-card__desc">工事・足場・看板設置等。建設業者からのセット依頼も歓迎。</p>
-          <p class="nx-service-card__price">要見積もり</p>
+          <p class="nx-service-card__price">88,000円〜（税込・図面込み）／図面なし33,000円〜</p>
           <a href="douroshiyou.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🚧</div>
+          <h3 class="nx-service-card__title">歩道の縁石切下げ<wbr>（道路法24条）</h3>
+          <p class="nx-service-card__desc">車の出入口をつくるための道路管理者の承認。警察の道路使用許可との違いから、図面・申請・完了届まで。工務店・ハウスメーカーの方も。</p>
+          <p class="nx-service-card__price">88,000円〜（税込・図面込み）</p>
+          <a href="noriire.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🚛</div>
+          <h3 class="nx-service-card__title">特殊車両<wbr>通行許可</h3>
+          <p class="nx-service-card__desc">一般的制限値を超えるトレーラや重機の回送車両に。道路管理者への申請と、警察の制限外積載許可・道路使用許可の整理まで。</p>
+          <p class="nx-service-card__price">新規33,000円〜・更新22,000円〜（税込）</p>
+          <a href="tokusha.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">♻️</div>
@@ -2403,9 +2445,9 @@ a.nx-police-tag { cursor: pointer; }
             </tr>
             <tr>
               <th scope="row"><a href="douroshiyou.html">道路使用許可</a><small>工事・足場・イベントなど</small></th>
-              <td class="nx-quick__price" data-label="報酬（税込）"><span class="nx-quick__val">お見積もり</span></td>
-              <td data-label="手数料"><span class="nx-quick__val">2,400円〜</span></td>
-              <td data-label="期間・期限"><span class="nx-quick__val">約7日（道路占用許可は2〜4週間）</span></td>
+              <td class="nx-quick__price" data-label="報酬（税込）"><span class="nx-quick__val">88,000円〜（図面なし33,000円〜）</span></td>
+              <td data-label="手数料"><span class="nx-quick__val">2,400円</span></td>
+              <td data-label="期間・期限"><span class="nx-quick__val">休日を除き3〜5日（道路占用許可は2〜4週間）</span></td>
             </tr>
             <tr>
               <th scope="row"><a href="keibi.html">警備業の認定</a><small>警備会社の立ち上げ</small></th>
@@ -2808,13 +2850,13 @@ a.nx-police-tag { cursor: pointer; }
           <p>広島県全域に対応しています。</p>
           <ul class="nx-access__areas">
             <li>広島市（中区・東区・南区・西区・安佐南区・安佐北区・安芸区・佐伯区）</li>
-            <li>呉市</li>
-            <li>東広島市</li>
+            <li><a href="kure.html">呉市</a></li>
+            <li><a href="higashihiroshima.html">東広島市</a></li>
             <li>廿日市市</li>
             <li>福山市</li>
             <li>尾道市</li>
             <li>三原市</li>
-            <li>安芸郡（海田町・熊野町など）</li>
+            <li>安芸郡（<a href="kaita.html">海田町</a>・<a href="fuchu-cho.html">府中町</a>・熊野町など）</li>
           </ul>
           <p class="nx-access__note">県外の方はご相談ください。賃貸住宅管理業の登録のように電子申請で進める手続きは、全国からご依頼いただけます。</p>
         </div>
@@ -2967,6 +3009,8 @@ a.nx-police-tag { cursor: pointer; }
     <a href="snack.html" class="nx-footer__link">スナック開業</a>
     <a href="nagarekawa-kaigyou.html" class="nx-footer__link">流川・薬研堀での開業</a>
     <a href="douroshiyou.html" class="nx-footer__link">道路使用・占用許可</a>
+    <a href="noriire.html" class="nx-footer__link">縁石切下げ（道路法24条）</a>
+    <a href="tokusha.html" class="nx-footer__link">特殊車両通行許可</a>
     <a href="shako.html" class="nx-footer__link">車庫証明</a>
     <a href="chukosha.html" class="nx-footer__link">中古車販売の開業</a>
     <a href="inshokuten.html" class="nx-footer__link">飲食店営業許可</a>
@@ -2984,6 +3028,10 @@ a.nx-police-tag { cursor: pointer; }
     <a href="hakajimai.html" class="nx-footer__link">墓じまい</a>
     <a href="noukotsudou.html" class="nx-footer__link">納骨堂・墓地の経営許可</a>
     <a href="kakeizu.html" class="nx-footer__link">家系図作成</a>
+    <a href="kure.html" class="nx-footer__link">呉市の手続き</a>
+    <a href="higashihiroshima.html" class="nx-footer__link">東広島市の手続き</a>
+    <a href="kaita.html" class="nx-footer__link">海田町の手続き</a>
+    <a href="fuchu-cho.html" class="nx-footer__link">府中町（安芸郡）の手続き</a>
     <a href="ryoukin.html" class="nx-footer__link">料金一覧</a>
 <a href="koe.html" class="nx-footer__link">お客様の声</a>
     <a href="simulator.html" class="nx-footer__link">料金シミュレーター</a>
