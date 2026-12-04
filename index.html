@@ -2072,7 +2072,7 @@ a.nx-police-tag { cursor: pointer; }
 .nx-quick__table thead th { background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-align: left; padding: 12px 14px; white-space: nowrap; }
 .nx-quick__table tbody th, .nx-quick__table td { padding: 13px 14px; border-top: 1px solid var(--border-soft); text-align: left; vertical-align: top; color: var(--text); }
 .nx-quick__table tbody th { font-family: var(--font-serif); font-weight: 700; font-size: 14px; color: var(--navy); }
-.nx-quick__table tbody th a { text-decoration: underline; text-decoration-color: rgba(201,168,76,0.8); text-underline-offset: 3px; }
+.nx-quick__table tbody th a { white-space: nowrap; text-decoration: underline; text-decoration-color: rgba(201,168,76,0.8); text-underline-offset: 3px; }
 .nx-quick__table tbody th a:hover { color: var(--gold-ink); }
 .nx-quick__val { display: block; }
 .nx-quick__table small { display: block; font-family: var(--font-sans); font-size: 11px; font-weight: 400; color: var(--text-light); margin-top: 2px; letter-spacing: 0; }
@@ -2156,6 +2156,7 @@ a.nx-police-tag { cursor: pointer; }
   .nx-quick__table tbody th { font-size: 15px; margin-bottom: 8px; }
   .nx-quick__table td { display: flex; gap: 12px; padding: 3px 0; }
   .nx-quick__table td.nx-quick__price { white-space: normal; }
+  .nx-quick__table tbody th a { white-space: normal; }
   .nx-quick__table td::before { content: attr(data-label); flex: 0 0 6.4em; font-family: var(--font-sans); font-size: 11px; font-weight: 400; letter-spacing: 0; color: var(--text-light); padding-top: 2px; }
   .nx-quick__val { flex: 1; min-width: 0; }
   .nx-quick__table td small { display: inline; margin: 0 0 0 6px; }
@@ -2445,7 +2446,7 @@ a.nx-police-tag { cursor: pointer; }
             </tr>
             <tr>
               <th scope="row"><a href="douroshiyou.html">道路使用許可</a><small>工事・足場・イベントなど</small></th>
-              <td class="nx-quick__price" data-label="報酬（税込）"><span class="nx-quick__val">88,000円〜（図面なし33,000円〜）</span></td>
+              <td class="nx-quick__price" data-label="報酬（税込）"><span class="nx-quick__val">88,000円〜<small>図面込み（図面なしは33,000円〜）</small></span></td>
               <td data-label="手数料"><span class="nx-quick__val">2,400円</span></td>
               <td data-label="期間・期限"><span class="nx-quick__val">休日を除き3〜5日（道路占用許可は2〜4週間）</span></td>
             </tr>
