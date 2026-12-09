@@ -5524,7 +5524,7 @@ const DEFAULT_TEMPLATES = [
     title: "一般酒類小売業免許申請",
     office: "所轄税務署",
     periodN: 2, periodUnit: "months",
-    fee: 120000, expense: 30000,
+    fee: 220000, expense: 30000,
     note: "標準処理期間2ヶ月。登録免許税は小売業3万円・卸売業9万円（免許付与時に納付）。",
     checklist: [
       "ヒアリング（販売方法・販売場・取扱酒類）",
@@ -17800,6 +17800,20 @@ function seedHubAdditions() {
   if (changed) persist();
 }
 
+/* 一般酒類小売業免許の報酬を 220,000円（税込）に改定（2026-12）。保存済みのテンプレートが旧既定の 120,000円のままなら1回だけ置き換える */
+function seedSakeFee2026() {
+  const KEY = "nk8.seed.sakefee220k";
+  try { if (localStorage.getItem(KEY)) return; } catch { return; }
+  const s = state.data && state.data.settings;
+  if (!s || !Array.isArray(s.templates)) return;
+  let changed = false;
+  s.templates.forEach(t => {
+    if (t && t.id === "tpl-sake" && t.fee === 120000) { t.fee = 220000; changed = true; }
+  });
+  try { localStorage.setItem(KEY, String(Date.now())); } catch { /* noop */ }
+  if (changed) persist();
+}
+
 
 /* ============ 起動 ============ */
 
@@ -17861,6 +17875,7 @@ async function init() {
   }
   seedHubAdditions();
   seedHubKakeizu();
+  seedSakeFee2026();
   Docs.rebind();
   Poa.rebind(); Letters.rebind();
   Docs.init();
