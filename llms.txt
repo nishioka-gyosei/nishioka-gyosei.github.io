@@ -118,7 +118,7 @@
 - 土日や夜でも相談できる？ → 受付は9:00〜19:00で土日祝も対応。LINEは24時間受付で、返信はふつう24時間以内。
 - 依頼の流れは？ → LINEか電話で無料相談 → 正式な見積もり → 納得のうえで着手 → 書類の収集・図面や申請書の作成 → 窓口への申請 → 許可証の交付・届出の完了。
 
-## コラム記事一覧（許認可の実務解説・全142本）
+## コラム記事一覧（許認可の実務解説・全143本）
 
 > 広島の許認可・行政手続きについて、元広島県警察官13年の行政書士が実務にもとづき解説した記事群。各記事は要点ブロック（この記事の要点）・結論・FAQ・根拠（法令や公的資料）を備える。
 
@@ -267,7 +267,7 @@
 - [サブリース規制とは？登録が不要でも適用される4つのルール](https://nishioka-gyosei.github.io/blog/chintai/sublease-tokutei-chintaishaku-kisei.html)
 - [管理受託契約の重要事項説明と契約書面｜賃貸住宅管理業者がオーナーに説明する11項目と進め方](https://nishioka-gyosei.github.io/blog/chintai/kanri-jutaku-keiyaku-juyou-jikou-setsumei.html)
 
-### 民泊（住宅宿泊事業・簡易宿所）（13本）
+### 民泊（住宅宿泊事業・簡易宿所）（14本）
 
 - [広島で民泊を始めるには？住宅宿泊事業の届出と180日ルール](https://nishioka-gyosei.github.io/blog/minpaku/hiroshima-minpaku-todokede.html)
 - [民泊か簡易宿所か？180日の上限と用途地域・建物基準の違い](https://nishioka-gyosei.github.io/blog/minpaku/minpaku-kan-i-shukusho-chigai.html)
@@ -282,6 +282,7 @@
 - [住宅を旅館業に使うときの用途変更とは？200㎡を超えるときの確認申請と、検査済証がない建物の扱い](https://nishioka-gyosei.github.io/blog/minpaku/ryokangyo-youto-henkou.html)
 - [旅館業の玄関帳場（フロント）は必要？ビデオカメラや自動チェックイン機で代えるときの広島市の基準](https://nishioka-gyosei.github.io/blog/minpaku/ryokangyo-genkan-chouba.html)
 - [民泊の180日を超えて営業したいときは？無許可営業の罰則と、旅館業の許可への切り替え方](https://nishioka-gyosei.github.io/blog/minpaku/minpaku-ryokangyo-kirikae.html)
+- [旅館や簡易宿所で食事やお酒を出すには？飲食店営業許可と酒類販売業免許が必要になる場合](https://nishioka-gyosei.github.io/blog/minpaku/ryokangyo-shokuji-sake.html)
 
 ### 相続・遺言（4本）
 
