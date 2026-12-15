@@ -451,6 +451,10 @@ main:has(> .nx-hero) .nx-contact-card--featured { border-radius: var(--card-r); 
   .nx-pricing__note { padding-left: 24px; padding-right: 24px; }
 }
 
+/* ===== くどい表示を消す（2026-12） ===== */
+/* 見出しの上の小さなラベルは、パンくずと見出しのくり返しになるので出さない */
+.nx-lp-hero__category { display: none !important; }
+
 /* ===== 線と点も、赤・金ではなく藍の濃淡で（2026-12） ===== */
 .nx-alert-grid > .nx-alert:not(#nx-z) { border-left-color: #1d2c45 !important; }
 .nx-check > li:not(#nx-z)::before { border-bottom-color: #1d2c45 !important; border-left-color: #1d2c45 !important; }
