@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://nishioka-gyosei.github.io/</loc>
-<lastmod>2026-12-12</lastmod>
+<lastmod>2026-12-15</lastmod>
 <priority>1.0</priority>
 </url>
 <url>
@@ -122,7 +122,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/inshokuten.html</loc>
-<lastmod>2026-12-12</lastmod>
+<lastmod>2026-12-15</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -162,7 +162,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/mujin.html</loc>
-<lastmod>2026-12-12</lastmod>
+<lastmod>2026-12-15</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -182,12 +182,17 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/biyousho.html</loc>
-<lastmod>2026-12-12</lastmod>
+<lastmod>2026-12-15</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/doubutsu-toriatsukai.html</loc>
 <lastmod>2026-12-12</lastmod>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://nishioka-gyosei.github.io/sauna.html</loc>
+<lastmod>2026-12-15</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -252,7 +257,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/ryokangyo.html</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-15</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -267,7 +272,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/ryoukin.html</loc>
-<lastmod>2026-12-12</lastmod>
+<lastmod>2026-12-15</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -937,7 +942,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/blog/inshoku/inshokuten-shoubou-shiyou-kaishi-todoke.html</loc>
-<lastmod>2026-11-23</lastmod>
+<lastmod>2026-12-15</lastmod>
 <priority>0.7</priority>
 </url>
 <url>
@@ -1022,7 +1027,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/blog/minpaku/ryokangyo-youto-henkou.html</loc>
-<lastmod>2026-11-27</lastmod>
+<lastmod>2026-12-15</lastmod>
 <priority>0.7</priority>
 </url>
 <url>
