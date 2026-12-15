@@ -66,9 +66,9 @@
   --radius-xl: 24px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 2px 12px rgba(13,31,60,0.05);
-  --shadow-card: 0 8px 28px rgba(13,31,60,0.10);
-  --shadow-lift: 0 16px 40px rgba(13,31,60,0.14);
+  --shadow-soft: 0 1px 7px rgba(13,31,60,0.025);
+  --shadow-card: 0 4px 17px rgba(13,31,60,0.05);
+  --shadow-lift: 0 8px 24px rgba(13,31,60,0.07);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -95,12 +95,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 24px; height: 64px;
 }
-.h__brand { display: flex; align-items: center; gap: 12px; }
+.h__brand { display: flex; align-items: center; gap: 16px; }
 .h__mark { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.35)); }
 .h__txt { line-height: 1.25; }
 .h__ja { font-family: var(--font-serif); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: 0.02em; }
-.h__en { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.15em; color: var(--gold); margin-top: 2px; }
-.h__nav { display: flex; align-items: center; gap: 14px; }
+.h__en { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.15em; color: var(--gold); margin-top: 0; }
+.h__nav { display: flex; align-items: center; gap: 16px; }
 .h__link { color: rgba(255,255,255,0.7); font-size: 12px; transition: color 0.2s; }
 .h__link:hover { color: var(--gold); }
 .h__cta {
@@ -141,7 +141,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 11px; font-weight: 500;
   letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .hero__title {
   font-family: var(--font-serif);
@@ -149,7 +149,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 700;
   line-height: 1.4;
   color: #fff;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   letter-spacing: 0.02em;
 }
 .hero__title em { font-style: normal; color: var(--gold-light); }
@@ -158,17 +158,17 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   line-height: 1.95;
   color: rgba(255,255,255,0.72);
   max-width: 560px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .hero__chips {
   display: flex; flex-wrap: wrap; gap: 8px;
 }
 .hero__chip {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 8px;
   background: rgba(201,168,76,0.12);
   border: 1px solid rgba(201,168,76,0.3);
   color: var(--gold-light);
-  padding: 6px 12px;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -186,13 +186,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   align-items: start;
 }
 @media (max-width: 880px) {
-  .main { grid-template-columns: 1fr; gap: 20px; }
+  .main { grid-template-columns: 1fr; gap: 24px; }
 }
 
 /* ============== STEP TRACKER ============== */
 .tracker {
   display: flex; align-items: center; gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   font-family: var(--font-display);
   font-size: 11px;
   letter-spacing: 0.16em;
@@ -202,13 +202,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .tracker__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.3s ease; }
 .tracker__dot.is-active { background: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.18); }
 .tracker__dot.is-done { background: var(--navy); }
-.tracker__lbl { color: var(--text); margin-right: 4px; }
+.tracker__lbl { color: var(--text); margin-right: 8px; }
 
 /* ============== CARD (panel) ============== */
 .panel {
   background: #fff;
   border-radius: var(--radius-xl);
-  padding: 36px;
+  padding: 40px;
   box-shadow: var(--shadow-soft);
   border: 1px solid var(--border-soft);
 }
@@ -228,7 +228,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-family: var(--font-serif);
   font-size: 22px; font-weight: 700;
   color: var(--navy);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .cat-sub {
   font-size: 13px; color: var(--text-mid);
@@ -239,13 +239,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
   background: var(--cream);
   border-radius: var(--radius-md);
-  padding: 6px;
+  padding: 8px;
 }
 .cat-tab {
-  padding: 12px 10px;
+  padding: 16px 8px;
   border-radius: 8px;
   font-size: 13px; font-weight: 700;
   color: var(--text-mid);
@@ -253,19 +253,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transition: all 0.2s ease;
   line-height: 1.4;
 }
-.cat-tab__icon { font-size: 18px; display: block; margin-bottom: 4px; }
+.cat-tab__icon { font-size: 18px; display: block; margin-bottom: 8px; }
 .cat-tab:hover { color: var(--navy); }
 .cat-tab.is-active {
   background: #fff;
   color: var(--navy);
-  box-shadow: 0 2px 8px rgba(13,31,60,0.08);
+  box-shadow: 0 1px 5px rgba(13,31,60,0.04);
 }
 
 /* ============== SERVICE GRID ============== */
 .svc-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 16px;
 }
 @media (max-width: 580px) { .svc-grid { grid-template-columns: 1fr; } }
 
@@ -273,7 +273,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: #fff;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 18px 18px 16px;
+  padding: 16px 16px 16px;
   text-align: left;
   transition: all 0.2s ease;
   position: relative;
@@ -294,16 +294,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 9px; font-weight: 500;
   letter-spacing: 0.20em; text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 .svc-card__name {
   font-family: var(--font-serif);
   font-size: 15px; font-weight: 700;
   color: var(--navy);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
   line-height: 1.4;
 }
-.svc-card__desc { font-size: 12px; color: var(--text-light); line-height: 1.65; margin-bottom: 10px; }
+.svc-card__desc { font-size: 12px; color: var(--text-light); line-height: 1.65; margin-bottom: 8px; }
 .svc-card__price {
   font-family: var(--font-display);
   font-size: 13px;
@@ -313,13 +313,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 /* ============== QUESTIONS ============== */
-.q-block { margin-bottom: 26px; }
+.q-block { margin-bottom: 24px; }
 .q-block__head {
   font-family: var(--font-serif);
   font-size: 16px; font-weight: 700;
   color: var(--navy);
-  margin-bottom: 6px;
-  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 8px;
+  display: flex; align-items: flex-start; gap: 8px;
 }
 .q-block__num {
   display: inline-flex; align-items: center; justify-content: center;
@@ -330,24 +330,24 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-family: var(--font-display);
   font-size: 11px; font-weight: 700;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 0;
 }
 .q-block__hint {
   font-size: 12px;
   color: var(--text-light);
-  margin-bottom: 14px;
-  padding-left: 34px;
+  margin-bottom: 16px;
+  padding-left: 32px;
 }
 
 .q-options {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 8px;
-  padding-left: 34px;
+  padding-left: 32px;
 }
 .q-opt {
-  display: flex; align-items: center; gap: 10px;
-  padding: 12px 14px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 16px 16px;
   background: var(--cream);
   border: 1.5px solid transparent;
   border-radius: var(--radius-sm);
@@ -363,7 +363,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: #fff;
   border-color: var(--maple);
   color: var(--navy);
-  box-shadow: 0 2px 8px rgba(194,69,62,0.10);
+  box-shadow: 0 1px 5px rgba(194,69,62,0.05);
 }
 .q-opt__check {
   width: 18px; height: 18px;
@@ -410,7 +410,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
   color: #fff;
   border-radius: var(--radius-xl);
-  padding: 28px 28px 24px;
+  padding: 32px 32px 24px;
   box-shadow: var(--shadow-lift);
   overflow: hidden;
   position: relative;
@@ -437,23 +437,23 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .summary__title {
   font-family: var(--font-serif);
   font-size: 17px; font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
   line-height: 1.4;
   position: relative;
 }
 .summary__svc {
   font-size: 12px; color: rgba(255,255,255,0.55);
-  margin-bottom: 20px;
-  padding-bottom: 18px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
   border-bottom: 1px solid rgba(255,255,255,0.1);
   position: relative;
 }
 .summary__breakdown { font-size: 13px; color: rgba(255,255,255,0.7); position: relative; }
 .summary__row {
   display: flex; justify-content: space-between;
-  padding: 6px 0;
+  padding: 8px 0;
   align-items: baseline;
-  gap: 12px;
+  gap: 16px;
   line-height: 1.5;
 }
 .summary__row .label { flex: 1; }
@@ -468,8 +468,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .summary__total {
   border-top: 1px dashed rgba(255,255,255,0.18);
-  margin-top: 14px;
-  padding-top: 18px;
+  margin-top: 16px;
+  padding-top: 16px;
   display: flex; justify-content: space-between; align-items: baseline;
   position: relative;
 }
@@ -480,7 +480,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--gold);
   letter-spacing: -0.02em;
 }
-.summary__total .val small { font-size: 14px; margin-left: 4px; color: rgba(255,255,255,0.6); font-weight: 400; }
+.summary__total .val small { font-size: 14px; margin-left: 8px; color: rgba(255,255,255,0.6); font-weight: 400; }
 
 .summary__note {
   background: rgba(255,255,255,0.05);
@@ -488,20 +488,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 12px;
   line-height: 1.75;
   color: rgba(255,255,255,0.65);
-  padding: 12px 14px;
+  padding: 16px 16px;
   border-radius: 0 6px 6px 0;
   margin-top: 16px;
   position: relative;
 }
 
 .summary__cta {
-  display: flex; flex-direction: column; gap: 10px;
-  margin-top: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+  margin-top: 16px;
   position: relative;
 }
 .btn {
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 14px 18px;
+  padding: 16px 16px;
   border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 14px;
@@ -512,9 +512,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .btn--line {
   background: var(--line-green);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(6,199,85,0.25);
+  box-shadow: 0 2px 7px rgba(6,199,85,0.125);
 }
-.btn--line:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(6,199,85,0.35); }
+.btn--line:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(6,199,85,0.175); }
 .btn--gold {
   background: var(--gold);
   color: var(--navy);
@@ -530,21 +530,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* ============== EMPTY STATE ============== */
 .empty {
   text-align: center;
-  padding: 18px 0 6px;
+  padding: 16px 0 8px;
   position: relative;
 }
-.empty__icon { font-size: 36px; margin-bottom: 6px; opacity: 0.4; }
+.empty__icon { font-size: 36px; margin-bottom: 8px; opacity: 0.4; }
 .empty__txt { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
 
 /* ============== RESET BUTTON ============== */
 .reset {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--font-display);
   font-size: 11px;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--text-light);
   margin-top: 24px;
-  padding: 6px 14px;
+  padding: 8px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   transition: all 0.2s ease;
@@ -560,11 +560,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 12px;
   border-top: 1px solid rgba(201,168,76,0.2);
 }
-.foot__mark { width: 44px; margin: 0 auto 12px; display: block; }
+.foot__mark { width: 44px; margin: 0 auto 16px; display: block; }
 .foot__brand { font-family: var(--font-serif); color: #fff; font-weight: 700; font-size: 14px; }
-.foot__brand small { display: block; font-family: var(--font-display); color: var(--gold); font-size: 9px; letter-spacing: 0.16em; margin-top: 2px; }
-.foot p { margin-top: 10px; line-height: 1.85; }
-.foot__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 14px; }
+.foot__brand small { display: block; font-family: var(--font-display); color: var(--gold); font-size: 9px; letter-spacing: 0.16em; margin-top: 0; }
+.foot p { margin-top: 8px; line-height: 1.85; }
+.foot__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 16px; }
 .foot__links a { color: rgba(255,255,255,0.5); font-size: 11px; transition: color 0.2s; }
 .foot__links a:hover { color: var(--gold); }
 
@@ -577,13 +577,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: #fff;
   font-weight: 700;
   font-size: 13px;
-  padding: 14px 20px;
+  padding: 16px 24px;
   border-radius: var(--radius-pill);
-  box-shadow: 0 12px 32px rgba(6,199,85,0.40);
+  box-shadow: 0 6px 19px rgba(6,199,85,0.2);
   display: inline-flex; align-items: center; gap: 8px;
   transition: all 0.2s ease;
 }
-.fab:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(6,199,85,0.50); }
+.fab:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(6,199,85,0.25); }
 
 /* Soft section transition */
 .fade-in { animation: fadeIn 0.4s ease-out both; }
@@ -799,6 +799,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 </script>
 <link rel="stylesheet" href="assets/renew.css">
+<style id="nx-ic-style">.nx-ic--lead{margin-right:8px}.s-btn>.nx-ic--lead,.nx-calendar__note>.nx-ic--lead,.kk-you>.nx-ic--lead,.gbp-link>.nx-ic--lead,.btn-line>.nx-ic--lead,.btn-tel>.nx-ic--lead,.sticky-line>.nx-ic--lead,.sticky-tel>.nx-ic--lead,.btn>.nx-ic--lead,.fab>.nx-ic--lead,.cta-btn>.nx-ic--lead,.filter-btn>.nx-ic--lead,.nk-judge__line>.nx-ic--lead,.end-cta-btn>.nx-ic--lead,.footer-tel-btn>.nx-ic--lead{margin-right:0}.nx-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;flex:none;stroke:currentColor;fill:none}</style>
+<style id="nx-tone">
+.foot__brand > small:not(#nx-z) { color: #ffffff !important; }
+.hero__chips > .hero__chip:not(#nx-z)::before { color: #1d2c45 !important; }
+.hero__title > em:not(#nx-z) { color: #1d2c45 !important; }
+.panel > .cat-eyebrow:not(#nx-z) { color: #4b5873 !important; }
+.summary > .summary__eyebrow:not(#nx-z) { color: rgba(255,255,255,0.78) !important; }
+.svc-card > .svc-card__price:not(#nx-z) { color: #1d2c45 !important; }
+</style>
+<style id="nx-line">
+.panel > .cat-eyebrow:not(#nx-z)::before { background-color: #4b5873 !important; }
+.tracker > .tracker__dot:not(#nx-z) { background-color: #4b5873 !important; }
+</style>
 </head>
 <body>
 
@@ -813,7 +826,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </a>
   <nav class="h__nav">
     <a href="index.html" class="h__link">トップ</a>
-    <a href="https://nishioka-gyosei.github.io/blog/" class="h__link">📚 コラム</a>
+    <a href="https://nishioka-gyosei.github.io/blog/" class="h__link"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>コラム</a>
     <a class="h__cta" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer">無料相談する</a>
   </nav>
 </header>
@@ -861,19 +874,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
       <div class="cat-tabs" role="tablist">
         <button class="cat-tab is-active" data-cat="police" type="button">
-          <span class="cat-tab__icon">🚨</span>
+          <span class="cat-tab__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18v-6a5 5 0 1 1 10 0v6" /><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /><path d="M21 12h1" /><path d="M18.5 4.5 18 5" /><path d="M2 12h1" /><path d="M12 2v1" /><path d="m4.929 4.929.707.707" /><path d="M12 12v6" /></svg></span>
           警察への申請
         </button>
         <button class="cat-tab" data-cat="business" type="button">
-          <span class="cat-tab__icon">🏢</span>
+          <span class="cat-tab__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></span>
           事業・開業サポート
         </button>
         <button class="cat-tab" data-cat="life" type="button">
-          <span class="cat-tab__icon">🍵</span>
+          <span class="cat-tab__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2" /><path d="M14 2v2" /><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /><path d="M6 2v2" /></svg></span>
           暮らしのサポート
         </button>
         <button class="cat-tab" data-cat="other" type="button">
-          <span class="cat-tab__icon">💬</span>
+          <span class="cat-tab__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span>
           その他の相談
         </button>
       </div>
@@ -911,16 +924,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
         <div class="summary__cta">
           <a class="btn btn--line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer">
-            💬 この見積もりで相談する
+            <svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>この見積もりで相談する
           </a>
           <a class="btn btn--ghost" href="tel:09080688527">
-            📞 090-8068-8527
+            <svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>090-8068-8527
           </a>
         </div>
       </div>
 
       <div id="summary-empty" class="empty">
-        <div class="empty__icon">📋</div>
+        <div class="empty__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg></div>
         <div class="empty__txt">
           サービスをお選びいただくと、<br>
           ここに概算金額が表示されます。
@@ -949,7 +962,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </div>
 </footer>
 
-<a class="fab" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer">💬 LINE で相談</a>
+<a class="fab" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>LINE で相談</a>
 
 <script>
 /* ============================================================

@@ -30,49 +30,49 @@
   html{scroll-behavior:smooth;}
   body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--text);line-height:1.7;font-size:15px;}
   a{color:inherit;text-decoration:none;}
-  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:58px;border-bottom:1px solid var(--border);box-shadow:0 1px 12px rgba(0,0,0,0.06);}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:58px;border-bottom:1px solid var(--border);box-shadow:0 1px 7px rgba(0,0,0,0.03);}
   .header-logo{font-family:'Noto Serif JP',serif;font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;}
   .header-logo span{color:var(--text-light);font-size:10px;font-weight:400;display:block;letter-spacing:0.06em;}
   .header-cta{background:var(--navy);color:white;font-size:12px;font-weight:700;padding:8px 16px;border-radius:6px;}
   .hero{background:var(--navy);padding:96px 24px 56px;position:relative;}
   .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(201,147,58,0.1) 0%,transparent 65%);pointer-events:none;}
   .hero-inner{max-width:760px;margin:0 auto;text-align:center;position:relative;z-index:1;}
-  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;margin-bottom:20px;letter-spacing:0.08em;}
-  .hero-main{font-family:'Noto Serif JP',serif;font-size:clamp(22px,4vw,34px);font-weight:700;color:white;line-height:1.4;margin-bottom:12px;}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);font-size:12px;font-weight:500;padding:8px 16px;border-radius:20px;margin-bottom:24px;letter-spacing:0.08em;}
+  .hero-main{font-family:'Noto Serif JP',serif;font-size:clamp(22px,4vw,34px);font-weight:700;color:white;line-height:1.4;margin-bottom:16px;}
   .hero-sub{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.8;}
-  .hero-note{margin-top:20px;display:inline-flex;align-items:center;gap:8px;background:rgba(6,199,85,0.15);border:1px solid rgba(6,199,85,0.3);border-radius:6px;padding:8px 16px;font-size:13px;color:rgba(255,255,255,0.85);}
+  .hero-note{margin-top:24px;display:inline-flex;align-items:center;gap:8px;background:rgba(6,199,85,0.15);border:1px solid rgba(6,199,85,0.3);border-radius:6px;padding:8px 16px;font-size:13px;color:rgba(255,255,255,0.85);}
  
   .wrap{max-width:840px;margin:0 auto;padding:56px 24px 120px;}
   .group{margin-bottom:48px;}
-  .group-title{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--navy);display:flex;align-items:center;gap:10px;}
+  .group-title{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--navy);display:flex;align-items:center;gap:8px;}
   .group-icon{font-size:20px;}
-  .price-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:10px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.04);}
-  .price-table thead th{background:var(--navy);color:white;font-size:13px;font-weight:500;padding:12px 16px;text-align:left;}
+  .price-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:10px;overflow:hidden;border:1px solid var(--border);box-shadow:0 1px 7px rgba(0,0,0,0.02);}
+  .price-table thead th{background:var(--navy);color:white;font-size:13px;font-weight:500;padding:16px 16px;text-align:left;}
   .price-table thead th:last-child{text-align:right;}
   .price-table tbody tr{border-bottom:1px solid var(--border);}
   .price-table tbody tr:last-child{border-bottom:none;}
   .price-table tbody tr:hover{background:#f8fbff;}
-  .price-table td{padding:13px 16px;font-size:14px;vertical-align:top;}
+  .price-table td{padding:16px 16px;font-size:14px;vertical-align:top;}
   .price-table td:first-child{font-weight:500;color:var(--navy);}
   .price-table td:nth-child(2){color:var(--text-mid);font-size:13px;line-height:1.6;}
   .price-table td:last-child{text-align:right;font-weight:700;color:var(--gold);white-space:nowrap;font-size:15px;}
-  .badge-police{display:inline-block;font-size:10px;padding:1px 7px;border-radius:20px;background:rgba(30,58,95,0.1);color:var(--navy);font-weight:500;margin-left:6px;vertical-align:middle;}
-  .note-box{background:var(--gold-bg);border:1px solid #f0ddb0;border-radius:8px;padding:14px 18px;margin-top:12px;font-size:13px;color:#7a5a1a;line-height:1.7;}
+  .badge-police{display:inline-block;font-size:10px;padding:0 8px;border-radius:20px;background:rgba(30,58,95,0.1);color:var(--navy);font-weight:500;margin-left:8px;vertical-align:middle;}
+  .note-box{background:var(--gold-bg);border:1px solid #f0ddb0;border-radius:8px;padding:16px 16px;margin-top:16px;font-size:13px;color:#7a5a1a;line-height:1.7;}
   .note-box ul{list-style:none;padding:0;}
-  .note-box ul li{padding:2px 0;}
+  .note-box ul li{padding:0 0;}
   .note-box ul li::before{content:"※ ";}
-  .free-box{background:var(--navy);border-radius:12px;padding:28px 32px;text-align:center;margin-bottom:48px;}
+  .free-box{background:var(--navy);border-radius:12px;padding:32px 32px;text-align:center;margin-bottom:48px;}
   .free-title{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700;color:white;margin-bottom:8px;}
-  .free-sub{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:20px;}
-  .free-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
-  .btn-line{background:#048639;color:white;font-weight:700;font-size:14px;padding:13px 24px;border-radius:7px;display:inline-flex;align-items:center;gap:7px;}
-  .btn-tel{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;font-weight:500;font-size:14px;padding:13px 24px;border-radius:7px;display:inline-flex;align-items:center;gap:7px;}
-  .lp-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:32px;}
-  .lp-link{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;color:var(--navy);transition:border-color 0.15s,background 0.15s;}
+  .free-sub{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:24px;}
+  .free-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
+  .btn-line{background:#048639;color:white;font-weight:700;font-size:14px;padding:16px 24px;border-radius:7px;display:inline-flex;align-items:center;gap:8px;}
+  .btn-tel{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;font-weight:500;font-size:14px;padding:16px 24px;border-radius:7px;display:inline-flex;align-items:center;gap:8px;}
+  .lp-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:32px;}
+  .lp-link{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:16px 16px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;color:var(--navy);transition:border-color 0.15s,background 0.15s;}
   .lp-link:hover{border-color:var(--navy);background:var(--blue-soft);}
-  .sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-top:1px solid var(--border);display:flex;gap:10px;padding:10px 16px;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
-  .sticky-line{flex:1;background:#048639;color:white;font-weight:700;font-size:14px;padding:13px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
-  .sticky-tel{flex:1;background:var(--navy);color:white;font-weight:700;font-size:14px;padding:13px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
+  .sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-top:1px solid var(--border);display:flex;gap:8px;padding:8px 16px;box-shadow:0 -1px 12px rgba(0,0,0,0.04);}
+  .sticky-line{flex:1;background:#048639;color:white;font-weight:700;font-size:14px;padding:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .sticky-tel{flex:1;background:var(--navy);color:white;font-weight:700;font-size:14px;padding:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
   @media(max-width:600px){.price-table td:nth-child(2){display:none;}.free-btns{flex-direction:column;}}
 </style>
 <script type="application/ld+json">
@@ -270,6 +270,13 @@
 </script>
 <link rel="stylesheet" href="assets/renew.css">
 <link rel="stylesheet" href="assets/renew-simple.css">
+<style id="nx-ic-style">.nx-ic--lead{margin-right:8px}.s-btn>.nx-ic--lead,.nx-calendar__note>.nx-ic--lead,.kk-you>.nx-ic--lead,.gbp-link>.nx-ic--lead,.btn-line>.nx-ic--lead,.btn-tel>.nx-ic--lead,.sticky-line>.nx-ic--lead,.sticky-tel>.nx-ic--lead,.btn>.nx-ic--lead,.fab>.nx-ic--lead,.cta-btn>.nx-ic--lead,.filter-btn>.nx-ic--lead,.nk-judge__line>.nx-ic--lead,.end-cta-btn>.nx-ic--lead,.footer-tel-btn>.nx-ic--lead{margin-right:0}.nx-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;flex:none;stroke:currentColor;fill:none}</style>
+<style id="nx-tone">
+.hero-inner > .hero-tag:not(#nx-z) { color: #1d2c45 !important; }
+</style>
+<style id="nx-line">
+.hero-inner > .hero-tag:not(#nx-z)::before { background-color: #4b5873 !important; }
+</style>
 </head>
 <body>
 <header>
@@ -423,13 +430,13 @@
     <div class="free-title">見積もりは無料です。まず相談してください。</div>
     <div class="free-sub">「費用が知りたいだけ」「まだ依頼するか決めていない」そんな方も大歓迎です。<br>費用は事前にご説明し、納得いただいてからご依頼いただきます。</div>
     <div class="free-btns">
-      <a href="https://lin.ee/UKhZQbE" class="btn-line">💬 LINEで無料相談</a>
-      <a href="tel:09080688527" class="btn-tel">📞 090-8068-8527</a>
+      <a href="https://lin.ee/UKhZQbE" class="btn-line"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>LINEで無料相談</a>
+      <a href="tel:09080688527" class="btn-tel"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>090-8068-8527</a>
     </div>
   </div>
  
   <!-- 各LPへのリンク -->
-  <p style="font-size:13px;color:var(--text-light);margin-bottom:12px;">各サービスの詳細ページ</p>
+  <p style="font-size:13px;color:var(--text-light);margin-bottom:16px;">各サービスの詳細ページ</p>
   <div class="lp-links">
     <a href="police.html" class="lp-link">警察申請まとめ →</a>
     <a href="fueihou.html" class="lp-link">風営法許可 →</a>
@@ -487,8 +494,8 @@
 </div>
  
 <div class="sticky-bar">
-  <a href="https://lin.ee/UKhZQbE" class="sticky-line">💬 LINEで無料相談</a>
-  <a href="tel:09080688527" class="sticky-tel">📞 今すぐ電話する</a>
+  <a href="https://lin.ee/UKhZQbE" class="sticky-line"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>LINEで無料相談</a>
+  <a href="tel:09080688527" class="sticky-tel"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>今すぐ電話する</a>
 </div>
 </body>
 </html>

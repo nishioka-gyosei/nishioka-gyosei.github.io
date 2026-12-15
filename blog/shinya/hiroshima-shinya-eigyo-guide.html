@@ -300,13 +300,13 @@ a { color: inherit; text-decoration: none; }
 
 /* ========= Header ========= */
 .header { background: var(--paper-2); border-bottom: 1px solid var(--hairline); }
-.header-inner { max-width: 880px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 14px; }
+.header-inner { max-width: 880px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 16px; }
 .badge-shield { width: 44px; height: 44px; flex-shrink: 0; }
 .brand-name { font-family: 'Shippori Mincho B1', serif; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: 0.05em; }
 .brand-en { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 11px; color: var(--muted); }
 .brand-tag { display: none; font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.3em; text-transform: uppercase; }
-.line-btn { background: var(--line-green); color: white; padding: 10px 16px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; }
+.line-btn { background: var(--line-green); color: white; padding: 8px 16px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; }
 .line-btn:hover { background: #036b2e; }
 @media (min-width: 640px) {
   .brand-name { font-size: 24px; }
@@ -315,86 +315,86 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ========= Breadcrumb ========= */
-.breadcrumb { max-width: 880px; margin: 0 auto; padding: 16px 20px 0; font-size: 12px; color: var(--muted); }
+.breadcrumb { max-width: 880px; margin: 0 auto; padding: 16px 24px 0; font-size: 12px; color: var(--muted); }
 .breadcrumb a { color: var(--muted); transition: color 0.15s; }
 .breadcrumb a:hover { color: var(--crimson); }
 .breadcrumb-sep { margin: 0 8px; color: var(--hairline); }
 
 /* ========= Article header ========= */
-.article-header { max-width: 880px; margin: 0 auto; padding: 32px 20px 24px; }
+.article-header { max-width: 880px; margin: 0 auto; padding: 32px 24px 24px; }
 @media (min-width: 768px) { .article-header { padding: 48px 32px 32px; } }
-.article-category { display: inline-block; padding: 4px 12px; background: var(--ink); color: var(--paper); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
+.article-category { display: inline-block; padding: 8px 16px; background: var(--ink); color: var(--paper); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
 .article-title { font-family: 'Shippori Mincho B1', serif; font-size: 28px; font-weight: 700; line-height: 1.4; color: var(--ink); }
 @media (min-width: 768px) { .article-title { font-size: 36px; line-height: 1.3; } }
-.article-meta { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--hairline-soft); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.article-author { display: flex; align-items: center; gap: 10px; }
+.article-meta { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--hairline-soft); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.article-author { display: flex; align-items: center; gap: 8px; }
 .article-author-badge { width: 36px; height: 36px; flex-shrink: 0; }
 .article-author-name { font-family: 'Shippori Mincho B1', serif; font-size: 13px; font-weight: 700; color: var(--ink); }
 .article-author-role { font-size: 11px; color: var(--muted); }
 .article-date { font-family: 'Bodoni Moda', serif; font-size: 12px; }
 
 /* ========= Article body ========= */
-.article-body { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
+.article-body { max-width: 720px; margin: 0 auto; padding: 24px 24px 64px; }
 @media (min-width: 768px) { .article-body { padding: 32px 32px 80px; } }
-.article-body p { margin: 18px 0; font-size: 15px; line-height: 1.95; color: #2A2D38; }
-.article-body h2 { font-family: 'Shippori Mincho B1', serif; font-size: 22px; font-weight: 700; color: var(--ink); margin: 56px 0 20px; padding-top: 32px; border-top: 1px solid var(--hairline-soft); position: relative; line-height: 1.5; }
+.article-body p { margin: 16px 0; font-size: 15px; line-height: 1.95; color: #2A2D38; }
+.article-body h2 { font-family: 'Shippori Mincho B1', serif; font-size: 22px; font-weight: 700; color: var(--ink); margin: 56px 0 24px; padding-top: 32px; border-top: 1px solid var(--hairline-soft); position: relative; line-height: 1.5; }
 .article-body h2::before { content: ''; position: absolute; top: -1px; left: 0; width: 48px; height: 3px; background: var(--crimson); }
 @media (min-width: 768px) { .article-body h2 { font-size: 26px; } }
-.article-body h3 { font-family: 'Shippori Mincho B1', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin: 36px 0 16px; padding-left: 12px; border-left: 4px solid var(--gold); }
-.article-body ul, .article-body ol { margin: 18px 0 18px 24px; }
+.article-body h3 { font-family: 'Shippori Mincho B1', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-left: 16px; border-left: 4px solid var(--gold); }
+.article-body ul, .article-body ol { margin: 16px 0 16px 24px; }
 .article-body li { margin: 8px 0; font-size: 15px; line-height: 1.85; }
 .article-body strong { font-weight: 700; }
 
 /* ========= Lead paragraph (intro) ========= */
-.lead { font-family: 'Shippori Mincho B1', serif; font-size: 16px; line-height: 1.95; color: var(--ink); padding: 4px 0 8px; }
+.lead { font-family: 'Shippori Mincho B1', serif; font-size: 16px; line-height: 1.95; color: var(--ink); padding: 8px 0 8px; }
 @media (min-width: 768px) { .lead { font-size: 17px; } }
 
 /* ========= Conclusion box (結論先出し) ========= */
-.conclusion-box { margin: 32px 0; padding: 20px 24px; background: var(--ink); color: var(--paper); position: relative; }
-.conclusion-box::before { content: '結論'; position: absolute; top: -10px; left: 16px; padding: 2px 12px; background: var(--crimson); color: var(--paper); font-family: 'Shippori Mincho B1', serif; font-size: 11px; letter-spacing: 0.3em; }
+.conclusion-box { margin: 32px 0; padding: 24px 24px; background: var(--ink); color: var(--paper); position: relative; }
+.conclusion-box::before { content: '結論'; position: absolute; top: -10px; left: 16px; padding: 0 16px; background: var(--crimson); color: var(--paper); font-family: 'Shippori Mincho B1', serif; font-size: 11px; letter-spacing: 0.3em; }
 .conclusion-box p { margin: 0; color: var(--paper); font-size: 14px; line-height: 1.85; }
 
 /* ========= Tables ========= */
 .article-body table { width: 100%; margin: 24px 0; border-collapse: collapse; font-size: 14px; background: var(--paper-2); border: 1px solid var(--hairline); }
-.article-body table th { background: var(--ink); color: var(--paper); padding: 12px 14px; text-align: left; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
-.article-body table td { padding: 12px 14px; border-bottom: 1px solid var(--hairline-soft); vertical-align: top; }
+.article-body table th { background: var(--ink); color: var(--paper); padding: 16px 16px; text-align: left; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.article-body table td { padding: 16px 16px; border-bottom: 1px solid var(--hairline-soft); vertical-align: top; }
 .article-body table tr:last-child td { border-bottom: none; }
 
 /* ========= Callout boxes ========= */
-.callout { margin: 32px 0; padding: 20px 24px; background: var(--paper-2); border-left: 4px solid var(--gold); }
-.callout-label { font-family: 'Shippori Mincho B1', serif; font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; }
-.callout p { margin: 4px 0; }
+.callout { margin: 32px 0; padding: 24px 24px; background: var(--paper-2); border-left: 4px solid var(--gold); }
+.callout-label { font-family: 'Shippori Mincho B1', serif; font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; }
+.callout p { margin: 8px 0; }
 .callout.warning { border-left-color: var(--crimson); }
 .callout.warning .callout-label { color: var(--crimson); }
 
 /* ========= Inline CTA ========= */
-.inline-cta { margin: 32px 0; padding: 20px 24px; background: linear-gradient(135deg, var(--paper-2) 0%, var(--cream) 100%); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.inline-cta { margin: 32px 0; padding: 24px 24px; background: linear-gradient(135deg, var(--paper-2) 0%, var(--cream) 100%); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .inline-cta-text { flex: 1; min-width: 200px; }
-.inline-cta-title { font-family: 'Shippori Mincho B1', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.inline-cta-title { font-family: 'Shippori Mincho B1', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
 .inline-cta-desc { font-size: 12px; color: var(--muted); }
-.inline-cta-btn { padding: 10px 20px; background: var(--ink); color: var(--paper); font-size: 13px; letter-spacing: 0.1em; transition: background 0.15s; white-space: nowrap; }
+.inline-cta-btn { padding: 8px 24px; background: var(--ink); color: var(--paper); font-size: 13px; letter-spacing: 0.1em; transition: background 0.15s; white-space: nowrap; }
 .inline-cta-btn:hover { background: var(--crimson); }
 
 /* ========= FAQ ========= */
-.faq-item { margin: 24px 0; padding: 20px 24px; background: var(--paper-2); border: 1px solid var(--hairline-soft); }
-.faq-q { font-family: 'Shippori Mincho B1', serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; padding-left: 28px; position: relative; }
+.faq-item { margin: 24px 0; padding: 24px 24px; background: var(--paper-2); border: 1px solid var(--hairline-soft); }
+.faq-q { font-family: 'Shippori Mincho B1', serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; padding-left: 32px; position: relative; }
 .faq-q::before { content: 'Q'; position: absolute; left: 0; top: -2px; width: 22px; height: 22px; background: var(--crimson); color: var(--paper); font-family: 'Bodoni Moda', serif; display: flex; align-items: center; justify-content: center; font-size: 12px; }
-.faq-a { font-size: 14px; line-height: 1.8; color: var(--ink-soft); padding-left: 28px; position: relative; }
+.faq-a { font-size: 14px; line-height: 1.8; color: var(--ink-soft); padding-left: 32px; position: relative; }
 .faq-a::before { content: 'A'; position: absolute; left: 0; top: -2px; width: 22px; height: 22px; background: var(--gold); color: var(--paper); font-family: 'Bodoni Moda', serif; display: flex; align-items: center; justify-content: center; font-size: 12px; }
 
 /* ========= End CTA section ========= */
-.end-cta { max-width: 720px; margin: 60px auto 40px; padding: 0 20px; }
+.end-cta { max-width: 720px; margin: 64px auto 40px; padding: 0 24px; }
 @media (min-width: 768px) { .end-cta { padding: 0 32px; } }
 .end-cta-card { background: var(--ink); color: var(--paper); padding: 32px 24px; position: relative; overflow: hidden; }
 @media (min-width: 768px) { .end-cta-card { padding: 40px 32px; } }
 .end-cta-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 50%, var(--crimson) 100%); }
 .end-cta-eyebrow { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 12px; color: var(--gold-light); letter-spacing: 0.3em; text-transform: uppercase; }
-.end-cta-title { font-family: 'Shippori Mincho B1', serif; font-size: 20px; font-weight: 700; margin-top: 6px; }
+.end-cta-title { font-family: 'Shippori Mincho B1', serif; font-size: 20px; font-weight: 700; margin-top: 8px; }
 @media (min-width: 768px) { .end-cta-title { font-size: 24px; } }
-.end-cta-desc { margin-top: 12px; font-size: 13px; color: var(--hairline); line-height: 1.85; }
-.end-cta-buttons { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.end-cta-desc { margin-top: 16px; font-size: 13px; color: var(--hairline); line-height: 1.85; }
+.end-cta-buttons { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
 @media (min-width: 600px) { .end-cta-buttons { flex-direction: row; } }
-.end-cta-btn { padding: 14px 20px; text-align: center; font-size: 13px; letter-spacing: 0.1em; transition: all 0.15s; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.end-cta-btn { padding: 16px 24px; text-align: center; font-size: 13px; letter-spacing: 0.1em; transition: all 0.15s; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .end-cta-btn-primary { background: var(--crimson); color: white; }
 .end-cta-btn-primary:hover { background: var(--crimson-dark); }
 .end-cta-btn-line { background: var(--line-green); color: white; }
@@ -403,33 +403,33 @@ a { color: inherit; text-decoration: none; }
 .end-cta-btn-ghost:hover { background: rgba(184,147,74,0.1); }
 
 /* ========= Related articles ========= */
-.related { max-width: 880px; margin: 60px auto; padding: 0 20px; }
+.related { max-width: 880px; margin: 64px auto; padding: 0 24px; }
 @media (min-width: 768px) { .related { padding: 0 32px; } }
-.related-title { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; color: var(--muted); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 4px; }
+.related-title { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; color: var(--muted); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 8px; }
 .related-title-jp { font-family: 'Shippori Mincho B1', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 24px; }
-.related-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.related-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 768px) { .related-grid { grid-template-columns: 1fr 1fr 1fr; } }
-.related-item { background: var(--paper-2); padding: 20px; border: 1px solid var(--hairline-soft); transition: all 0.15s; display: block; }
+.related-item { background: var(--paper-2); padding: 24px; border: 1px solid var(--hairline-soft); transition: all 0.15s; display: block; }
 .related-item:hover { border-color: var(--ink); transform: translateY(-2px); }
 .related-cat { font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.2em; text-transform: uppercase; }
-.related-name { font-family: 'Shippori Mincho B1', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 6px; line-height: 1.5; }
+.related-name { font-family: 'Shippori Mincho B1', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 8px; line-height: 1.5; }
 
 /* ========= Footer ========= */
-.footer { background: var(--ink); color: var(--paper); padding: 40px 20px; text-align: center; }
+.footer { background: var(--ink); color: var(--paper); padding: 40px 24px; text-align: center; }
 .footer-name { font-family: 'Shippori Mincho B1', serif; font-size: 16px; font-weight: 700; margin-top: 16px; }
-.footer-en { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 12px; color: var(--gold-light); margin-top: 4px; }
+.footer-en { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 12px; color: var(--gold-light); margin-top: 8px; }
 .footer-tag { font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.3em; text-transform: uppercase; margin-top: 8px; }
 .footer-info { font-size: 11px; line-height: 1.8; color: var(--hairline); margin-top: 24px; }
-.footer-buttons { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-.footer-tel-btn { padding: 10px 16px; font-size: 12px; font-weight: 500; border: 1px solid var(--gold); color: var(--gold-light); display: inline-flex; align-items: center; gap: 8px; }
-.footer-back { display: inline-block; margin-top: 24px; padding: 10px 20px; border: 1px solid var(--gold); color: var(--gold-light); font-size: 12px; letter-spacing: 0.1em; transition: all 0.15s; }
+.footer-buttons { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
+.footer-tel-btn { padding: 8px 16px; font-size: 12px; font-weight: 500; border: 1px solid var(--gold); color: var(--gold-light); display: inline-flex; align-items: center; gap: 8px; }
+.footer-back { display: inline-block; margin-top: 24px; padding: 8px 24px; border: 1px solid var(--gold); color: var(--gold-light); font-size: 12px; letter-spacing: 0.1em; transition: all 0.15s; }
 .footer-back:hover { background: var(--gold); color: var(--ink); }
 /* GEO直接回答ブロック（フェーズ2改修） */
-.geo-summary{background:var(--paper-2); border-left:4px solid var(--crimson); border-radius:0 8px 8px 0; padding:22px 24px; margin:28px auto; max-width:720px; box-shadow:0 4px 18px rgba(20,23,31,.05);}
-.geo-summary__ttl{font-family:'Shippori Mincho B1',serif; font-weight:700; font-size:15px; color:var(--crimson); margin-bottom:12px; display:flex; align-items:center; gap:9px;}
+.geo-summary{background:var(--paper-2); border-left:4px solid var(--crimson); border-radius:0 8px 8px 0; padding:24px 24px; margin:32px auto; max-width:720px; box-shadow:0 2px 11px rgba(20,23,31,0.025);}
+.geo-summary__ttl{font-family:'Shippori Mincho B1',serif; font-weight:700; font-size:15px; color:var(--crimson); margin-bottom:16px; display:flex; align-items:center; gap:8px;}
 .geo-summary__ttl::before{content:""; width:16px; height:16px; background:var(--crimson); border-radius:50%; display:inline-block; flex:none;}
-.geo-summary ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
-.geo-summary li{position:relative; padding-left:20px; font-size:14px; line-height:1.8; color:var(--ink-soft);}
+.geo-summary ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.geo-summary li{position:relative; padding-left:24px; font-size:14px; line-height:1.8; color:var(--ink-soft);}
 .geo-summary li::before{content:""; position:absolute; left:0; top:.65em; width:7px; height:7px; background:var(--gold); border-radius:50%;}
 .geo-summary strong{color:var(--crimson); font-weight:700;}
 </style>
@@ -443,45 +443,46 @@ a { color: inherit; text-decoration: none; }
 </script>
 <style>
 /* service-page link (blog -> service) */
-.svc-link { margin: 44px 0 40px; padding: 0; box-sizing: border-box; }
-body > .svc-link { max-width: 696px; margin: 44px auto; padding: 0 20px; }
+.svc-link { margin: 48px 0 40px; padding: 0; box-sizing: border-box; }
+body > .svc-link { max-width: 696px; margin: 48px auto; padding: 0 24px; }
 .svc-link__label { font-size: 12px; letter-spacing: 0.12em; color: var(--muted, #6B6657); margin-bottom: 8px; }
-.svc-link__a { display: block; border: 1px solid var(--hairline, #D4CDBB); border-left: 4px solid var(--crimson, #A8252B); background: var(--paper-2, #FFFDF7); padding: 16px 20px; text-decoration: none; color: var(--ink, #14171F); transition: border-color 0.15s, box-shadow 0.15s; }
-.svc-link__a:hover { border-color: var(--gold, #B8934A); box-shadow: 0 6px 18px rgba(20, 23, 31, 0.08); }
+.svc-link__a { display: block; border: 1px solid var(--hairline, #D4CDBB); border-left: 4px solid var(--crimson, #A8252B); background: var(--paper-2, #FFFDF7); padding: 16px 24px; text-decoration: none; color: var(--ink, #14171F); transition: border-color 0.15s, box-shadow 0.15s; }
+.svc-link__a:hover { border-color: var(--gold, #B8934A); box-shadow: 0 3px 11px rgba(20,23,31,0.04); }
 .svc-link__name { display: block; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 17px; line-height: 1.5; }
-.svc-link__sub { display: block; margin-top: 4px; font-size: 13px; color: var(--crimson, #A8252B); }
+.svc-link__sub { display: block; margin-top: 8px; font-size: 13px; color: var(--crimson, #A8252B); }
 </style>
 <style>
 .meta__author a, .article-author-name a { text-decoration: underline; text-decoration-color: rgba(20,23,31,0.25); text-underline-offset: 3px; }
 </style>
 <!-- seo:judge-card-css -->
 <style>
-aside.nk-judge{margin:40px 0;padding:24px 22px;border-radius:14px;background:#14171F;color:#F5F2EB;border:1px solid #2a2e38;box-shadow:0 6px 24px rgba(20,23,31,.12);font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;line-height:1.8;text-align:left}
-aside.nk-judge .nk-judge__eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#14171F;background:#D4B876;border-radius:3px;padding:2px 10px;margin:0 0 10px}
+aside.nk-judge{margin:40px 0;padding:24px 24px;border-radius:14px;background:#14171F;color:#F5F2EB;border:1px solid #2a2e38;box-shadow:0 3px 14px rgba(20,23,31,0.06);font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;line-height:1.8;text-align:left}
+aside.nk-judge .nk-judge__eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#14171F;background:#D4B876;border-radius:3px;padding:0 8px;margin:0 0 8px}
 aside.nk-judge p.nk-judge__title{margin:0 0 8px;padding:0;border:0;font-family:'Shippori Mincho B1','Noto Serif JP','Yu Mincho',serif;font-size:21px;font-weight:800;line-height:1.5;color:#FFFDF7;background:none}
 aside.nk-judge p.nk-judge__desc{margin:0 0 16px;padding:0;font-size:14px;color:#D9D3C5;background:none}
-aside.nk-judge .nk-judge__btns{display:flex;flex-wrap:wrap;gap:10px}
-aside.nk-judge a.nk-judge__line,aside.nk-judge a.nk-judge__more{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px;line-height:1.4}
+aside.nk-judge .nk-judge__btns{display:flex;flex-wrap:wrap;gap:8px}
+aside.nk-judge a.nk-judge__line,aside.nk-judge a.nk-judge__more{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;padding:16px 16px;line-height:1.4}
 aside.nk-judge a.nk-judge__line{background:#048639;color:#fff}
 aside.nk-judge a.nk-judge__more{background:transparent;color:#D4B876;border:1px solid #D4B876}
 aside.nk-judge a:hover{opacity:.9}
 aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
-@media(max-width:520px){aside.nk-judge{padding:20px 16px}aside.nk-judge .nk-judge__btns{flex-direction:column}aside.nk-judge p.nk-judge__title{font-size:19px}}
+@media(max-width:520px){aside.nk-judge{padding:24px 16px}aside.nk-judge .nk-judge__btns{flex-direction:column}aside.nk-judge p.nk-judge__title{font-size:19px}}
 </style>
 <!-- /seo:judge-card-css -->
 <!-- seo:genba-css -->
 <style>
-.monologue{position:relative;background:#FFFDF7;border:1px solid #D4CDBB;border-radius:10px;padding:30px 30px 28px;margin:38px 0;text-align:left}
+.monologue{position:relative;background:#FFFDF7;border:1px solid #D4CDBB;border-radius:10px;padding:32px 32px 32px;margin:40px 0;text-align:left}
 .monologue::before{content:"\201C";position:absolute;top:6px;left:18px;font-family:'Bodoni Moda',Georgia,serif;font-size:74px;line-height:1;color:#D4B876}
-.monologue__label{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:14px;padding-left:46px}
-.monologue__badge{font-size:11px;font-weight:700;color:#fff;background:#A8252B;padding:3px 10px;border-radius:3px;letter-spacing:.06em}
+.monologue__label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding-left:48px}
+.monologue__badge{font-size:11px;font-weight:700;color:#fff;background:#A8252B;padding:0 8px;border-radius:3px;letter-spacing:.06em}
 .monologue__role{font-size:12px;color:#6B6657}
-.monologue p{font-size:15px;line-height:1.95;color:#33363e;margin:0 0 12px}
+.monologue p{font-size:15px;line-height:1.95;color:#33363e;margin:0 0 16px}
 .monologue p:last-child{margin-bottom:0}
-@media(max-width:520px){.monologue{padding:26px 18px 22px}}
+@media(max-width:520px){.monologue{padding:24px 16px 24px}}
 </style>
 <!-- /seo:genba-css -->
 <link rel="stylesheet" href="../../assets/renew-blog.css">
+<style id="nx-ic-style">.nx-ic--lead{margin-right:8px}.s-btn>.nx-ic--lead,.nx-calendar__note>.nx-ic--lead,.kk-you>.nx-ic--lead,.gbp-link>.nx-ic--lead,.btn-line>.nx-ic--lead,.btn-tel>.nx-ic--lead,.sticky-line>.nx-ic--lead,.sticky-tel>.nx-ic--lead,.btn>.nx-ic--lead,.fab>.nx-ic--lead,.cta-btn>.nx-ic--lead,.filter-btn>.nx-ic--lead,.nk-judge__line>.nx-ic--lead,.end-cta-btn>.nx-ic--lead,.footer-tel-btn>.nx-ic--lead{margin-right:0}.nx-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;flex:none;stroke:currentColor;fill:none}</style>
 </head>
 <body>
 
@@ -810,7 +811,7 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
   <p class="nk-judge__title">「うちの店は対象？」<br>写真を送るだけで無料判定</p>
   <p class="nk-judge__desc">物件の外観・周辺の地図・店内の写真をLINEで送ってください。元広島県警察官の行政書士が、風営法の許可がいるのか、深夜営業届で足りるのかを無料でお答えします。強引な営業はしません。</p>
   <div class="nk-judge__btns">
-    <a class="nk-judge__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener">📸 写真を送って相談する</a>
+    <a class="nk-judge__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg>写真を送って相談する</a>
     <a class="nk-judge__more" href="https://nishioka-gyosei.github.io/fuueihou_center.html">無料相談センターを見る →</a>
   </div>
 </aside>
@@ -868,8 +869,8 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
     <h2 class="end-cta-title">深夜営業届出のご相談、お受けします</h2>
     <p class="end-cta-desc">西岡行政書士事務所では、広島県内の深夜営業届出を多数手がけてきた元警察官の行政書士が、開業準備をサポートいたします。「自分の業態が届出対象か知りたい」「物件が決まる前に確認したい」など、契約前の段階からご相談歓迎です。元警察官の視点から、実態に即したアドバイスをさせていただきます。</p>
     <div class="end-cta-buttons">
-      <a href="https://nishioka-gyosei.github.io/simulator.html" class="end-cta-btn end-cta-btn-primary">💴 料金を見積もる</a>
-      <a href="https://script.google.com/macros/s/AKfycbyDLR3C_rjnHAbD4aui1iN_lwHJPC8KdsGP6pSimeHq39bkL2W0oV8aAaR_vf01zituCw/exec" class="end-cta-btn end-cta-btn-ghost">📅 無料相談予約</a>
+      <a href="https://nishioka-gyosei.github.io/simulator.html" class="end-cta-btn end-cta-btn-primary"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>料金を見積もる</a>
+      <a href="https://script.google.com/macros/s/AKfycbyDLR3C_rjnHAbD4aui1iN_lwHJPC8KdsGP6pSimeHq39bkL2W0oV8aAaR_vf01zituCw/exec" class="end-cta-btn end-cta-btn-ghost"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>無料相談予約</a>
       <a href="https://lin.ee/UKhZQbE" class="end-cta-btn end-cta-btn-line">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.78 2 10.4c0 4.14 3.58 7.6 8.41 8.25.33.07.77.22.88.5.1.26.07.67.03.93l-.14.85c-.04.25-.2.98.86.54 1.06-.45 5.73-3.37 7.81-5.77C21.28 14.07 22 12.31 22 10.4 22 5.78 17.52 2 12 2z"/></svg>
         LINEで相談
@@ -897,7 +898,7 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
     </a>
   </div>
   <div style="text-align:center;margin-top:24px;">
-    <a href="../index.html" style="display:inline-block;padding:10px 24px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid #14171F;color:#14171F;transition:all 0.15s;">コラム一覧を見る →</a>
+    <a href="../index.html" style="display:inline-block;padding:8px 24px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid #14171F;color:#14171F;transition:all 0.15s;">コラム一覧を見る →</a>
   </div>
 </section>
 <!-- ========= Footer ========= -->
@@ -920,7 +921,7 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.78 2 10.4c0 4.14 3.58 7.6 8.41 8.25.33.07.77.22.88.5.1.26.07.67.03.93l-.14.85c-.04.25-.2.98.86.54 1.06-.45 5.73-3.37 7.81-5.77C21.28 14.07 22 12.31 22 10.4 22 5.78 17.52 2 12 2z"/></svg>
       LINEで相談
     </a>
-    <a href="tel:09080688527" class="footer-tel-btn">📞 090-8068-8527</a>
+    <a href="tel:09080688527" class="footer-tel-btn"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>090-8068-8527</a>
   </div>
   <a href="../index.html" class="footer-back">← コラム一覧に戻る</a>
 </footer>

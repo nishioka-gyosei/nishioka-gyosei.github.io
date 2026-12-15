@@ -73,9 +73,9 @@
   --radius-xl: 32px;
   --radius-pill: 999px;
 
-  --shadow-soft:  0 4px 18px rgba(13,31,60,0.06);
-  --shadow-card:  0 8px 28px rgba(13,31,60,0.08);
-  --shadow-pop:   0 12px 40px rgba(194,69,62,0.18);
+  --shadow-soft:  0 2px 11px rgba(13,31,60,0.03);
+  --shadow-card:  0 4px 17px rgba(13,31,60,0.04);
+  --shadow-pop:   0 6px 24px rgba(194,69,62,0.09);
 
   --ease: cubic-bezier(.2,.7,.3,1);
 }
@@ -102,20 +102,20 @@ img { max-width: 100%; display: block; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-soft);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 24px;
+  padding: 16px 24px;
 }
-.s-brand { display: flex; align-items: center; gap: 12px; }
+.s-brand { display: flex; align-items: center; gap: 16px; }
 .s-brand__mark { width: 42px; height: 42px; object-fit: contain; }
 .s-brand__txt { line-height: 1.25; }
 .s-brand__ja { font-family: var(--font-serif); font-weight: 700; font-size: 14px; color: var(--navy); letter-spacing: 0.02em; }
-.s-brand__en { font-family: var(--font-display); font-size: 9px; letter-spacing: 0.16em; color: var(--gold); margin-top: 2px; }
-.s-nav { display: flex; align-items: center; gap: 12px; }
-.s-nav a { font-size: 13px; color: var(--text-mid); padding: 8px 12px; border-radius: var(--radius-pill); transition: background 0.2s ease, color 0.2s ease; }
+.s-brand__en { font-family: var(--font-display); font-size: 9px; letter-spacing: 0.16em; color: var(--gold); margin-top: 0; }
+.s-nav { display: flex; align-items: center; gap: 16px; }
+.s-nav a { font-size: 13px; color: var(--text-mid); padding: 8px 16px; border-radius: var(--radius-pill); transition: background 0.2s ease, color 0.2s ease; }
 .s-nav a:hover { background: var(--cream-deep); color: var(--navy); }
 .s-nav__cta {
   background: var(--maple); color: #fff !important;
   font-weight: 700;
-  padding: 10px 20px !important;
+  padding: 8px 24px !important;
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-pop);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -125,7 +125,7 @@ img { max-width: 100%; display: block; }
 /* ============== HERO ============== */
 .s-hero {
   position: relative;
-  padding: 80px 24px 100px;
+  padding: 80px 24px 104px;
   overflow: hidden;
 }
 .s-hero__bg-blob {
@@ -159,7 +159,7 @@ img { max-width: 100%; display: block; }
   padding: 8px 16px;
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-soft);
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   font-weight: 600;
 }
 .s-hero__greet::before { content: "🍁"; font-size: 16px; }
@@ -169,30 +169,30 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
   line-height: 1.55;
   color: var(--navy);
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   letter-spacing: 0.01em;
 }
 .s-hero__title em {
   font-style: normal;
   position: relative;
   background: linear-gradient(transparent 62%, rgba(201,168,76,0.45) 62%);
-  padding: 0 4px;
+  padding: 0 8px;
 }
 .s-hero__title .accent { color: var(--maple); }
 .s-hero__lead {
   font-size: 15.5px;
   line-height: 1.95;
   color: var(--text-mid);
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   max-width: 520px;
 }
 .s-hero__buttons {
-  display: flex; gap: 12px; flex-wrap: wrap;
-  margin-bottom: 28px;
+  display: flex; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 32px;
 }
 .s-btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 16px 28px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 32px;
   border-radius: var(--radius-pill);
   font-weight: 700;
   font-size: 15px;
@@ -207,7 +207,7 @@ img { max-width: 100%; display: block; }
   color: #fff;
   box-shadow: var(--shadow-pop);
 }
-.s-btn--line:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(194,69,62,0.32); }
+.s-btn--line:hover { transform: translateY(-2px); box-shadow: 0 7px 24px rgba(194,69,62,0.16); }
 .s-btn--ghost {
   background: #fff;
   color: var(--navy);
@@ -216,11 +216,11 @@ img { max-width: 100%; display: block; }
 }
 .s-btn--ghost:hover { border-color: var(--maple); color: var(--maple); }
 .s-hero__trust {
-  display: flex; flex-wrap: wrap; gap: 18px;
+  display: flex; flex-wrap: wrap; gap: 16px;
   font-size: 13px;
   color: var(--text-light);
 }
-.s-hero__trust span { display: inline-flex; align-items: center; gap: 6px; }
+.s-hero__trust span { display: inline-flex; align-items: center; gap: 8px; }
 .s-hero__trust span::before { content: "✓"; color: var(--leaf-green); font-weight: 700; }
 .s-hero__visual {
   position: relative;
@@ -236,7 +236,7 @@ img { max-width: 100%; display: block; }
   border-radius: 50%;
   overflow: hidden;
   border: 8px solid #fff;
-  box-shadow: 0 20px 60px rgba(13,31,60,0.20);
+  box-shadow: 0 10px 36px rgba(13,31,60,0.1);
   background: var(--cream-deep);
 }
 .s-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
@@ -244,7 +244,7 @@ img { max-width: 100%; display: block; }
   position: absolute;
   background: #fff;
   border-radius: var(--radius-md);
-  padding: 12px 16px;
+  padding: 16px 16px;
   box-shadow: var(--shadow-card);
   display: flex; align-items: center; gap: 8px;
   font-size: 13px;
@@ -301,7 +301,7 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
   color: var(--navy);
   line-height: 1.55;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .s-section__lead {
   font-size: 15px;
@@ -321,13 +321,13 @@ img { max-width: 100%; display: block; }
 /* ============== "悩み"カード（speech bubbles）============== */
 .s-bubbles {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 18px;
-  margin-top: 30px;
+  gap: 16px;
+  margin-top: 32px;
 }
 .s-bubble {
   background: #fff;
   border-radius: var(--radius-lg);
-  padding: 22px 22px;
+  padding: 24px 24px;
   box-shadow: var(--shadow-soft);
   position: relative;
   border: 1px solid var(--border-soft);
@@ -344,9 +344,9 @@ img { max-width: 100%; display: block; }
   border-bottom: 1px solid var(--border-soft);
 }
 .s-bubble__person {
-  display: flex; align-items: center; gap: 10px;
-  margin-top: 14px;
-  padding-top: 14px;
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px dashed var(--border);
 }
 .s-bubble__avatar {
@@ -364,14 +364,14 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
   line-height: 1.7;
 }
-.s-bubble__text::before { content: "“"; font-size: 22px; color: var(--maple); vertical-align: top; line-height: 0; margin-right: 4px; }
+.s-bubble__text::before { content: "“"; font-size: 22px; color: var(--maple); vertical-align: top; line-height: 0; margin-right: 8px; }
 
 /* ============== Soudan flow (steps) ============== */
 .s-flow {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-top: 36px;
+  gap: 16px;
+  margin-top: 40px;
   position: relative;
 }
 .s-flow::before {
@@ -387,14 +387,14 @@ img { max-width: 100%; display: block; }
   position: relative; z-index: 1;
   background: #fff;
   border-radius: var(--radius-lg);
-  padding: 22px 18px 20px;
+  padding: 24px 16px 24px;
   text-align: center;
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-soft);
 }
 .s-flow-step__num {
   width: 38px; height: 38px;
-  margin: 0 auto 14px;
+  margin: 0 auto 16px;
   background: var(--maple);
   color: #fff;
   border-radius: 50%;
@@ -402,7 +402,7 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 16px;
-  box-shadow: 0 4px 12px rgba(194,69,62,0.30);
+  box-shadow: 0 2px 7px rgba(194,69,62,0.15);
 }
 .s-flow-step__icon { font-size: 28px; margin-bottom: 8px; }
 .s-flow-step__title {
@@ -410,7 +410,7 @@ img { max-width: 100%; display: block; }
   font-size: 15px;
   font-weight: 600;
   color: var(--navy);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   line-height: 1.5;
 }
 .s-flow-step__desc { font-size: 12px; line-height: 1.7; color: var(--text-mid); }
@@ -419,11 +419,11 @@ img { max-width: 100%; display: block; }
 .s-photo-cta {
   background: linear-gradient(135deg, #fff 0%, var(--cream-deep) 100%);
   border-radius: var(--radius-xl);
-  padding: 40px 36px;
+  padding: 40px 40px;
   margin-top: 40px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 36px;
+  gap: 40px;
   align-items: center;
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-card);
@@ -443,28 +443,28 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
   color: var(--navy);
   line-height: 1.5;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .s-photo-cta__head em {
   font-style: normal;
   color: var(--maple);
 }
-.s-photo-cta__body { font-size: 14px; color: var(--text-mid); line-height: 1.9; margin-bottom: 22px; }
+.s-photo-cta__body { font-size: 14px; color: var(--text-mid); line-height: 1.9; margin-bottom: 24px; }
 .s-photo-cta__example {
   background: #fff;
   border-radius: var(--radius-md);
-  padding: 14px 16px;
+  padding: 16px 16px;
   font-size: 12.5px;
   color: var(--text-mid);
   line-height: 1.7;
   border-left: 4px solid var(--maple);
 }
-.s-photo-cta__example b { color: var(--navy); display: block; margin-bottom: 4px; font-size: 13px; }
+.s-photo-cta__example b { color: var(--navy); display: block; margin-bottom: 8px; font-size: 13px; }
 
 /* ============== Q&A ============== */
 .s-qa {
-  display: flex; flex-direction: column; gap: 14px;
-  margin-top: 28px;
+  display: flex; flex-direction: column; gap: 16px;
+  margin-top: 32px;
 }
 .s-qa-item {
   background: #fff;
@@ -475,7 +475,7 @@ img { max-width: 100%; display: block; }
 }
 .s-qa-item.is-open { border-color: var(--maple-soft); box-shadow: var(--shadow-soft); }
 .s-qa-item__q {
-  padding: 18px 22px;
+  padding: 16px 24px;
   cursor: pointer;
   display: flex; gap: 16px; align-items: flex-start;
   font-family: var(--font-jp-soft);
@@ -508,7 +508,7 @@ img { max-width: 100%; display: block; }
 }
 .s-qa-item[open] .s-qa-item__q::after { content: "−"; }
 .s-qa-item__a {
-  padding: 0 22px 22px 66px;
+  padding: 0 24px 24px 64px;
   font-size: 14px; line-height: 1.95;
   color: var(--text-mid);
   position: relative;
@@ -529,7 +529,7 @@ img { max-width: 100%; display: block; }
   grid-template-columns: auto 1fr;
   gap: 32px;
   align-items: center;
-  margin-top: 30px;
+  margin-top: 32px;
   background: #fff;
   border-radius: var(--radius-xl);
   padding: 32px;
@@ -544,8 +544,8 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 0 0 8px rgba(201,168,76,0.15);
 }
 .s-expert__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.s-expert__name-ja { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-.s-expert__name-en { font-family: var(--font-display); font-size: 11px; color: var(--gold); letter-spacing: 0.16em; margin-bottom: 14px; }
+.s-expert__name-ja { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.s-expert__name-en { font-family: var(--font-display); font-size: 11px; color: var(--gold); letter-spacing: 0.16em; margin-bottom: 16px; }
 .s-expert__bio { font-size: 14px; line-height: 1.95; color: var(--text-mid); }
 .s-expert__bio strong { color: var(--maple); font-weight: 700; }
 
@@ -574,11 +574,11 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
   color: #fff;
   line-height: 1.55;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .s-closer__title em { font-style: normal; color: var(--gold-light); }
-.s-closer__sub { font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.7); max-width: 540px; margin: 0 auto 28px; }
-.s-closer__buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.s-closer__sub { font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.7); max-width: 540px; margin: 0 auto 32px; }
+.s-closer__buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .s-closer__buttons .s-btn--ghost { background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255,255,255,0.25); }
 .s-closer__buttons .s-btn--ghost:hover { border-color: var(--gold); color: var(--gold); }
 
@@ -586,16 +586,16 @@ img { max-width: 100%; display: block; }
 .s-footer {
   background: var(--navy-deep);
   color: rgba(255,255,255,0.7);
-  padding: 36px 24px;
+  padding: 40px 24px;
   text-align: center;
   font-size: 13px;
   line-height: 1.85;
 }
-.s-footer__mark { width: 52px; height: 52px; margin: 0 auto 12px; display: block; }
+.s-footer__mark { width: 52px; height: 52px; margin: 0 auto 16px; display: block; }
 .s-footer__wordmark { font-family: var(--font-serif); font-weight: 700; color: #fff; font-size: 14px; }
-.s-footer__wordmark small { display: block; font-family: var(--font-display); color: var(--gold); font-size: 9px; letter-spacing: 0.16em; margin-top: 3px; }
-.s-footer p { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,0.5); }
-.s-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 14px; }
+.s-footer__wordmark small { display: block; font-family: var(--font-display); color: var(--gold); font-size: 9px; letter-spacing: 0.16em; margin-top: 0; }
+.s-footer p { margin-top: 16px; font-size: 12px; color: rgba(255,255,255,0.5); }
+.s-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 16px; }
 .s-footer__links a { font-size: 11px; color: rgba(255,255,255,0.45); transition: color 0.2s ease; }
 .s-footer__links a:hover { color: var(--gold); }
 
@@ -607,19 +607,19 @@ img { max-width: 100%; display: block; }
   background: linear-gradient(135deg, var(--maple), #b03832);
   color: #fff;
   font-weight: 700;
-  padding: 16px 22px;
+  padding: 16px 24px;
   border-radius: var(--radius-pill);
-  box-shadow: 0 12px 32px rgba(194,69,62,0.40);
-  display: inline-flex; align-items: center; gap: 10px;
+  box-shadow: 0 6px 19px rgba(194,69,62,0.2);
+  display: inline-flex; align-items: center; gap: 8px;
   font-size: 14px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.s-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(194,69,62,0.50); }
+.s-fab:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(194,69,62,0.25); }
 .s-fab::before { content: "💬"; font-size: 18px; }
 
 /* ============== Responsive ============== */
 @media (max-width: 820px) {
-  .s-hero__inner { grid-template-columns: 1fr; gap: 36px; }
+  .s-hero__inner { grid-template-columns: 1fr; gap: 40px; }
   .s-hero-photo-wrap { width: 260px; height: 260px; margin: 0 auto; }
   .s-hero-badge--1 { left: -10px; }
   .s-hero-badge--2 { right: -10px; }
@@ -629,7 +629,7 @@ img { max-width: 100%; display: block; }
   .s-photo-cta { grid-template-columns: 1fr; padding: 32px 24px; }
   .s-expert { grid-template-columns: 1fr; text-align: center; }
   .s-expert__photo { margin: 0 auto; }
-  .s-section { padding: 56px 20px; }
+  .s-section { padding: 56px 24px; }
 }
 </style>
 
@@ -944,6 +944,34 @@ img { max-width: 100%; display: block; }
   ]
 }
 </script>
+<style id="nx-ic-style">.nx-ic--lead{margin-right:8px}.s-btn>.nx-ic--lead,.nx-calendar__note>.nx-ic--lead,.kk-you>.nx-ic--lead,.gbp-link>.nx-ic--lead,.btn-line>.nx-ic--lead,.btn-tel>.nx-ic--lead,.sticky-line>.nx-ic--lead,.sticky-tel>.nx-ic--lead,.btn>.nx-ic--lead,.fab>.nx-ic--lead,.cta-btn>.nx-ic--lead,.filter-btn>.nx-ic--lead,.nk-judge__line>.nx-ic--lead,.end-cta-btn>.nx-ic--lead,.footer-tel-btn>.nx-ic--lead{margin-right:0}.nx-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;flex:none;stroke:currentColor;fill:none}</style>
+<style id="nx-tone">
+.s-brand__txt > .s-brand__en:not(#nx-z) { color: #4b5873 !important; }
+.s-bubble > .s-bubble__text:not(#nx-z)::before { color: #1d2c45 !important; }
+.s-closer__sub > small:not(#nx-z) { color: rgba(255,255,255,0.78) !important; }
+.s-closer__title > em:not(#nx-z) { color: #ffffff !important; }
+.s-expert > div > .s-expert__name-en:not(#nx-z) { color: #4b5873 !important; }
+.s-expert__bio > strong:not(#nx-z) { color: #1d2c45 !important; }
+.s-flow-step__desc > small:not(#nx-z) { color: #1d2c45 !important; }
+.s-footer__wordmark > small:not(#nx-z) { color: #ffffff !important; }
+.s-hero-badge.s-hero-badge--1 > span > strong:not(#nx-z) { color: #1d2c45 !important; }
+.s-hero-badge.s-hero-badge--2 > span > strong:not(#nx-z) { color: #1d2c45 !important; }
+.s-hero-badge.s-hero-badge--3 > span > strong:not(#nx-z) { color: #1d2c45 !important; }
+.s-hero__copy > .s-hero__greet:not(#nx-z) { color: #1d2c45 !important; }
+.s-hero__copy > .s-hero__greet:not(#nx-z)::before { color: #1d2c45 !important; }
+.s-hero__greet > em:not(#nx-z) { color: #1d2c45 !important; }
+.s-hero__lead > strong:not(#nx-z) { color: #1d2c45 !important; }
+.s-hero__title > .accent:not(#nx-z) { color: #1d2c45 !important; }
+.s-photo-cta__head > em:not(#nx-z) { color: #1d2c45 !important; }
+.s-qa-item__a > a:not(#nx-z) { color: #1d2c45 !important; }
+.s-qa-item__a > strong:not(#nx-z) { color: #1d2c45 !important; }
+.s-section__inner > .s-section__eyebrow:not(#nx-z) { color: #4b5873 !important; }
+.s-section__lead > a:not(#nx-z) { color: #1d2c45 !important; }
+</style>
+<style id="nx-line">
+.s-expert > .s-expert__photo:not(#nx-z) { border-bottom-color: #1d2c45 !important; border-left-color: #1d2c45 !important; border-right-color: #1d2c45 !important; border-top-color: #1d2c45 !important; }
+.s-section__inner > .s-section__eyebrow:not(#nx-z)::before { background-color: #4b5873 !important; }
+</style>
 </head>
 <body>
 
@@ -958,7 +986,7 @@ img { max-width: 100%; display: block; }
   </a>
   <nav class="s-nav">
     <a href="fueihou.html">詳しい料金</a>
-    <a href="https://nishioka-gyosei.github.io/blog/">📚 コラム</a>
+    <a href="https://nishioka-gyosei.github.io/blog/"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>コラム</a>
     <a class="s-nav__cta" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer">無料で相談する</a>
   </nav>
 </header>
@@ -980,7 +1008,7 @@ img { max-width: 100%; display: block; }
       </p>
       <div class="s-hero__buttons">
         <a class="s-btn s-btn--line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer">
-          💬 LINE で気軽に相談する
+          <svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>LINE で気軽に相談する
         </a>
         <a class="s-btn s-btn--ghost" href="#flow">
           相談の流れを見る
@@ -1000,15 +1028,15 @@ img { max-width: 100%; display: block; }
           <img src="assets/photo.jpg" alt="行政書士 西岡祐也">
         </div>
         <div class="s-hero-badge s-hero-badge--1">
-          <span class="s-hero-badge__icon">🚓</span>
+          <span class="s-hero-badge__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18v-6a5 5 0 1 1 10 0v6" /><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /><path d="M21 12h1" /><path d="M18.5 4.5 18 5" /><path d="M2 12h1" /><path d="M12 2v1" /><path d="m4.929 4.929.707.707" /><path d="M12 12v6" /></svg></span>
           <span>元警察官<strong>13年</strong></span>
         </div>
         <div class="s-hero-badge s-hero-badge--2">
-          <span class="s-hero-badge__icon">💬</span>
+          <span class="s-hero-badge__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span>
           <span>LINE<strong>24h</strong>OK</span>
         </div>
         <div class="s-hero-badge s-hero-badge--3">
-          <span class="s-hero-badge__icon">💰</span>
+          <span class="s-hero-badge__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></svg></span>
           <span>相談<strong>0円</strong></span>
         </div>
       </div>
@@ -1023,49 +1051,49 @@ img { max-width: 100%; display: block; }
     <h2 class="s-section__title">「これ、ウチも対象なの？」<br>そんな声に、ぜんぶ答えます。</h2>
     <p class="s-section__lead">
       「相談するほどのことかな…」と迷う方ほど、お電話ください。<br>
-      ※ LINE は仕様上、通知が届かないことがあります。お急ぎの方は <a href="tel:09080688527" style="color: var(--maple); font-weight: 600; text-decoration: underline;">📞 090-8068-8527</a> までお電話ください。<br>
+      ※ LINE は仕様上、通知が届かないことがあります。お急ぎの方は <a href="tel:09080688527" style="color: var(--maple); font-weight: 600; text-decoration: underline;"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>090-8068-8527</a> までお電話ください。<br>
       実際にいただいたご相談の例です。あなたの状況に近いものがあるかも。
     </p>
     <div class="s-bubbles">
       <div class="s-bubble">
         <div class="s-bubble__text">これからガールズバーをオープンしたいんですが、風営法と深夜営業届、どっちが必要ですか？</div>
         <div class="s-bubble__person">
-          <div class="s-bubble__avatar">👩</div>
+          <div class="s-bubble__avatar"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg></div>
           <div class="s-bubble__person-text">30代女性／オーナー予定</div>
         </div>
       </div>
       <div class="s-bubble">
         <div class="s-bubble__text">店舗物件を内見中。風営法的にOKな立地なのか、契約前に確認したいです。</div>
         <div class="s-bubble__person">
-          <div class="s-bubble__avatar">👨</div>
+          <div class="s-bubble__avatar"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg></div>
           <div class="s-bubble__person-text">40代男性／物件選定中</div>
         </div>
       </div>
       <div class="s-bubble">
         <div class="s-bubble__text">5年前に罰金歴があります。許可って取れるんですか？</div>
         <div class="s-bubble__person">
-          <div class="s-bubble__avatar">🧑</div>
+          <div class="s-bubble__avatar"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg></div>
           <div class="s-bubble__person-text">不安を抱えるオーナーさん</div>
         </div>
       </div>
       <div class="s-bubble">
         <div class="s-bubble__text">ぶっちゃけ、いくらかかるんですか？</div>
         <div class="s-bubble__person">
-          <div class="s-bubble__avatar">💰</div>
+          <div class="s-bubble__avatar"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></svg></div>
           <div class="s-bubble__person-text">予算を組みたい方</div>
         </div>
       </div>
       <div class="s-bubble">
         <div class="s-bubble__text">他で「ウチは無理」と断られたんですが、本当に無理ですか？</div>
         <div class="s-bubble__person">
-          <div class="s-bubble__avatar">😟</div>
+          <div class="s-bubble__avatar"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 10V9" /><path d="M9 10V9" /><path d="M9 16a5 5 0 0 1 6 0" /><circle cx="12" cy="12" r="10" /></svg></div>
           <div class="s-bubble__person-text">セカンドオピニオン希望</div>
         </div>
       </div>
       <div class="s-bubble">
         <div class="s-bubble__text">オープン日が決まっています。いつまでに動けば間に合いますか？</div>
         <div class="s-bubble__person">
-          <div class="s-bubble__avatar">⏰</div>
+          <div class="s-bubble__avatar"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M5 3 2 6" /><path d="m22 6-3-3" /><path d="M6.38 18.7 4 21" /><path d="M17.64 18.67 20 21" /></svg></div>
           <div class="s-bubble__person-text">時間との戦い</div>
         </div>
       </div>
@@ -1082,25 +1110,25 @@ img { max-width: 100%; display: block; }
     <div class="s-flow">
       <div class="s-flow-step">
         <div class="s-flow-step__num">1</div>
-        <div class="s-flow-step__icon">📱</div>
+        <div class="s-flow-step__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></div>
         <div class="s-flow-step__title">LINE でメッセージ</div>
         <div class="s-flow-step__desc">業態・場所・状況を一言。写真があれば添えてください。</div>
       </div>
       <div class="s-flow-step">
         <div class="s-flow-step__num">2</div>
-        <div class="s-flow-step__icon">🍁</div>
+        <div class="s-flow-step__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg></div>
         <div class="s-flow-step__title">西岡が返信</div>
         <div class="s-flow-step__desc">通常24時間以内に。元警察官の視点で「ここが論点ですね」と整理します。<br><small style="color:var(--maple); font-weight:600;">※お急ぎはお電話を</small></div>
       </div>
       <div class="s-flow-step">
         <div class="s-flow-step__num">3</div>
-        <div class="s-flow-step__icon">💬</div>
+        <div class="s-flow-step__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></div>
         <div class="s-flow-step__title">気が済むまでやり取り</div>
         <div class="s-flow-step__desc">写真の追加・追加質問など、何度でもどうぞ。営業電話はかけません。</div>
       </div>
       <div class="s-flow-step">
         <div class="s-flow-step__num">4</div>
-        <div class="s-flow-step__icon">🤝</div>
+        <div class="s-flow-step__icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg></div>
         <div class="s-flow-step__title">納得してから判断</div>
         <div class="s-flow-step__desc">自分で進めるか、依頼するか、もう少し考えるか——お任せください。</div>
       </div>
@@ -1118,7 +1146,7 @@ img { max-width: 100%; display: block; }
           物件の <strong>外観・周辺の地図・店内</strong> どれでも構いません。LINE で送ってもらえれば、警察が何を確かめるかを踏まえて判定します。
         </div>
         <a class="s-btn s-btn--line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer">
-          📸 写真を送って相談する
+          <svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg>写真を送って相談する
         </a>
       </div>
       <div class="s-photo-cta__example">
@@ -1189,7 +1217,7 @@ img { max-width: 100%; display: block; }
         <summary class="s-qa-item__q">深夜だけど質問していい？</summary>
         <div class="s-qa-item__a">
           LINEなら24時間いつでもメッセージOKです。返信は翌営業日になることが多いですが、土日祝も対応しています。<br>
-          <strong style="color: var(--maple);">※ LINE は仕様上、通知が届かないことがあります。</strong>お急ぎの場合は、その旨をメッセージに添えていただくか、<a href="tel:09080688527" style="color: var(--maple); font-weight: 600; text-decoration: underline;">📞 090-8068-8527</a> までお電話ください。
+          <strong style="color: var(--maple);">※ LINE は仕様上、通知が届かないことがあります。</strong>お急ぎの場合は、その旨をメッセージに添えていただくか、<a href="tel:09080688527" style="color: var(--maple); font-weight: 600; text-decoration: underline;"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>090-8068-8527</a> までお電話ください。
         </div>
       </details>
       <details class="s-qa-item">
@@ -1215,10 +1243,10 @@ img { max-width: 100%; display: block; }
         </p>
         <div class="s-closer__buttons">
           <a class="s-btn s-btn--line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer">
-            💬 LINE で無料相談する
+            <svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>LINE で無料相談する
           </a>
           <a class="s-btn s-btn--ghost" href="tel:09080688527">
-            📞 090-8068-8527
+            <svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>090-8068-8527
           </a>
         </div>
       </div>

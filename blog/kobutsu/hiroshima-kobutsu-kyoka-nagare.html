@@ -299,127 +299,127 @@ a { color: inherit; text-decoration: none; }
 .fade-up { animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 .header { background: var(--paper-2); border-bottom: 1px solid var(--hairline); }
-.header-inner { max-width: 880px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 14px; }
+.header-inner { max-width: 880px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 16px; }
 .badge-shield { width: 44px; height: 44px; flex-shrink: 0; }
 .brand-name { font-family: 'Shippori Mincho B1', serif; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: 0.05em; }
 .brand-en { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 11px; color: var(--muted); }
 .brand-tag { display: none; font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.3em; text-transform: uppercase; }
-.line-btn { background: var(--line-green); color: white; padding: 10px 16px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; }
+.line-btn { background: var(--line-green); color: white; padding: 8px 16px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; }
 .line-btn:hover { background: #036b2e; }
 @media (min-width: 640px) { .brand-name { font-size: 24px; } .brand-tag { display: inline-block; margin-left: 8px; } .badge-shield { width: 48px; height: 48px; } }
 
-.breadcrumb { max-width: 880px; margin: 0 auto; padding: 16px 20px 0; font-size: 12px; color: var(--muted); }
+.breadcrumb { max-width: 880px; margin: 0 auto; padding: 16px 24px 0; font-size: 12px; color: var(--muted); }
 .breadcrumb a { color: var(--muted); transition: color 0.15s; }
 .breadcrumb a:hover { color: var(--crimson); }
 .breadcrumb-sep { margin: 0 8px; color: var(--hairline); }
 
-.article-header { max-width: 880px; margin: 0 auto; padding: 32px 20px 24px; }
+.article-header { max-width: 880px; margin: 0 auto; padding: 32px 24px 24px; }
 @media (min-width: 768px) { .article-header { padding: 48px 32px 32px; } }
-.article-category { display: inline-block; padding: 4px 12px; background: var(--ink); color: var(--paper); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
+.article-category { display: inline-block; padding: 8px 16px; background: var(--ink); color: var(--paper); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
 .article-title { font-family: 'Shippori Mincho B1', serif; font-size: 28px; font-weight: 700; line-height: 1.4; color: var(--ink); }
 @media (min-width: 768px) { .article-title { font-size: 36px; line-height: 1.3; } }
-.article-meta { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--hairline-soft); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.article-author { display: flex; align-items: center; gap: 10px; }
+.article-meta { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--hairline-soft); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.article-author { display: flex; align-items: center; gap: 8px; }
 .article-author-badge { width: 36px; height: 36px; flex-shrink: 0; }
 .article-author-name { font-family: 'Shippori Mincho B1', serif; font-size: 13px; font-weight: 700; color: var(--ink); }
 .article-author-role { font-size: 11px; color: var(--muted); }
 .article-date { font-family: 'Bodoni Moda', serif; font-size: 12px; }
 
-.article-body { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
+.article-body { max-width: 720px; margin: 0 auto; padding: 24px 24px 64px; }
 @media (min-width: 768px) { .article-body { padding: 32px 32px 80px; } }
-.article-body p { margin: 18px 0; font-size: 15px; line-height: 1.95; color: #2A2D38; }
-.article-body h2 { font-family: 'Shippori Mincho B1', serif; font-size: 22px; font-weight: 700; color: var(--ink); margin: 56px 0 20px; padding-top: 32px; border-top: 1px solid var(--hairline-soft); position: relative; line-height: 1.5; }
+.article-body p { margin: 16px 0; font-size: 15px; line-height: 1.95; color: #2A2D38; }
+.article-body h2 { font-family: 'Shippori Mincho B1', serif; font-size: 22px; font-weight: 700; color: var(--ink); margin: 56px 0 24px; padding-top: 32px; border-top: 1px solid var(--hairline-soft); position: relative; line-height: 1.5; }
 .article-body h2::before { content: ''; position: absolute; top: -1px; left: 0; width: 48px; height: 3px; background: var(--crimson); }
 @media (min-width: 768px) { .article-body h2 { font-size: 26px; } }
-.article-body h3 { font-family: 'Shippori Mincho B1', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin: 36px 0 16px; padding-left: 12px; border-left: 4px solid var(--gold); }
-.article-body ul, .article-body ol { margin: 18px 0 18px 24px; }
+.article-body h3 { font-family: 'Shippori Mincho B1', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-left: 16px; border-left: 4px solid var(--gold); }
+.article-body ul, .article-body ol { margin: 16px 0 16px 24px; }
 .article-body li { margin: 8px 0; font-size: 15px; line-height: 1.85; }
 .article-body strong { font-weight: 700; }
 
-.lead { font-family: 'Shippori Mincho B1', serif; font-size: 16px; line-height: 1.95; color: var(--ink); padding: 4px 0 8px; }
+.lead { font-family: 'Shippori Mincho B1', serif; font-size: 16px; line-height: 1.95; color: var(--ink); padding: 8px 0 8px; }
 @media (min-width: 768px) { .lead { font-size: 17px; } }
 
-.geo-summary { margin: 28px 0; padding: 18px 22px; background: var(--paper-2); border: 1px solid var(--hairline-soft); border-left: 4px solid var(--crimson); }
+.geo-summary { margin: 32px 0; padding: 16px 24px; background: var(--paper-2); border: 1px solid var(--hairline-soft); border-left: 4px solid var(--crimson); }
 .geo-summary-label { font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 8px; }
 .geo-summary p { margin: 0; font-size: 14px; line-height: 1.85; color: var(--ink-soft); }
 
-.conclusion-box { margin: 32px 0; padding: 20px 24px; background: var(--ink); color: var(--paper); position: relative; }
-.conclusion-box::before { content: '結論'; position: absolute; top: -10px; left: 16px; padding: 2px 12px; background: var(--crimson); color: var(--paper); font-family: 'Shippori Mincho B1', serif; font-size: 11px; letter-spacing: 0.3em; }
+.conclusion-box { margin: 32px 0; padding: 24px 24px; background: var(--ink); color: var(--paper); position: relative; }
+.conclusion-box::before { content: '結論'; position: absolute; top: -10px; left: 16px; padding: 0 16px; background: var(--crimson); color: var(--paper); font-family: 'Shippori Mincho B1', serif; font-size: 11px; letter-spacing: 0.3em; }
 .conclusion-box p { margin: 0; color: var(--paper); font-size: 14px; line-height: 1.85; }
 
-.article-body table { width: 100%; margin: 20px 0; border-collapse: collapse; font-size: 14px; background: var(--paper-2); border: 1px solid var(--hairline); }
-.article-body table th { background: var(--ink); color: var(--paper); padding: 11px 14px; text-align: left; font-size: 12px; font-weight: 500; }
-.article-body table td { padding: 11px 14px; border-bottom: 1px solid var(--hairline-soft); vertical-align: top; }
+.article-body table { width: 100%; margin: 24px 0; border-collapse: collapse; font-size: 14px; background: var(--paper-2); border: 1px solid var(--hairline); }
+.article-body table th { background: var(--ink); color: var(--paper); padding: 8px 16px; text-align: left; font-size: 12px; font-weight: 500; }
+.article-body table td { padding: 8px 16px; border-bottom: 1px solid var(--hairline-soft); vertical-align: top; }
 .article-body table tr:last-child td { border-bottom: none; }
-.badge-req { display: inline-block; padding: 1px 7px; background: var(--crimson); color: #fff; font-size: 11px; font-weight: 700; }
-.badge-ok  { display: inline-block; padding: 1px 7px; background: #2a7a3b; color: #fff; font-size: 11px; font-weight: 700; }
+.badge-req { display: inline-block; padding: 0 8px; background: var(--crimson); color: #fff; font-size: 11px; font-weight: 700; }
+.badge-ok  { display: inline-block; padding: 0 8px; background: #2a7a3b; color: #fff; font-size: 11px; font-weight: 700; }
 
 /* 警察署マップ風テーブル */
 .station-table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 14px; }
-.station-table th { background: var(--ink); color: var(--paper); padding: 10px 14px; text-align: left; font-size: 12px; }
-.station-table td { padding: 10px 14px; border-bottom: 1px solid var(--hairline-soft); background: var(--paper-2); }
+.station-table th { background: var(--ink); color: var(--paper); padding: 8px 16px; text-align: left; font-size: 12px; }
+.station-table td { padding: 8px 16px; border-bottom: 1px solid var(--hairline-soft); background: var(--paper-2); }
 .station-table tr:nth-child(even) td { background: var(--cream); }
 
 /* ステップフロー */
 .step-flow { margin: 24px 0; }
 .step-flow-item { display: flex; gap: 0; position: relative; }
 .step-flow-item:not(:last-child)::after { content: ''; position: absolute; left: 22px; top: 56px; width: 2px; height: calc(100% - 40px); background: var(--hairline); z-index: 0; }
-.step-flow-left { flex-shrink: 0; width: 46px; display: flex; flex-direction: column; align-items: center; padding-top: 14px; }
+.step-flow-left { flex-shrink: 0; width: 46px; display: flex; flex-direction: column; align-items: center; padding-top: 16px; }
 .step-flow-circle { width: 44px; height: 44px; background: var(--ink); color: var(--paper); font-family: 'Bodoni Moda', serif; font-size: 14px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 1; position: relative; }
-.step-flow-body { flex: 1; padding: 12px 0 28px 20px; }
+.step-flow-body { flex: 1; padding: 16px 0 32px 24px; }
 .step-flow-title { font-family: 'Shippori Mincho B1', serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
 .step-flow-content { font-size: 14px; line-height: 1.85; color: var(--ink-soft); }
-.step-flow-content ul { margin: 8px 0 0 20px; }
-.step-flow-content li { margin: 4px 0; font-size: 14px; }
+.step-flow-content ul { margin: 8px 0 0 24px; }
+.step-flow-content li { margin: 8px 0; font-size: 14px; }
 
-.callout { margin: 20px 0; padding: 16px 20px; background: var(--paper-2); border-left: 4px solid var(--gold); }
-.callout-label { font-family: 'Shippori Mincho B1', serif; font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.2em; margin-bottom: 6px; }
-.callout p { margin: 4px 0; font-size: 14px; }
+.callout { margin: 24px 0; padding: 16px 24px; background: var(--paper-2); border-left: 4px solid var(--gold); }
+.callout-label { font-family: 'Shippori Mincho B1', serif; font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.2em; margin-bottom: 8px; }
+.callout p { margin: 8px 0; font-size: 14px; }
 .callout.warning { border-left-color: var(--crimson); }
 .callout.warning .callout-label { color: var(--crimson); }
 .callout.info { border-left-color: var(--ink); }
 .callout.info .callout-label { color: var(--ink); }
 
-.monologue { margin: 32px 0; padding: 24px 28px; background: var(--paper-2); border-left: 4px solid var(--ink); position: relative; font-family: 'Shippori Mincho B1', serif; }
+.monologue { margin: 32px 0; padding: 24px 32px; background: var(--paper-2); border-left: 4px solid var(--ink); position: relative; font-family: 'Shippori Mincho B1', serif; }
 .monologue::before { content: '"'; position: absolute; top: -10px; left: 14px; font-family: 'Bodoni Moda', serif; font-size: 64px; color: var(--gold); line-height: 1; font-style: italic; }
-.monologue p { margin: 0 0 12px; font-size: 15px; line-height: 2; color: var(--ink-soft); padding-left: 8px; }
+.monologue p { margin: 0 0 16px; font-size: 15px; line-height: 2; color: var(--ink-soft); padding-left: 8px; }
 .monologue p:last-child { margin-bottom: 0; }
 .monologue-note { font-size: 12px; color: var(--muted); margin-top: 8px; padding-left: 8px; }
 
 /* 古物13種テーブル（コンパクト） */
 .kobutsu-table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 13px; }
-.kobutsu-table th { background: var(--ink); color: var(--paper); padding: 9px 12px; text-align: left; font-size: 11px; }
-.kobutsu-table td { padding: 8px 12px; border-bottom: 1px solid var(--hairline-soft); background: var(--paper-2); }
+.kobutsu-table th { background: var(--ink); color: var(--paper); padding: 8px 16px; text-align: left; font-size: 11px; }
+.kobutsu-table td { padding: 8px 16px; border-bottom: 1px solid var(--hairline-soft); background: var(--paper-2); }
 .kobutsu-table tr:nth-child(even) td { background: var(--cream); }
 .kobutsu-table .num { font-family: 'Bodoni Moda', serif; color: var(--gold); font-size: 12px; }
 
-.inline-cta { margin: 32px 0; padding: 20px 24px; background: linear-gradient(135deg, var(--paper-2) 0%, var(--cream) 100%); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.inline-cta { margin: 32px 0; padding: 24px 24px; background: linear-gradient(135deg, var(--paper-2) 0%, var(--cream) 100%); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .inline-cta-text { flex: 1; min-width: 200px; }
-.inline-cta-title { font-family: 'Shippori Mincho B1', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.inline-cta-title { font-family: 'Shippori Mincho B1', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
 .inline-cta-desc { font-size: 12px; color: var(--muted); }
-.inline-cta-btn { padding: 10px 20px; background: var(--ink); color: var(--paper); font-size: 13px; letter-spacing: 0.1em; transition: background 0.15s; white-space: nowrap; }
+.inline-cta-btn { padding: 8px 24px; background: var(--ink); color: var(--paper); font-size: 13px; letter-spacing: 0.1em; transition: background 0.15s; white-space: nowrap; }
 .inline-cta-btn:hover { background: var(--crimson); }
 
-.faq-item { margin: 24px 0; padding: 20px 24px; background: var(--paper-2); border: 1px solid var(--hairline-soft); }
-.faq-q { font-family: 'Shippori Mincho B1', serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; padding-left: 28px; position: relative; }
+.faq-item { margin: 24px 0; padding: 24px 24px; background: var(--paper-2); border: 1px solid var(--hairline-soft); }
+.faq-q { font-family: 'Shippori Mincho B1', serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; padding-left: 32px; position: relative; }
 .faq-q::before { content: 'Q'; position: absolute; left: 0; top: -2px; width: 22px; height: 22px; background: var(--crimson); color: var(--paper); font-family: 'Bodoni Moda', serif; display: flex; align-items: center; justify-content: center; font-size: 12px; }
-.faq-a { font-size: 14px; line-height: 1.85; color: var(--ink-soft); padding-left: 28px; position: relative; }
+.faq-a { font-size: 14px; line-height: 1.85; color: var(--ink-soft); padding-left: 32px; position: relative; }
 .faq-a::before { content: 'A'; position: absolute; left: 0; top: -2px; width: 22px; height: 22px; background: var(--gold); color: var(--paper); font-family: 'Bodoni Moda', serif; display: flex; align-items: center; justify-content: center; font-size: 12px; }
 .faq-intro { font-family: 'Shippori Mincho B1', serif; font-style: italic; color: var(--muted); margin: -8px 0 24px; font-size: 14px; }
 
-.end-cta { max-width: 720px; margin: 60px auto 40px; padding: 0 20px; }
+.end-cta { max-width: 720px; margin: 64px auto 40px; padding: 0 24px; }
 @media (min-width: 768px) { .end-cta { padding: 0 32px; } }
 .end-cta-card { background: var(--ink); color: var(--paper); padding: 32px 24px; position: relative; overflow: hidden; }
 @media (min-width: 768px) { .end-cta-card { padding: 40px 32px; } }
 .end-cta-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 50%, var(--crimson) 100%); }
 .end-cta-eyebrow { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 12px; color: var(--gold-light); letter-spacing: 0.3em; text-transform: uppercase; }
-.end-cta-title { font-family: 'Shippori Mincho B1', serif; font-size: 20px; font-weight: 700; margin-top: 6px; }
+.end-cta-title { font-family: 'Shippori Mincho B1', serif; font-size: 20px; font-weight: 700; margin-top: 8px; }
 @media (min-width: 768px) { .end-cta-title { font-size: 24px; } }
-.end-cta-desc { margin-top: 12px; font-size: 13px; color: var(--hairline); line-height: 1.85; }
-.end-cta-buttons { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.end-cta-desc { margin-top: 16px; font-size: 13px; color: var(--hairline); line-height: 1.85; }
+.end-cta-buttons { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
 @media (min-width: 600px) { .end-cta-buttons { flex-direction: row; } }
-.end-cta-btn { padding: 14px 20px; text-align: center; font-size: 13px; letter-spacing: 0.1em; transition: all 0.15s; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.end-cta-btn { padding: 16px 24px; text-align: center; font-size: 13px; letter-spacing: 0.1em; transition: all 0.15s; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .end-cta-btn-primary { background: var(--crimson); color: white; }
 .end-cta-btn-primary:hover { background: var(--crimson-dark); }
 .end-cta-btn-line { background: var(--line-green); color: white; }
@@ -427,25 +427,25 @@ a { color: inherit; text-decoration: none; }
 .end-cta-btn-ghost { background: transparent; color: var(--gold-light); border: 1px solid var(--gold); }
 .end-cta-btn-ghost:hover { background: rgba(184,147,74,0.1); }
 
-.related { max-width: 880px; margin: 60px auto; padding: 0 20px; }
+.related { max-width: 880px; margin: 64px auto; padding: 0 24px; }
 @media (min-width: 768px) { .related { padding: 0 32px; } }
-.related-title { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; color: var(--muted); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 4px; }
+.related-title { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; color: var(--muted); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 8px; }
 .related-title-jp { font-family: 'Shippori Mincho B1', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 24px; }
-.related-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.related-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 768px) { .related-grid { grid-template-columns: 1fr 1fr 1fr; } }
-.related-item { background: var(--paper-2); padding: 20px; border: 1px solid var(--hairline-soft); transition: all 0.15s; display: block; }
+.related-item { background: var(--paper-2); padding: 24px; border: 1px solid var(--hairline-soft); transition: all 0.15s; display: block; }
 .related-item:hover { border-color: var(--ink); transform: translateY(-2px); }
 .related-cat { font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.2em; text-transform: uppercase; }
-.related-name { font-family: 'Shippori Mincho B1', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 6px; line-height: 1.5; }
+.related-name { font-family: 'Shippori Mincho B1', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 8px; line-height: 1.5; }
 
-.footer { background: var(--ink); color: var(--paper); padding: 40px 20px; text-align: center; }
+.footer { background: var(--ink); color: var(--paper); padding: 40px 24px; text-align: center; }
 .footer-name { font-family: 'Shippori Mincho B1', serif; font-size: 16px; font-weight: 700; margin-top: 16px; }
-.footer-en { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 12px; color: var(--gold-light); margin-top: 4px; }
+.footer-en { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 12px; color: var(--gold-light); margin-top: 8px; }
 .footer-tag { font-family: 'Bodoni Moda', serif; font-size: 10px; color: var(--crimson); letter-spacing: 0.3em; text-transform: uppercase; margin-top: 8px; }
 .footer-info { font-size: 11px; line-height: 1.8; color: var(--hairline); margin-top: 24px; }
-.footer-buttons { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-.footer-tel-btn { padding: 10px 16px; font-size: 12px; font-weight: 500; border: 1px solid var(--gold); color: var(--gold-light); display: inline-flex; align-items: center; gap: 8px; }
-.footer-back { display: inline-block; margin-top: 24px; padding: 10px 20px; border: 1px solid var(--gold); color: var(--gold-light); font-size: 12px; letter-spacing: 0.1em; transition: all 0.15s; }
+.footer-buttons { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
+.footer-tel-btn { padding: 8px 16px; font-size: 12px; font-weight: 500; border: 1px solid var(--gold); color: var(--gold-light); display: inline-flex; align-items: center; gap: 8px; }
+.footer-back { display: inline-block; margin-top: 24px; padding: 8px 24px; border: 1px solid var(--gold); color: var(--gold-light); font-size: 12px; letter-spacing: 0.1em; transition: all 0.15s; }
 .footer-back:hover { background: var(--gold); color: var(--ink); }
 </style>
 <!-- GA4 ※サイト共通タグ -->
@@ -458,13 +458,13 @@ a { color: inherit; text-decoration: none; }
 </script>
 <style>
 /* service-page link (blog -> service) */
-.svc-link { margin: 44px 0 40px; padding: 0; box-sizing: border-box; }
-body > .svc-link { max-width: 696px; margin: 44px auto; padding: 0 20px; }
+.svc-link { margin: 48px 0 40px; padding: 0; box-sizing: border-box; }
+body > .svc-link { max-width: 696px; margin: 48px auto; padding: 0 24px; }
 .svc-link__label { font-size: 12px; letter-spacing: 0.12em; color: var(--muted, #6B6657); margin-bottom: 8px; }
-.svc-link__a { display: block; border: 1px solid var(--hairline, #D4CDBB); border-left: 4px solid var(--crimson, #A8252B); background: var(--paper-2, #FFFDF7); padding: 16px 20px; text-decoration: none; color: var(--ink, #14171F); transition: border-color 0.15s, box-shadow 0.15s; }
-.svc-link__a:hover { border-color: var(--gold, #B8934A); box-shadow: 0 6px 18px rgba(20, 23, 31, 0.08); }
+.svc-link__a { display: block; border: 1px solid var(--hairline, #D4CDBB); border-left: 4px solid var(--crimson, #A8252B); background: var(--paper-2, #FFFDF7); padding: 16px 24px; text-decoration: none; color: var(--ink, #14171F); transition: border-color 0.15s, box-shadow 0.15s; }
+.svc-link__a:hover { border-color: var(--gold, #B8934A); box-shadow: 0 3px 11px rgba(20,23,31,0.04); }
 .svc-link__name { display: block; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 17px; line-height: 1.5; }
-.svc-link__sub { display: block; margin-top: 4px; font-size: 13px; color: var(--crimson, #A8252B); }
+.svc-link__sub { display: block; margin-top: 8px; font-size: 13px; color: var(--crimson, #A8252B); }
 </style>
 <style>
 .meta__author a, .article-author-name a { text-decoration: underline; text-decoration-color: rgba(20,23,31,0.25); text-underline-offset: 3px; }
@@ -473,6 +473,11 @@ body > .svc-link { max-width: 696px; margin: 44px auto; padding: 0 20px; }
 <style id="a11y-contrast">
 /* 文字と背景の色の差を4.5:1以上に */
 td.num { color: #86621f !important; }
+</style>
+<style id="nx-ic-style">.nx-ic--lead{margin-right:8px}.s-btn>.nx-ic--lead,.nx-calendar__note>.nx-ic--lead,.kk-you>.nx-ic--lead,.gbp-link>.nx-ic--lead,.btn-line>.nx-ic--lead,.btn-tel>.nx-ic--lead,.sticky-line>.nx-ic--lead,.sticky-tel>.nx-ic--lead,.btn>.nx-ic--lead,.fab>.nx-ic--lead,.cta-btn>.nx-ic--lead,.filter-btn>.nx-ic--lead,.nk-judge__line>.nx-ic--lead,.end-cta-btn>.nx-ic--lead,.footer-tel-btn>.nx-ic--lead{margin-right:0}.nx-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;flex:none;stroke:currentColor;fill:none}</style>
+<style id="nx-tone">
+.callout.info > .callout-label:not(#nx-z) { color: #1d2c45 !important; }
+.kobutsu-table > tbody > tr > .num:not(#nx-z) { color: #4b5873 !important; }
 </style>
 </head>
 <body>
@@ -720,7 +725,7 @@ td.num { color: #86621f !important; }
           <li>手数料19,000円を窓口で納付する（現金。2026年10月からはキャッシュレス決済も可）</li>
           <li>書類が受理されれば、40日の審査期間スタート</li>
         </ul>
-        <div class="callout info" style="margin-top:12px;">
+        <div class="callout info" style="margin-top:16px;">
           <div class="callout-label">事前確認を推奨</div>
           <p>窓口に持参する前に、管轄警察署に電話で事前確認の連絡をしておくと確実です。</p>
         </div>
@@ -861,7 +866,7 @@ td.num { color: #86621f !important; }
 </article>
 
 <!-- seo:service-link -->
-<aside class="svc-link" aria-label="この手続きの代行サービス"><div class="svc-link__label">この手続きのご依頼について</div><a class="svc-link__a" href="https://nishioka-gyosei.github.io/kobutu.html"><span class="svc-link__name">古物商許可の申請代行</span><span class="svc-link__sub">料金・流れ・対応エリアをサービスページで見る →</span></a><a class="svc-link__a" href="https://nishioka-gyosei.github.io/chukosha.html" style="margin-top:10px"><span class="svc-link__name">中古車販売を始めるなら</span><span class="svc-link__sub">古物商許可と車庫証明をまとめて見る →</span></a><a class="svc-link__a" href="https://nishioka-gyosei.github.io/mujin.html" style="margin-top:10px"><span class="svc-link__name">無人の古着店・買取店を開くなら</span><span class="svc-link__sub">無人で営業するときの決まりと警察署との協議を見る →</span></a></aside>
+<aside class="svc-link" aria-label="この手続きの代行サービス"><div class="svc-link__label">この手続きのご依頼について</div><a class="svc-link__a" href="https://nishioka-gyosei.github.io/kobutu.html"><span class="svc-link__name">古物商許可の申請代行</span><span class="svc-link__sub">料金・流れ・対応エリアをサービスページで見る →</span></a><a class="svc-link__a" href="https://nishioka-gyosei.github.io/chukosha.html" style="margin-top:8px"><span class="svc-link__name">中古車販売を始めるなら</span><span class="svc-link__sub">古物商許可と車庫証明をまとめて見る →</span></a><a class="svc-link__a" href="https://nishioka-gyosei.github.io/mujin.html" style="margin-top:8px"><span class="svc-link__name">無人の古着店・買取店を開くなら</span><span class="svc-link__sub">無人で営業するときの決まりと警察署との協議を見る →</span></a></aside>
 <!-- /seo:service-link -->
 <section class="end-cta">
   <div class="end-cta-card">
@@ -869,8 +874,8 @@ td.num { color: #86621f !important; }
     <h2 class="end-cta-title">「どこから始めればいいかわからない」という段階から歓迎します</h2>
     <p class="end-cta-desc">西岡行政書士事務所では、古物商許可の申請代行をお受けしています。「自分は許可を取れるか」「何の書類が必要か」という事前相談から、書類作成・警察署への申請まで一括して対応します。広島市内・市外問わず対応可能です。</p>
     <div class="end-cta-buttons">
-      <a href="https://nishioka-gyosei.github.io/simulator.html" class="end-cta-btn end-cta-btn-primary">💴 料金を見積もる</a>
-      <a href="https://script.google.com/macros/s/AKfycbyDLR3C_rjnHAbD4aui1iN_lwHJPC8KdsGP6pSimeHq39bkL2W0oV8aAaR_vf01zituCw/exec" class="end-cta-btn end-cta-btn-ghost">📅 無料相談予約</a>
+      <a href="https://nishioka-gyosei.github.io/simulator.html" class="end-cta-btn end-cta-btn-primary"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>料金を見積もる</a>
+      <a href="https://script.google.com/macros/s/AKfycbyDLR3C_rjnHAbD4aui1iN_lwHJPC8KdsGP6pSimeHq39bkL2W0oV8aAaR_vf01zituCw/exec" class="end-cta-btn end-cta-btn-ghost"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>無料相談予約</a>
       <a href="https://lin.ee/UKhZQbE" class="end-cta-btn end-cta-btn-line">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.78 2 10.4c0 4.14 3.58 7.6 8.41 8.25.33.07.77.22.88.5.1.26.07.67.03.93l-.14.85c-.04.25-.2.98.86.54 1.06-.45 5.73-3.37 7.81-5.77C21.28 14.07 22 12.31 22 10.4 22 5.78 17.52 2 12 2z"/></svg>
         LINEで相談
@@ -897,7 +902,7 @@ td.num { color: #86621f !important; }
     </a>
   </div>
   <div style="text-align:center;margin-top:24px;">
-    <a href="../index.html" style="display:inline-block;padding:10px 24px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid #14171F;color:#14171F;">コラム一覧を見る →</a>
+    <a href="../index.html" style="display:inline-block;padding:8px 24px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid #14171F;color:#14171F;">コラム一覧を見る →</a>
   </div>
 </section>
 
@@ -920,7 +925,7 @@ td.num { color: #86621f !important; }
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.78 2 10.4c0 4.14 3.58 7.6 8.41 8.25.33.07.77.22.88.5.1.26.07.67.03.93l-.14.85c-.04.25-.2.98.86.54 1.06-.45 5.73-3.37 7.81-5.77C21.28 14.07 22 12.31 22 10.4 22 5.78 17.52 2 12 2z"/></svg>
       LINEで相談
     </a>
-    <a href="tel:09080688527" class="footer-tel-btn">📞 090-8068-8527</a>
+    <a href="tel:09080688527" class="footer-tel-btn"><svg class="nx-ic nx-ic--lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>090-8068-8527</a>
   </div>
   <a href="../index.html" class="footer-back">← コラム一覧に戻る</a>
 </footer>

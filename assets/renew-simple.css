@@ -8,16 +8,16 @@ body { background: #fff; font-family: var(--font-sans); color: var(--sumi); }
 header { box-shadow: inset 0 3px 0 var(--carp); border-bottom: 1px solid var(--line); }
 .header-logo { font-family: var(--font-serif); font-weight: 800; font-size: 15px; color: var(--ai); }
 .header-logo span { font-family: var(--font-sans); color: var(--nezumi); font-size: 11px; }
-.header-cta { background: var(--carp); border-radius: 4px; font-size: 13px; padding: 9px 16px; }
+.header-cta { background: var(--carp); border-radius: 4px; font-size: 13px; padding: 8px 16px; }
 .header-cta:hover { background: #c4000f; }
 
 /* 最初の画面 */
-.hero { background: #fff; padding: 108px 24px 48px; border-bottom: 1px solid var(--line); }
+.hero { background: #fff; padding: 112px 24px 48px; border-bottom: 1px solid var(--line); }
 .hero::before { display: none; }
 .hero-inner { max-width: 840px; text-align: left; }
-.hero-tag { background: none; border: 0; padding: 0; border-radius: 0; color: var(--kin-ink); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 14px; }
+.hero-tag { background: none; border: 0; padding: 0; border-radius: 0; color: var(--kin-ink); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 16px; }
 .hero-tag::before { content: ""; width: 18px; height: 3px; background: var(--carp); }
-.hero-main { font-family: var(--font-serif); font-weight: 800; color: var(--ai); font-size: clamp(28px, 4.2vw, 40px); line-height: 1.45; letter-spacing: 0.04em; margin-bottom: 14px; word-break: auto-phrase; }
+.hero-main { font-family: var(--font-serif); font-weight: 800; color: var(--ai); font-size: clamp(28px, 4.2vw, 40px); line-height: 1.45; letter-spacing: 0.04em; margin-bottom: 16px; word-break: auto-phrase; }
 .hero-sub { color: var(--text-mid); font-size: 15px; line-height: 1.95; }
 .hero-note { background: var(--shiraki); border: 0; border-radius: 4px; color: var(--ai); font-weight: 500; }
 
@@ -26,7 +26,7 @@ header { box-shadow: inset 0 3px 0 var(--carp); border-bottom: 1px solid var(--l
 .intro { font-size: 15px; color: var(--text-mid); line-height: 2; }
 .group-title { font-family: var(--font-serif); font-weight: 800; font-size: 20px; color: var(--ai); border-bottom: 2px solid var(--ai); }
 .group-icon { display: none; }
-.badge-police { background: var(--shiraki); color: var(--ai); border-radius: 2px; font-family: var(--font-sans); font-size: 11px; padding: 2px 8px; }
+.badge-police { background: var(--shiraki); color: var(--ai); border-radius: 2px; font-family: var(--font-sans); font-size: 11px; padding: 0 8px; }
 
 /* 料金表：罫線中心 */
 .price-table { border: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
@@ -61,40 +61,40 @@ header { box-shadow: inset 0 3px 0 var(--carp); border-bottom: 1px solid var(--l
 a:focus-visible, button:focus-visible { outline: 3px solid var(--kin); outline-offset: 3px; }
 
 @media (max-width: 400px) {
-  .price-table td, .price-table thead th { padding: 12px 10px; }
+  .price-table td, .price-table thead th { padding: 16px 8px; }
   .price-table td { font-size: 14px; }
   .price-table td:last-child { white-space: normal; font-size: 14px; }
 }
 
 /* ---------- 料金一覧の表（作り直し） ---------- */
-.price-lead { font-size: 15px; line-height: 1.95; color: var(--text-mid); margin: 0 0 36px; padding: 16px 20px; background: var(--shiraki); border-radius: 4px; color: var(--ai); }
+.price-lead { font-size: 15px; line-height: 1.95; color: var(--text-mid); margin: 0 0 40px; padding: 16px 24px; background: var(--shiraki); border-radius: 4px; color: var(--ai); }
 .group { margin-bottom: 56px; }
-.group-title { align-items: baseline; flex-wrap: wrap; row-gap: 6px; }
+.group-title { align-items: baseline; flex-wrap: wrap; row-gap: 8px; }
 .price-table { table-layout: fixed; border-collapse: collapse; background: #fff; }
 .price-table col.c-name { width: 30%; }
 .price-table col.c-fee { width: 21%; }
-.price-table thead th { padding: 10px 14px; text-align: left; }
+.price-table thead th { padding: 8px 16px; text-align: left; }
 .price-table thead th:last-child { text-align: right; }
-.price-table tbody th { padding: 16px 14px; text-align: left; vertical-align: top; font-family: var(--font-serif); font-weight: 800; font-size: 15px; line-height: 1.6; color: var(--ai); }
+.price-table tbody th { padding: 16px 16px; text-align: left; vertical-align: top; font-family: var(--font-serif); font-weight: 800; font-size: 15px; line-height: 1.6; color: var(--ai); }
 .price-table tbody th a { color: var(--ai); text-decoration: underline; text-decoration-color: rgba(29,44,69,0.35); text-underline-offset: 4px; }
 .price-table tbody th a:hover { text-decoration-color: var(--carp); }
-.price-table tbody td { padding: 16px 14px; vertical-align: top; }
+.price-table tbody td { padding: 16px 16px; vertical-align: top; }
 .price-table td:nth-child(2) { display: table-cell; font-family: var(--font-sans); font-weight: 400; color: var(--text-mid); font-size: 13.5px; line-height: 1.85; }
 .price-table td:last-child { text-align: right; white-space: normal; font-family: var(--font-serif); font-weight: 800; font-size: 16px; line-height: 1.6; color: var(--ai); }
 .price-table td.is-quote { font-family: var(--font-sans); font-weight: 700; font-size: 14px; color: var(--nezumi); }
-.note-box { margin-top: 14px; padding: 14px 18px; font-size: 13px; }
-.note-box .note-ttl { font-weight: 700; color: var(--ai); margin-bottom: 4px; }
+.note-box { margin-top: 16px; padding: 16px 16px; font-size: 13px; }
+.note-box .note-ttl { font-weight: 700; color: var(--ai); margin-bottom: 8px; }
 .note-box ul li::before { content: "・"; }
 
 /* スマホ：1行目に「手続き名 ⇔ 報酬」、2行目に内容（縦に細長くならないように） */
 @media (max-width: 640px) {
   .price-table, .price-table tbody { display: block; width: 100%; }
   .price-table colgroup, .price-table thead { display: none; }
-  .price-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+  .price-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .price-table tbody tr:hover { background: transparent; }
   .price-table tbody th { grid-column: 1; grid-row: 1; padding: 0; font-size: 15px; }
   .price-table tbody td { padding: 0; }
   .price-table td:last-child { grid-column: 2; grid-row: 1; font-size: 15px; white-space: nowrap; }
-  .price-table td:nth-child(2) { display: block; grid-column: 1 / -1; grid-row: 2; margin-top: 6px; font-size: 13.5px; }
-  .price-lead { padding: 14px 16px; font-size: 14px; }
+  .price-table td:nth-child(2) { display: block; grid-column: 1 / -1; grid-row: 2; margin-top: 8px; font-size: 13.5px; }
+  .price-lead { padding: 16px 16px; font-size: 14px; }
 }
