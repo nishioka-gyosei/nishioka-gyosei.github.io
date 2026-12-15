@@ -78,26 +78,26 @@ body { font-family: var(--font-sans); font-size: 15.5px; line-height: 1.9; lette
 .nx-lp-hero__seal { opacity: 0.04; filter: grayscale(1); }
 .nx-lp-hero__inner { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); column-gap: 56px; align-items: start; }
 .nx-lp-hero__inner > * { grid-column: 1; }
-.nx-lp-hero__breadcrumb { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.02em; text-transform: none; color: var(--nezumi); margin-bottom: 20px; }
+.nx-lp-hero__breadcrumb { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.02em; text-transform: none; color: var(--nezumi); margin-bottom: 24px; }
 .nx-lp-hero__breadcrumb a { color: var(--nezumi); }
 .nx-lp-hero__breadcrumb a:hover { color: var(--ai); }
 .nx-lp-hero__breadcrumb span { color: var(--nezumi); }
-.nx-lp-hero__category { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: none; color: var(--kin-ink); margin-bottom: 14px; }
-.nx-lp-hero__title { font-family: var(--font-serif); font-weight: 800; color: var(--ai); font-size: clamp(29px, 4.2vw, 44px); line-height: 1.38; letter-spacing: 0.04em; margin-bottom: 22px; }
+.nx-lp-hero__category { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: none; color: var(--kin-ink); margin-bottom: 16px; }
+.nx-lp-hero__title { font-family: var(--font-serif); font-weight: 800; color: var(--ai); font-size: clamp(29px, 4.2vw, 44px); line-height: 1.38; letter-spacing: 0.04em; margin-bottom: 24px; }
 .nx-lp-hero__title::after { display: none; }
-.nx-lp-hero__lead { color: var(--sumi); font-size: 16.5px; line-height: 1.95; max-width: 34em; margin-bottom: 28px; }
+.nx-lp-hero__lead { color: var(--sumi); font-size: 16.5px; line-height: 1.95; max-width: 34em; margin-bottom: 32px; }
 .nx-lp-hero__lead strong { color: var(--ai); font-weight: 700; }
-.nx-lp-hero__buttons { gap: 12px; }
+.nx-lp-hero__buttons { gap: 16px; }
 .nx-lp-hero .nx-btn--outline { border: 1.5px solid var(--ai); color: var(--ai); background: #fff; font-weight: 700; }
 .nx-lp-hero .nx-btn--outline:hover { background: var(--ai-tint); color: var(--ai); border-color: var(--ai); }
 
 /* 数字の札（料金・期間）：白木の板に、明朝の数字 */
-.nx-lp-hero__meta { grid-column: 2; grid-row: 1 / span 8; align-self: center; display: block; margin: 0; background: var(--shiraki); border-radius: 4px; padding: 10px 28px; }
+.nx-lp-hero__meta { grid-column: 2; grid-row: 1 / span 8; align-self: center; display: block; margin: 0; background: var(--shiraki); border-radius: 4px; padding: 8px 32px; }
 .nx-lp-meta-item { display: grid; grid-template-columns: 1fr; padding: 16px 0; border-bottom: 1px solid rgba(29,44,69,0.14); }
 .nx-lp-meta-item:last-child { border-bottom: 0; }
-.nx-lp-meta-item__label { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; text-transform: none; color: var(--nezumi); white-space: normal; margin-bottom: 2px; }
+.nx-lp-meta-item__label { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; text-transform: none; color: var(--nezumi); white-space: normal; margin-bottom: 0; }
 .nx-lp-meta-item__val { font-family: var(--font-serif); font-weight: 800; font-size: 32px; color: var(--ai); line-height: 1.3; letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: normal; }
-.nx-lp-meta-item__val small { font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--nezumi); margin-left: 4px; }
+.nx-lp-meta-item__val small { font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--nezumi); margin-left: 8px; }
 
 /* 見出しは文節で折り返す（「い」だけが次の行に落ちないように） */
 .nx-lp-hero__title, .nx-section-title, .nx-cta-band__title, .nx-info-card__title, .nx-step__title,
@@ -111,7 +111,7 @@ h1:has(wbr, .nx-nowrap), h2:has(wbr, .nx-nowrap), h3:has(wbr, .nx-nowrap) { word
 
 /* ---------- 要点 ---------- */
 .nx-keypoints-band { background: #fff; padding: 48px 24px 8px; }
-.nx-keypoints { background: var(--ai-tint); border-left: 3px solid var(--ai); border-radius: 0 4px 4px 0; padding: 24px 28px; }
+.nx-keypoints { background: var(--ai-tint); border-left: 3px solid var(--ai); border-radius: 0 4px 4px 0; padding: 24px 32px; }
 .nx-keypoints__ttl { font-family: var(--font-serif); font-weight: 800; font-size: 16px; letter-spacing: 0.04em; }
 .nx-keypoints__ttl::before { display: none; }
 .nx-keypoints p { font-size: 15.5px; line-height: 2; }
@@ -122,22 +122,22 @@ h1:has(wbr, .nx-nowrap), h2:has(wbr, .nx-nowrap), h3:has(wbr, .nx-nowrap) { word
 .nx-lp-section--white { background: #fff; }
 .nx-lp-section--white + .nx-lp-section--white { border-top: 1px solid var(--line); }
 .nx-lp-section__inner { max-width: 880px; }
-.nx-section-title { font-family: var(--font-serif); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.5; letter-spacing: 0.03em; margin-bottom: 14px; }
-.nx-lead { font-size: 15.5px; line-height: 1.95; max-width: 40em; margin-bottom: 36px; }
+.nx-section-title { font-family: var(--font-serif); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.5; letter-spacing: 0.03em; margin-bottom: 16px; }
+.nx-lead { font-size: 15.5px; line-height: 1.95; max-width: 40em; margin-bottom: 40px; }
 .nx-lead--mid { color: var(--nezumi); }
 .nx-prose p { font-size: 15.5px; line-height: 2.05; color: var(--text-mid); }
 .nx-subttl { font-family: var(--font-serif); font-weight: 800; border-left: 3px solid var(--kin); }
 
 /* 説明の札：箱をやめて、罫線で区切る */
-.nx-info-grid { gap: 0 44px; margin-top: 24px; }
-.nx-info-card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 20px 0 22px; box-shadow: none; }
+.nx-info-grid { gap: 0 48px; margin-top: 24px; }
+.nx-info-card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 24px 0 24px; box-shadow: none; }
 .nx-info-card:hover { transform: none; border-color: var(--line); box-shadow: none; }
-.nx-info-card__title { font-family: var(--font-serif); font-weight: 800; font-size: 17px; color: var(--ai); margin-bottom: 6px; }
+.nx-info-card__title { font-family: var(--font-serif); font-weight: 800; font-size: 17px; color: var(--ai); margin-bottom: 8px; }
 .nx-info-card__body { font-size: 14.5px; line-height: 1.95; color: var(--text-mid); }
 
 /* チェックの並び */
 .nx-check { gap: 0; border-top: 1px solid var(--line); }
-.nx-check li { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px 0 14px 34px; }
+.nx-check li { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 16px 0 16px 32px; }
 .nx-check li::before { content: ""; left: 4px; top: 22px; width: 12px; height: 7px; border-radius: 0; background: none; border-left: 2px solid var(--kin-ink); border-bottom: 2px solid var(--kin-ink); transform: rotate(-45deg); }
 
 /* 注意と補足 */
@@ -155,17 +155,17 @@ h1:has(wbr, .nx-nowrap), h2:has(wbr, .nx-nowrap), h3:has(wbr, .nx-nowrap) { word
 /* 表：上下の罫線だけ */
 .nx-table-wrap { background: #fff; border: 0; border-top: 2px solid var(--ai); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
 .nx-table { font-size: 14.5px; line-height: 1.85; }
-.nx-table caption { background: transparent; font-family: var(--font-serif); font-weight: 800; font-size: 15px; color: var(--ai); padding: 14px 0 10px; border-bottom: 1px solid var(--line); }
+.nx-table caption { background: transparent; font-family: var(--font-serif); font-weight: 800; font-size: 15px; color: var(--ai); padding: 16px 0 8px; border-bottom: 1px solid var(--line); }
 .nx-table th, .nx-table td { border-top: 1px solid var(--line); }
 .nx-table thead th { background: transparent; color: var(--nezumi); font-family: var(--font-sans); font-size: 13px; font-weight: 700; border-top: 0; }
 .nx-table tbody th { background: transparent; font-family: var(--font-serif); font-weight: 800; color: var(--ai); }
 .nx-table td { color: var(--text-mid); }
-.nx-table-note { background: transparent; padding: 14px 0; font-size: 13px; }
-.nx-table th:first-child, .nx-table td:first-child { padding-left: 4px; }
+.nx-table-note { background: transparent; padding: 16px 0; font-size: 13px; }
+.nx-table th:first-child, .nx-table td:first-child { padding-left: 8px; }
 
 /* 料金：伝票のように */
-.nx-pricing { background: #fff; border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 18px 36px -28px rgba(29,44,69,0.45); }
-.nx-pricing__header { background: #fff; color: var(--ai); border-bottom: 2px solid var(--ai); padding: 24px 28px 18px; }
+.nx-pricing { background: #fff; border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 9px 22px -14px rgba(29,44,69,0.225); }
+.nx-pricing__header { background: #fff; color: var(--ai); border-bottom: 2px solid var(--ai); padding: 24px 32px 16px; }
 .nx-pricing__heading { font-family: var(--font-serif); font-weight: 800; font-size: 18px; color: var(--ai); }
 .nx-pricing__price { font-family: var(--font-serif); font-weight: 800; font-size: 34px; color: var(--ai); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .nx-pricing__price { white-space: normal; }
@@ -200,15 +200,15 @@ h1:has(wbr, .nx-nowrap), h2:has(wbr, .nx-nowrap), h3:has(wbr, .nx-nowrap) { word
 .nx-faq-item__a::before { font-family: var(--font-serif); color: var(--ai); font-weight: 800; }
 
 /* 関連ページ・コラム：箱をやめて一覧に */
-.nx-related-grid { gap: 0 36px; }
-.nx-related-card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 16px 0 18px; }
+.nx-related-grid { gap: 0 40px; }
+.nx-related-card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 16px 0 16px; }
 .nx-related-card:hover { transform: none; box-shadow: none; border-color: var(--ai); }
 .nx-related-card:hover .nx-related-card__title { text-decoration: underline; text-underline-offset: 4px; }
 .nx-related-card__title { font-family: var(--font-serif); font-weight: 800; font-size: 15.5px; color: var(--ai); }
 .nx-related-card__price { font-family: var(--font-sans); font-weight: 700; color: var(--kin-ink); font-size: 13px; letter-spacing: 0.02em; }
 
 /* 所長の言葉：白木の板に明朝 */
-.nx-quote { background: var(--shiraki); border: 0; border-radius: 4px; box-shadow: none; padding: 40px 44px 34px; }
+.nx-quote { background: var(--shiraki); border: 0; border-radius: 4px; box-shadow: none; padding: 40px 48px 32px; }
 .nx-quote::before { display: none; }
 .nx-quote p { font-family: var(--font-serif); font-weight: 600; color: var(--ai); font-size: clamp(16.5px, 2.3vw, 19px); line-height: 2.05; }
 .nx-quote__author { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.02em; text-transform: none; color: var(--nezumi); }
@@ -252,10 +252,10 @@ h1:has(wbr, .nx-nowrap), h2:has(wbr, .nx-nowrap), h3:has(wbr, .nx-nowrap) { word
 
 /* ---------- ページごとの調整 ---------- */
 /* 家系図・出張メンエス：イラスト入りのやわらかい最初の画面は、そのまま残す */
-.kk-hero .nx-lp-hero__inner, .me-hero .nx-lp-hero__inner { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 36px; max-width: 960px; align-items: center; }
+.kk-hero .nx-lp-hero__inner, .me-hero .nx-lp-hero__inner { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 40px; max-width: 960px; align-items: center; }
 .kk-hero .nx-lp-hero__inner > *, .me-hero .nx-lp-hero__inner > * { grid-column: auto; }
 .kk-hero .nx-lp-hero__title, .me-hero .nx-lp-hero__title { font-size: clamp(27px, 3.5vw, 38px); }
-.kk-hero .nx-lp-hero__meta, .me-hero .nx-lp-hero__meta { display: flex; flex-wrap: wrap; gap: 10px; background: none; padding: 0; margin: 0 0 26px; border-radius: 0; }
+.kk-hero .nx-lp-hero__meta, .me-hero .nx-lp-hero__meta { display: flex; flex-wrap: wrap; gap: 8px; background: none; padding: 0; margin: 0 0 24px; border-radius: 0; }
 .kk-hero .nx-lp-meta-item, .me-hero .nx-lp-meta-item { display: block; }
 .kk-hero .nx-lp-meta-item:last-child { border-bottom: 1px solid #e6dcc8; }
 .me-hero .nx-lp-meta-item:last-child { border-bottom: 1px solid #f0dccf; }
@@ -270,7 +270,7 @@ h1:has(wbr, .nx-nowrap), h2:has(wbr, .nx-nowrap), h3:has(wbr, .nx-nowrap) { word
 /* ---------- トップページ：白いカードでまとめる ----------
    考え方：背景は薄い藍で通し、内容はすべて同じ形の白いカード（角丸10px・細い線・浅い影）に載せる。
    藍の帯は「代表紹介」と「予約」の2か所だけ。 */
-main:has(> .nx-hero) { --card-r: 10px; --card-line: #dde3ec; --card-shadow: 0 1px 2px rgba(29,44,69,0.04), 0 10px 28px -22px rgba(29,44,69,0.45); }
+main:has(> .nx-hero) { --card-r: 10px; --card-line: #dde3ec; --card-shadow: 0 1px 1px rgba(29,44,69,0.02), 0 5px 17px -11px rgba(29,44,69,0.225); }
 main:has(> .nx-hero) > section:not(.nx-section--dark) { background: var(--ai-tint); border: 0; }
 main:has(> .nx-hero) > section.nx-section:not(.nx-section--dark), main:has(> .nx-hero) > .nx-summary, main:has(> .nx-hero) > .nx-sim-section { padding-top: 64px; padding-bottom: 64px; }
 main:has(> .nx-hero) :is(.nx-summary__inner, .nx-service-card, .nx-quick, .nx-reason-card, .nx-voice-card, .nx-column-link, .nx-access-card, .nx-faq-item, .nx-contact-card:not(.nx-contact-card--featured)) {
@@ -283,35 +283,35 @@ main:has(> .nx-hero) :is(.nx-summary__inner, .nx-service-card, .nx-quick, .nx-re
 .nx-hero__seal { opacity: 0.04 !important; filter: grayscale(1) !important; animation: none !important; }
 .nx-hero__inner { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); column-gap: 56px; align-items: center; }
 .nx-hero__inner > * { grid-column: 1; }
-.nx-hero__badge { margin-bottom: 18px; }
+.nx-hero__badge { margin-bottom: 16px; }
 .nx-hero-badge { background: none; border: 0; padding: 0; border-radius: 0; color: var(--kin-ink); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
 .nx-hero-badge::before { content: ""; width: 18px; height: 3px; background: var(--carp); border-radius: 0; }
 .nx-hero__jp { margin: 0 0 24px; font-family: var(--font-serif); font-weight: 800; color: var(--ai); font-size: clamp(26px, 2.75vw, 38px); line-height: 1.5; letter-spacing: 0.04em; }
-.nx-hero__jp-sub { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: var(--nezumi); margin-bottom: 14px; }
-.nx-hero__copy { color: var(--sumi); font-size: 16px; line-height: 2; max-width: 36em; margin-bottom: 30px; }
+.nx-hero__jp-sub { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: var(--nezumi); margin-bottom: 16px; }
+.nx-hero__copy { color: var(--sumi); font-size: 16px; line-height: 2; max-width: 36em; margin-bottom: 32px; }
 .nx-hero__copy strong { color: var(--ai); font-weight: 700; }
 .nx-hero .nx-btn--outline { border: 1.5px solid var(--ai); color: var(--ai); background: #fff; font-weight: 700; }
 .nx-hero .nx-btn--outline:hover { background: #fff; color: var(--ai); border-color: var(--carp); }
 
-.nx-hero__card { grid-column: 2; grid-row: 1 / span 6; background: #fff; border: 1px solid var(--card-line); border-radius: var(--card-r); box-shadow: var(--card-shadow); padding: 30px 28px 6px; text-align: center; }
-.nx-hero__face { position: relative; isolation: isolate; margin: 0 0 22px; display: flex; flex-direction: column; align-items: center; }
+.nx-hero__card { grid-column: 2; grid-row: 1 / span 6; background: #fff; border: 1px solid var(--card-line); border-radius: var(--card-r); box-shadow: var(--card-shadow); padding: 32px 32px 8px; text-align: center; }
+.nx-hero__face { position: relative; isolation: isolate; margin: 0 0 24px; display: flex; flex-direction: column; align-items: center; }
 /* 写真の白い背景を、白木色の丸になじませる */
 .nx-hero__face::before { content: ""; position: absolute; top: 0; left: 50%; width: 112px; height: 112px; margin-left: -56px; border-radius: 50%; background: var(--shiraki); z-index: -1; }
 .nx-hero__face img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; mix-blend-mode: multiply; }
-.nx-hero__face figcaption { margin-top: 14px; font-family: var(--font-serif); font-weight: 800; font-size: 19px; color: var(--ai); line-height: 1.5; letter-spacing: 0.04em; }
-.nx-hero__face figcaption span { display: block; margin-top: 2px; font-family: var(--font-sans); font-weight: 500; font-size: 13px; letter-spacing: 0.02em; color: var(--nezumi); }
+.nx-hero__face figcaption { margin-top: 16px; font-family: var(--font-serif); font-weight: 800; font-size: 19px; color: var(--ai); line-height: 1.5; letter-spacing: 0.04em; }
+.nx-hero__face figcaption span { display: block; margin-top: 0; font-family: var(--font-sans); font-weight: 500; font-size: 13px; letter-spacing: 0.02em; color: var(--nezumi); }
 .nx-hero__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; padding: 0; background: none; border-top: 1px solid var(--card-line); border-radius: 0; }
-.nx-hero-chip { display: block; padding: 16px 0 14px; border: 0; text-align: center; font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0.02em; text-transform: none; color: var(--nezumi); white-space: normal; }
+.nx-hero-chip { display: block; padding: 16px 0 16px; border: 0; text-align: center; font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0.02em; text-transform: none; color: var(--nezumi); white-space: normal; }
 .nx-hero-chip + .nx-hero-chip { padding-left: 0; border-left: 0; }
 .nx-hero-chip:nth-child(even) { border-left: 1px solid var(--card-line); }
 .nx-hero-chip:nth-child(n+3) { border-top: 1px solid var(--card-line); }
 .nx-hero-chip strong { display: block; font-family: var(--font-serif); font-weight: 800; font-size: 30px; line-height: 1.3; color: var(--ai); }
 
 /* 事務所の概要：1枚のカードに */
-.nx-summary__inner { max-width: 880px; padding: 36px 40px 30px; }
+.nx-summary__inner { max-width: 880px; padding: 40px 40px 32px; }
 .nx-summary__text { font-size: 15.5px; line-height: 2.05; }
-.nx-summary__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; border: 0; border-radius: 0; background: none; margin: 22px 0 18px; }
-.nx-summary__fact { padding: 12px 14px; border: 0 !important; border-radius: 8px; background: var(--ai-tint); }
+.nx-summary__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border: 0; border-radius: 0; background: none; margin: 24px 0 16px; }
+.nx-summary__fact { padding: 16px 16px; border: 0 !important; border-radius: 8px; background: var(--ai-tint); }
 .nx-summary__fact dt { font-size: 12px; color: var(--nezumi); letter-spacing: 0.02em; }
 .nx-summary__fact dd { font-size: 13.5px; line-height: 1.75; color: var(--sumi); }
 
@@ -321,24 +321,24 @@ a.nx-police-tag:hover { border-color: var(--ai); background: #fff; transform: no
 main:has(> .nx-hero) .nx-quote { border-radius: var(--card-r); }
 
 /* 取り扱い業務：同じ形のカードを3列に。説明は2行まで、カード全体を押せる */
-.nx-group-label, .nx-group-label--navy, .nx-group-label--gold { background: none; color: var(--ai); padding: 0 0 0 12px; border-left: 3px solid var(--carp); border-radius: 0; font-family: var(--font-serif); font-weight: 800; font-size: 16px; letter-spacing: 0.04em; margin-bottom: 12px; }
+.nx-group-label, .nx-group-label--navy, .nx-group-label--gold { background: none; color: var(--ai); padding: 0 0 0 16px; border-left: 3px solid var(--carp); border-radius: 0; font-family: var(--font-serif); font-weight: 800; font-size: 16px; letter-spacing: 0.04em; margin-bottom: 16px; }
 .nx-group-label::after { display: none; }
-.nx-service-group { margin-bottom: 36px; }
-.nx-service-grid, .nx-service-grid--3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.nx-service-group { margin-bottom: 40px; }
+.nx-service-grid, .nx-service-grid--3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
 .nx-service-grid:not(.nx-service-grid--3) > :last-child:nth-child(odd), .nx-service-grid--3 > :last-child:nth-child(odd) { grid-column: auto; }
-.nx-service-card { position: relative; padding: 18px 40px 16px 18px; transition: border-color .15s; }
+.nx-service-card { position: relative; padding: 16px 40px 16px 16px; transition: border-color .15s; }
 .nx-service-card:hover { border-color: var(--ai); transform: none; }
 .nx-service-card::before, .nx-service-card__icon { display: none; }
-.nx-service-card__title { font-family: var(--font-serif); font-weight: 800; font-size: 16px; line-height: 1.5; color: var(--ai); margin: 0 0 6px; }
-.nx-service-card__desc { font-size: 13px; line-height: 1.75; color: var(--nezumi); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 10px; }
+.nx-service-card__title { font-family: var(--font-serif); font-weight: 800; font-size: 16px; line-height: 1.5; color: var(--ai); margin: 0 0 8px; }
+.nx-service-card__desc { font-size: 13px; line-height: 1.75; color: var(--nezumi); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 8px; }
 .nx-service-card__price { margin-top: auto; font-family: var(--font-serif); font-weight: 800; font-size: 15px; color: var(--ai); }
 .nx-service-card__link { position: absolute; inset: 0; font-size: 0; color: transparent; text-decoration: none; border-radius: var(--card-r); border: 0; padding: 0; background: none; }
-.nx-service-card__link::after { content: "›"; position: absolute; right: 16px; top: 50%; margin-top: -12px; font-size: 24px; line-height: 1; color: #b9c2cf; font-family: var(--font-sans); }
+.nx-service-card__link::after { content: "›"; position: absolute; right: 16px; top: 50%; margin-top: -16px; font-size: 24px; line-height: 1; color: #b9c2cf; font-family: var(--font-sans); }
 .nx-service-card:hover .nx-service-card__link::after { color: var(--carp); }
 .nx-service-card__link:hover { background: none; }
 
 /* 早見表もカードに */
-.nx-quick { padding: 24px 24px 18px; overflow: hidden; }
+.nx-quick { padding: 24px 24px 16px; overflow: hidden; }
 .nx-quick__title { font-family: var(--font-serif); font-weight: 800; color: var(--ai); }
 
 /* 選ばれる理由・お客様の声・コラム・アクセス・よくある質問・相談：カードの形をそろえる */
@@ -351,8 +351,8 @@ main:has(> .nx-hero) .nx-contact-card--featured { border-radius: var(--card-r); 
 .nx-about__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .nx-about__stats .nx-stat__label { white-space: normal; text-transform: none; letter-spacing: 0.04em; }
 @media (max-width: 600px) {
-  .nx-about__stats { gap: 10px; }
-  .nx-about__stats .nx-stat { padding-left: 12px; }
+  .nx-about__stats { gap: 8px; }
+  .nx-about__stats .nx-stat { padding-left: 16px; }
   .nx-about__stats .nx-stat__val { font-size: 34px; }
   .nx-about__stats .nx-stat__val span:not([data-count]) { font-size: 15px; }
   .nx-about__stats .nx-stat__label { font-size: 11px; }
@@ -374,7 +374,7 @@ main:has(> .nx-hero) .nx-contact-card--featured { border-radius: var(--card-r); 
 .h__link:hover { color: var(--ai); }
 .h__cta { background: var(--carp); color: #fff; font-size: 13px; }
 .h__cta:hover { background: #c4000f; color: #fff; }
-.hero:has(.hero__seal) { background: #fff; border-bottom: 1px solid var(--line); padding: 56px 24px 44px; }
+.hero:has(.hero__seal) { background: #fff; border-bottom: 1px solid var(--line); padding: 56px 24px 48px; }
 .hero__pattern { display: none; }
 .hero__seal { opacity: 0.05; filter: grayscale(1); }
 .hero__eyebrow, .svc-card__sub { display: none; }
@@ -386,31 +386,31 @@ main:has(> .nx-hero) .nx-contact-card--featured { border-radius: var(--card-r); 
 
 /* ---------- スマホ ---------- */
 @media (max-width: 860px) {
-  .nx-lp-hero { padding: 96px 20px 48px; }
+  .nx-lp-hero { padding: 96px 24px 48px; }
   .nx-lp-hero__inner { grid-template-columns: 1fr; }
-  .nx-lp-hero__meta { grid-column: 1; grid-row: auto; margin: 4px 0 28px; padding: 6px 20px; }
-  .nx-lp-meta-item { padding: 12px 0; }
+  .nx-lp-hero__meta { grid-column: 1; grid-row: auto; margin: 8px 0 32px; padding: 8px 24px; }
+  .nx-lp-meta-item { padding: 16px 0; }
   .nx-lp-meta-item__val { font-size: 27px; }
-  .kk-hero .nx-lp-hero__inner, .me-hero .nx-lp-hero__inner { grid-template-columns: 1fr; row-gap: 6px; }
-  .nx-hero { padding: 92px 20px 40px; }
+  .kk-hero .nx-lp-hero__inner, .me-hero .nx-lp-hero__inner { grid-template-columns: 1fr; row-gap: 8px; }
+  .nx-hero { padding: 96px 24px 40px; }
   .nx-hero__inner { display: flex; flex-direction: column; align-items: stretch; }
   .nx-hero__jp { font-size: min(30px, calc((100vw - 40px) / 16.2)); }
-  .nx-hero__card { order: 5; margin: 0 0 24px; padding: 22px 18px 4px; }
+  .nx-hero__card { order: 5; margin: 0 0 24px; padding: 24px 16px 8px; }
   .nx-hero__buttons { order: 6; }
   .nx-hero__face { margin-bottom: 16px; }
-  .nx-hero__face::before { width: 88px; height: 88px; margin-left: -44px; }
+  .nx-hero__face::before { width: 88px; height: 88px; margin-left: -48px; }
   .nx-hero__face img { width: 88px; height: 88px; }
-  .nx-hero__face figcaption { margin-top: 10px; font-size: 17px; }
+  .nx-hero__face figcaption { margin-top: 8px; font-size: 17px; }
   .nx-hero-chip strong { font-size: 24px; }
-  .nx-summary__inner { padding: 26px 20px 22px; }
+  .nx-summary__inner { padding: 24px 24px 24px; }
   .nx-summary__facts { grid-template-columns: 1fr; }
   main:has(> .nx-hero) > section.nx-section:not(.nx-section--dark), main:has(> .nx-hero) > .nx-summary, main:has(> .nx-hero) > .nx-sim-section { padding-top: 48px; padding-bottom: 48px; }
-  .kk-hero .nx-lp-hero__meta, .me-hero .nx-lp-hero__meta { padding: 0; margin: 0 0 22px; }
-  .nx-lp-section { padding: 64px 20px; }
+  .kk-hero .nx-lp-hero__meta, .me-hero .nx-lp-hero__meta { padding: 0; margin: 0 0 24px; }
+  .nx-lp-section { padding: 64px 24px; }
   .nx-info-grid { grid-template-columns: 1fr; }
-  .nx-quote { padding: 30px 24px 26px; }
-  .nx-pricing__header { padding: 20px 20px 14px; }
-  .nx-pricing__row { padding: 12px 20px; }
+  .nx-quote { padding: 32px 24px 24px; }
+  .nx-pricing__header { padding: 24px 24px 16px; }
+  .nx-pricing__row { padding: 16px 24px; }
 }
 @media (min-width: 601px) {
   .nx-pricing__row-val { white-space: nowrap; }
@@ -419,19 +419,53 @@ main:has(> .nx-hero) .nx-contact-card--featured { border-radius: var(--card-r); 
   .nx-service-grid, .nx-service-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .nx-service-grid, .nx-service-grid--3 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .nx-service-card { padding: 14px 40px 14px 16px; }
-  .nx-service-card__desc { -webkit-line-clamp: 1; margin-bottom: 6px; }
+  .nx-service-grid, .nx-service-grid--3 { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .nx-service-card { padding: 16px 40px 16px 16px; }
+  .nx-service-card__desc { -webkit-line-clamp: 1; margin-bottom: 8px; }
   .nx-header__logo small { display: none; }
   .nx-hero__copy br { display: none; }
-  .h { padding: 0 14px; }
+  .h { padding: 0 16px; }
   .h__en, .h__link { display: none; }
   .nx-hero__buttons .nx-btn { flex: 1 1 100%; justify-content: center; }
   .nx-lp-hero__buttons .nx-btn--primary { flex: 1 1 100%; justify-content: center; }
-  .nx-lp-hero__buttons .nx-btn--outline { flex: 1 1 0; justify-content: center; padding-left: 10px; padding-right: 10px; }
+  .nx-lp-hero__buttons .nx-btn--outline { flex: 1 1 0; justify-content: center; padding-left: 8px; padding-right: 8px; }
   .nx-keypoints-band { padding: 32px 16px 0; }
-  .nx-keypoints { padding: 20px 18px; }
-  .nx-pricing__row { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 20px; }
+  .nx-keypoints { padding: 24px 16px; }
+  .nx-pricing__row { flex-direction: column; align-items: flex-start; gap: 0; padding: 16px 24px; }
   .nx-pricing__row-val { text-align: left; }
   .nx-pricing__price { font-size: 30px; }
 }
+
+/* ===== 左端をそろえる（2026-12） ===== */
+/* 表の1列めは、見出しや本文と同じ左端から書き出す */
+.nx-table th:first-child, .nx-table td:first-child { padding-left: 0; }
+@media (max-width: 720px) {
+  .nx-table th, .nx-table td, .nx-table tbody th { padding-left: 0; padding-right: 0; }
+}
+/* 要点の枠：スマホでも、ほかの見出しと同じ左端（24px）に */
+@media (max-width: 600px) {
+  .nx-keypoints-band { padding-left: 24px; padding-right: 24px; }
+}
+/* 料金の枠：注記も、見出し・行と同じ内側の余白に */
+@media (max-width: 860px) {
+  .nx-pricing__note { padding-left: 24px; padding-right: 24px; }
+}
+
+/* ===== 線と点も、赤・金ではなく藍の濃淡で（2026-12） ===== */
+.nx-alert-grid > .nx-alert:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.nx-check > li:not(#nx-z)::before { border-bottom-color: #1d2c45 !important; border-left-color: #1d2c45 !important; }
+.nx-lp-section__inner > .nx-alert:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.nx-lp-section__inner > .nx-subttl:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.nx-quote > .nx-quote__author:not(#nx-z)::before { background-color: #4b5873 !important; }
+/* ===== /線と点 ===== */
+
+/* ===== 強弱は色を変えず、藍の濃淡で表す（2026-12） ===== */
+.nx-alert > .nx-alert__ttl:not(#nx-z) { color: #1d2c45 !important; }
+.nx-bignum > .nx-bignum__num:not(#nx-z) { color: #ffffff !important; }
+.nx-faq-item > .nx-faq-item__q:not(#nx-z)::before { color: #1d2c45 !important; }
+.nx-lp-hero__inner > .nx-lp-hero__category:not(#nx-z) { color: #4b5873 !important; }
+.nx-lpvoice__grid > .nx-voice-card:not(#nx-z)::before { color: #1d2c45 !important; }
+.nx-related-card > .nx-related-card__price:not(#nx-z) { color: #1d2c45 !important; }
+.nx-step > .nx-step__num:not(#nx-z) { color: #1d2c45 !important; }
+.nx-step__body > .nx-step__duration:not(#nx-z) { color: #1d2c45 !important; }
+tbody > tr > td > .nx-ng:not(#nx-z) { color: #1d2c45 !important; }

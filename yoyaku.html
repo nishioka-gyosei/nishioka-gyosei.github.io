@@ -31,29 +31,29 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7}
 a{color:var(--navy-mid)}
-.top{background:var(--navy);color:#fff;padding:14px 16px}
+.top{background:var(--navy);color:#fff;padding:16px 16px}
 .top a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .top small{display:block;color:rgba(255,255,255,.75);font-size:12px;font-weight:500}
-.hero{background:var(--navy);color:#fff;padding:6px 16px 26px}
-.hero h1{margin:0 0 6px;font-size:24px;line-height:1.4}
+.hero{background:var(--navy);color:#fff;padding:8px 16px 24px}
+.hero h1{margin:0 0 8px;font-size:24px;line-height:1.4}
 .hero p{margin:0;color:rgba(255,255,255,.82);font-size:14px}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.badges span{border:1px solid rgba(201,168,76,.55);color:#f0dca0;border-radius:999px;padding:2px 10px;font-size:12px}
-main{max-width:640px;margin:0 auto;padding:0 12px 120px}
-.step{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px 16px;margin-top:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badges span{border:1px solid rgba(201,168,76,.55);color:#f0dca0;border-radius:999px;padding:0 8px;font-size:12px}
+main{max-width:640px;margin:0 auto;padding:0 16px 120px}
+.step{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px 16px;margin-top:16px}
 .step[hidden]{display:none}
-.step h2{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:10px}
+.step h2{margin:0 0 16px;font-size:18px;display:flex;align-items:center;gap:8px}
 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;flex:none}
 .step.done .num{background:var(--ok)}
-.hint{color:var(--text-light);font-size:13px;margin:-6px 0 10px}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice{appearance:none;border:2px solid var(--border);background:#fff;border-radius:12px;padding:14px 10px;min-height:64px;font:inherit;font-weight:700;color:var(--text);text-align:left;cursor:pointer;line-height:1.35}
-.choice small{display:block;font-weight:500;color:var(--text-light);font-size:12px;margin-top:2px}
+.hint{color:var(--text-light);font-size:13px;margin:-8px 0 8px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{appearance:none;border:2px solid var(--border);background:#fff;border-radius:12px;padding:16px 8px;min-height:64px;font:inherit;font-weight:700;color:var(--text);text-align:left;cursor:pointer;line-height:1.35}
+.choice small{display:block;font-weight:500;color:var(--text-light);font-size:12px;margin-top:0}
 .choice[aria-pressed="true"]{border-color:var(--navy);background:#eef2f9;box-shadow:inset 0 0 0 1px var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{appearance:none;border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.chip{appearance:none;border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
 .chip[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
-.dates{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:0 0 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .date{flex:none;scroll-snap-align:start;appearance:none;width:64px;border:2px solid var(--border);background:#fff;border-radius:12px;padding:8px 0;font:inherit;cursor:pointer;text-align:center;line-height:1.25}
 .date .m{font-size:11px;color:var(--text-light)}
 .date .d{font-size:22px;font-weight:700}
@@ -64,42 +64,45 @@ main{max-width:640px;margin:0 auto;padding:0 12px 120px}
 .date:disabled .n{color:var(--text-light);font-weight:500}
 .date[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
 .date[aria-pressed="true"] .m,.date[aria-pressed="true"] .w,.date[aria-pressed="true"] .n{color:#fff}
-.month-nav{display:flex;flex-direction:column;gap:0;margin-bottom:6px;font-size:13px;color:var(--text-mid)}
-.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.month-nav{display:flex;flex-direction:column;gap:0;margin-bottom:8px;font-size:13px;color:var(--text-mid)}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .time{appearance:none;border:2px solid var(--border);background:#fff;border-radius:10px;min-height:48px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 .time[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
-.empty{color:var(--text-mid);font-size:14px;background:var(--cream);border-radius:10px;padding:12px}
-label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
-label.f .req{display:inline-block;background:var(--ng);color:#fff;font-size:11px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
-label.f .opt{display:inline-block;background:#e9e6df;color:var(--text-mid);font-size:11px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
-input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--border);border-radius:10px;padding:12px;background:#fff;color:var(--text)}
+.empty{color:var(--text-mid);font-size:14px;background:var(--cream);border-radius:10px;padding:16px}
+label.f{display:block;font-weight:700;font-size:15px;margin:16px 0 8px}
+label.f .req{display:inline-block;background:var(--ng);color:#fff;font-size:11px;border-radius:4px;padding:0 8px;margin-left:8px;vertical-align:2px}
+label.f .opt{display:inline-block;background:#e9e6df;color:var(--text-mid);font-size:11px;border-radius:4px;padding:0 8px;margin-left:8px;vertical-align:2px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--border);border-radius:10px;padding:16px;background:#fff;color:var(--text)}
 input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(201,168,76,.6);outline-offset:1px}
 textarea{min-height:96px;resize:vertical}
-.err{color:var(--ng);font-size:13px;margin-top:4px;min-height:1em}
+.err{color:var(--ng);font-size:13px;margin-top:8px;min-height:1em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.note{font-size:12.5px;color:var(--text-light);margin-top:12px}
-.summary{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:15px}
+.note{font-size:12.5px;color:var(--text-light);margin-top:16px}
+.summary{background:var(--cream);border-radius:12px;padding:16px 16px;font-size:15px}
 .summary dt{font-size:12px;color:var(--text-light)}
 .summary dd{margin:0 0 8px;font-weight:700}
-.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--border);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:10}
-.bar-in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--border);padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.bar-in{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .bar-sel{flex:1;font-size:13px;color:var(--text-mid);line-height:1.35;min-width:0}
 .bar-sel b{color:var(--text);font-size:14px}
-.btn{appearance:none;border:0;border-radius:12px;min-height:52px;padding:0 20px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn{appearance:none;border:0;border-radius:12px;min-height:52px;padding:0 24px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .btn-main{background:var(--gold);color:var(--navy)}
 .btn-main:disabled{background:#e6e1d4;color:#9a958a;cursor:not-allowed}
 .btn-line{background:#06c755;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn-sub{background:#fff;border:1.5px solid var(--border);color:var(--text);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.done-box{text-align:center;padding:26px 16px}
+.done-box{text-align:center;padding:24px 16px}
 .done-box .ok{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:inline-grid;place-items:center;font-size:34px;margin-bottom:8px}
 .done-box h2{justify-content:center}
-.actions{display:grid;gap:10px;margin-top:16px}
-.fallback{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-top:14px}
-.loading{display:flex;align-items:center;gap:10px;color:var(--text-mid);font-size:14px}
+.actions{display:grid;gap:8px;margin-top:16px}
+.fallback{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-top:16px}
+.loading{display:flex;align-items:center;gap:8px;color:var(--text-mid);font-size:14px}
 .spin{width:20px;height:20px;border:3px solid #ddd;border-top-color:var(--navy);border-radius:50%;animation:s 1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-footer{max-width:640px;margin:20px auto 0;padding:0 16px;font-size:12px;color:var(--text-light)}
+footer{max-width:640px;margin:24px auto 0;padding:0 16px;font-size:12px;color:var(--text-light)}
 @media (min-width:560px){.times{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:28px}}
+</style>
+<style id="nx-tone">
+.badges > span:not(#nx-z) { color: rgba(255,255,255,0.78) !important; }
 </style>
 </head>
 <body>
@@ -114,7 +117,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 16px;font-size:12px;color:va
   <div id="loading" class="step"><div class="loading"><div class="spin" aria-hidden="true"></div>空いている日時を読み込んでいます…</div></div>
 
   <div id="fallback" class="fallback" hidden>
-    <p style="margin:0 0 10px"><b>ただいま予約の受付ページを表示できません。</b><br>お手数ですが、公式LINEかお電話でご予約ください。</p>
+    <p style="margin:0 0 8px"><b>ただいま予約の受付ページを表示できません。</b><br>お手数ですが、公式LINEかお電話でご予約ください。</p>
     <div class="actions">
       <a class="btn btn-line" href="https://lin.ee/UKhZQbE" onclick="track('booking_fallback_line')">公式LINEで予約・相談する</a>
       <a class="btn btn-sub" href="tel:09080688527" onclick="track('booking_fallback_tel')">電話する（090-8068-8527）</a>
@@ -128,7 +131,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 16px;font-size:12px;color:va
       <div id="placeWrap" hidden>
         <label class="f" for="place">伺う場所<span class="req">必須</span></label>
         <input type="text" id="place" autocomplete="street-address" placeholder="例：広島市南区〇〇町（お店・会社の住所）">
-        <div class="note" style="margin-top:6px">広島市外への出張は、交通費をいただく場合があります。</div>
+        <div class="note" style="margin-top:8px">広島市外への出張は、交通費をいただく場合があります。</div>
       </div>
     </section>
 
@@ -179,7 +182,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 16px;font-size:12px;color:va
   <section class="step done-box" id="done" hidden>
     <div class="ok" aria-hidden="true">✓</div>
     <h2>ご予約をお受けしました</h2>
-    <p id="doneWhen" style="font-size:18px;font-weight:700;margin:6px 0"></p>
+    <p id="doneWhen" style="font-size:18px;font-weight:700;margin:8px 0"></p>
     <p id="doneMsg" style="font-size:14px;color:var(--text-mid);margin:0"></p>
     <div class="actions">
       <a class="btn btn-sub" id="gcal" target="_blank" rel="noopener">自分のGoogleカレンダーに入れる</a>

@@ -77,7 +77,7 @@ body { font-family: var(--font-sans); }
 .hero__title em { color: var(--crimson); }
 .hero__lead { color: #23262c; }
 .hero__lead strong { color: var(--ink); font-weight: 700; }
-.hero__stats { background: #efe6d4; border-radius: 4px; padding: 6px 24px; display: inline-flex; }
+.hero__stats { background: #efe6d4; border-radius: 4px; padding: 8px 24px; display: inline-flex; }
 .hero__stat { border-right-color: rgba(29,44,69,0.16); }
 .hero__stat-num { font-family: var(--font-min); font-weight: 800; color: var(--ink); letter-spacing: 0; }
 .hero__stat-num small { color: var(--muted); }
@@ -89,15 +89,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 @media (max-width: 760px) {
   /* 分野の絞り込みは1行にまとめ、横にすべらせて選ぶ */
   .filter-bar { top: 56px; padding: 8px 0; }
-  .filter-bar__inner { flex-wrap: nowrap; overflow-x: auto; padding: 0 16px; gap: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filter-bar__inner { flex-wrap: nowrap; overflow-x: auto; padding: 0 16px; gap: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .filter-bar__inner::-webkit-scrollbar { display: none; }
   .filter-bar__lbl { display: none; }
-  .filter-btn { padding: 6px 12px; font-size: 12.5px; flex: none; }
+  .filter-btn { padding: 8px 16px; font-size: 12.5px; flex: none; }
   .filter-bar { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
   .h { height: 56px; }
   .h__mark { width: 34px; height: 34px; }
   /* LINEボタンは小さく */
-  .fab { right: 12px; bottom: 12px; padding: 10px 14px; font-size: 12px; box-shadow: 0 6px 16px rgba(6,199,85,0.35); }
+  .fab { right: 12px; bottom: 12px; padding: 8px 16px; font-size: 12px; box-shadow: 0 3px 10px rgba(6,199,85,0.175); }
 }
 
 /* 濃い紺の「結論」ボックスの中の赤字・緑字を読みやすく（コントラスト4.5:1以上） */
@@ -109,3 +109,60 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .cat-tag, .appcard__head, .mapsec__cat, .badge-caution, .sumcard__head { background-color: #86621f !important; }
 .judge-col.ng .judge-col__label, .judge-head.ng, .warnbox__ttl, .warn__ttl, .caution__ttl, .penalty__who { color: #b02f2b !important; }
 .judge-col.ok .judge-col__label, .judge-head.ok { color: #3c6b37 !important; }
+
+/* ===== スマホの表：セルの余白を8pxにして、画面からはみ出さないように（2026-12） ===== */
+@media (max-width: 520px) {
+  .article-body table th, .article-body table td,
+  .body-section table th, .body-section table td,
+  .tbl th, .tbl td { padding: 8px; }
+}
+
+/* ===== 線と点も、赤・金ではなく藍の濃淡で（2026-12） ===== */
+.article-body > .callout.warning:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.article-body > .callout:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.article-body > .geo-summary:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.article-body > h2:not(#nx-z)::before { background-color: #4b5873 !important; }
+.article-body > h3:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.body-section > .quote-box:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.body-section > h2:not(#nx-z)::after { background-color: #4b5873 !important; }
+.geo-summary > .geo-summary__ttl:not(#nx-z)::before { background-color: #4b5873 !important; }
+.geo-summary > ul > li:not(#nx-z)::before { background-color: #4b5873 !important; }
+.related > h2:not(#nx-z)::after { background-color: #4b5873 !important; }
+.svc-link > .svc-link__a:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.wrap > .geo-summary:not(#nx-z) { border-left-color: #1d2c45 !important; }
+.wrap > .speaker-card:not(#nx-z) { border-left-color: #1d2c45 !important; }
+/* ===== /線と点 ===== */
+
+/* ===== 強弱は色を変えず、藍の濃淡で表す（2026-12） ===== */
+.article-body > .monologue:not(#nx-z)::before { color: #1d2c45 !important; }
+.body-section > .callout-note:not(#nx-z) { color: #3b4048 !important; }
+.body-section > .monologue:not(#nx-z)::before { color: #1d2c45 !important; }
+.body-section > p > .ng:not(#nx-z) { color: #1d2c45 !important; }
+.body-section > p > a:not(#nx-z) { color: #1d2c45 !important; }
+.body-section > ul > li > a:not(#nx-z) { color: #1d2c45 !important; }
+.callout > .callout-label:not(#nx-z) { color: #1d2c45 !important; }
+.callout-note > a:not(#nx-z) { color: #1d2c45 !important; }
+.callout-note > strong:not(#nx-z) { color: #1d2c45 !important; }
+.callout.policy > .callout-label:not(#nx-z) { color: #1d2c45 !important; }
+.callout.warning > .callout-label:not(#nx-z) { color: #1d2c45 !important; }
+.checklist > li:not(#nx-z)::before { color: #4b5873 !important; }
+.conclusion-box > .conclusion-box__ttl:not(#nx-z) { color: #ffffff !important; }
+.conclusion-box > p:not(#nx-z) { color: rgba(255,255,255,0.78) !important; }
+.conclusion-box > p > .ng:not(#nx-z) { color: #ffffff !important; }
+.end-cta-buttons > .end-cta-btn.end-cta-btn-ghost:not(#nx-z) { color: rgba(255,255,255,0.78) !important; }
+.end-cta-card > .end-cta-eyebrow:not(#nx-z) { color: rgba(255,255,255,0.78) !important; }
+.geo-summary > .geo-summary-label:not(#nx-z) { color: #4b5873 !important; }
+.geo-summary > .geo-summary__ttl:not(#nx-z) { color: #1d2c45 !important; }
+.geo-summary > ul > li > strong:not(#nx-z) { color: #1d2c45 !important; }
+.lead > strong:not(#nx-z) { color: #1d2c45 !important; }
+.monologue > p > .ng:not(#nx-z) { color: #1d2c45 !important; }
+.monologue > p > strong:not(#nx-z) { color: #1d2c45 !important; }
+.nk-judge > .nk-judge__desc:not(#nx-z) { color: rgba(255,255,255,0.78) !important; }
+.nk-judge > .nk-judge__title:not(#nx-z) { color: #ffffff !important; }
+.nk-judge__btns > .nk-judge__more:not(#nx-z) { color: #ffffff !important; }
+.rel-card > .rel-card__cat:not(#nx-z) { color: #1d2c45 !important; }
+.related-item > .related-cat:not(#nx-z) { color: #4b5873 !important; }
+.seealso__txt > a:not(#nx-z) { color: #1d2c45 !important; }
+.svc-link__a > .svc-link__sub:not(#nx-z) { color: #4b5873 !important; }
+.wrap > .int-badge:not(#nx-z) { color: #1d2c45 !important; }
+.wrap > .monologue:not(#nx-z)::before { color: #1d2c45 !important; }
