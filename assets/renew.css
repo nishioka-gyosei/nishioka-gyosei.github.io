@@ -348,7 +348,7 @@ main:has(> .nx-hero) .nx-faq-item { margin-bottom: 8px; border-top: 1px solid va
 main:has(> .nx-hero) .nx-faq-item:first-child { border-top: 1px solid var(--card-line); }
 main:has(> .nx-hero) .nx-contact-card--featured { border-radius: var(--card-r); }
 /* 代表紹介の数字：3つを1行にそろえる（スマホで折り返さない） */
-.nx-about__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.nx-about__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .nx-about__stats .nx-stat__label { white-space: normal; text-transform: none; letter-spacing: 0.04em; }
 @media (max-width: 600px) {
   .nx-about__stats { gap: 8px; }
