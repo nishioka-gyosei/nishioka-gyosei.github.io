@@ -463,6 +463,20 @@ main:has(> .nx-hero) .nx-contact-card--featured { border-radius: var(--card-r); 
 .nx-quote > .nx-quote__author:not(#nx-z)::before { background-color: #4b5873 !important; }
 /* ===== /線と点 ===== */
 
+
+
+/* ===== カードは白木の色（暖かい色）に（2026-12） ===== */
+.nx-contact-card:not(.nx-contact-card--featured):not(#nx-z) { background-color: #f9f3e8 !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
+.nx-keypoints:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; }
+.nx-pricing:not(#nx-z) { background-color: #f9f3e8 !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
+.nx-pricing__header:not(#nx-z) { background-color: #f9f3e8 !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; }
+.nx-pricing__note:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; }
+.nx-sources:not(#nx-z) { background-color: #f9f3e8 !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
+.nx-voice-card:not(#nx-z) { background-color: #f9f3e8 !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
+/* ===== /カード ===== */
+/* カードの中の電話ボタンも、カードに合わせた暖かい面に */
+.nx-contact-card .nx-btn--phone:not(#nx-z) { background-color: #f3eadb !important; border-color: #e6dac4 !important; }
+
 /* ===== 強弱は色を変えず、藍の濃淡で表す（2026-12） ===== */
 .nx-alert > .nx-alert__ttl:not(#nx-z) { color: #1d2c45 !important; }
 .nx-bignum > .nx-bignum__num:not(#nx-z) { color: #ffffff !important; }
