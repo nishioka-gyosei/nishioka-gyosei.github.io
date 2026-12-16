@@ -133,6 +133,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .wrap > .speaker-card:not(#nx-z) { border-left-color: #1d2c45 !important; }
 /* ===== /線と点 ===== */
 
+
+
+/* ===== カードは白木の色（暖かい色）に（2026-12） ===== */
+.callout:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; }
+.callout.policy:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; }
+.callout.warning:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; }
+.quote-box:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; }
+.rel-card:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
+.related-item:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
+.seealso:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; }
+.source:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
+.speaker-card:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; }
+.svc-link__a:not(#nx-z) { background-color: #f3eadb !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; }
+/* ===== /カード ===== */
+
 /* ===== 強弱は色を変えず、藍の濃淡で表す（2026-12） ===== */
 .article-body > .monologue:not(#nx-z)::before { color: #1d2c45 !important; }
 .body-section > .callout-note:not(#nx-z) { color: #3b4048 !important; }
