@@ -117,6 +117,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
   .tbl th, .tbl td { padding: 8px; }
 }
 
+/* タップの反応を速く（ダブルタップの拡大待ちをなくす） */
+a, button, summary { touch-action: manipulation; }
+
 /* ===== 線と点も、赤・金ではなく藍の濃淡で（2026-12） ===== */
 .article-body > .callout.warning:not(#nx-z) { border-left-color: #1d2c45 !important; }
 .article-body > .callout:not(#nx-z) { border-left-color: #1d2c45 !important; }
