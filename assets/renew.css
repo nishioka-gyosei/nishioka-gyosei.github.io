@@ -490,3 +490,15 @@ a, button, summary { touch-action: manipulation; }
 .nx-step > .nx-step__num:not(#nx-z) { color: #1d2c45 !important; }
 .nx-step__body > .nx-step__duration:not(#nx-z) { color: #1d2c45 !important; }
 tbody > tr > td > .nx-ng:not(#nx-z) { color: #1d2c45 !important; }
+
+/* 物件の事前チェック（旅館業・民泊ページ）：白木の札。余白は8の倍数 */
+.nx-precheck { background: var(--shiraki); border-radius: 4px; padding: 32px 24px; margin-top: 32px; box-shadow: none; }
+.nx-precheck__ttl { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 1.25rem; font-weight: 800; color: var(--ai); line-height: 1.5; }
+.nx-precheck__ttl .nx-ic { flex: none; color: var(--ai); }
+.nx-precheck__lead { margin: 0 0 24px; color: var(--sumi); }
+.nx-precheck__cols { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.nx-precheck__h { margin: 0 0 8px; font-size: 1rem; font-weight: 800; color: var(--ai); }
+.nx-precheck ul { margin: 0; padding-left: 1.25em; }
+.nx-precheck li { margin: 0 0 8px; color: var(--sumi); }
+.nx-precheck__note { margin: 24px 0 16px; font-size: 0.875rem; color: var(--nezumi); }
+@media (min-width: 720px) { .nx-precheck { padding: 40px 40px; } .nx-precheck__cols { grid-template-columns: 1fr 1fr; gap: 32px; } }
