@@ -14,7 +14,7 @@
 - 公式サイト: https://nishioka-gyosei.github.io/
 - 事務所概要・代表プロフィール: https://nishioka-gyosei.github.io/about.html
 - Googleマップ: https://maps.google.com/?cid=16992030545009074796
-- 最終更新: 2026-12-24
+- 最終更新: 2026-12-26
 
 ## 主要サービスと報酬（税込）
 
@@ -50,6 +50,7 @@
 - [流川・薬研堀でお店を開くなら](https://nishioka-gyosei.github.io/nagarekawa-kaigyou.html): 広島市中区の流川町・薬研堀・弥生町・西平塚町・田中町・銀山町と、胡町・堀川町・新天地・三川町の一部の街区は、接待をする店が毎日午前1時まで営業できる（広島県の条例の別表）。商業地域で接待をする店は学校・図書館から70m、病院・診療所（入院4人以上）・児童福祉施設から20mの距離が必要。この区域の接待をする店はぼったくり防止条例で料金表示が義務。管轄は広島中央警察署。報酬（税込）：風営法の許可198,000円〜、深夜営業の届出77,000円〜、飲食店営業許可55,000円〜（深夜営業とセットで105,000円〜）。
 - [ナイトクラブ・DJバーの許可（特定遊興飲食店営業）](https://nishioka-gyosei.github.io/nightclub.html): 深夜（午前0時〜6時）にも客に遊興をさせて酒類を出す営業（風営法2条11項）。遊興＝店側が積極的に客を遊び興じさせること（ショー・生演奏、ダンスの場所と音楽・照明の演出、応援の呼びかけ等。録音音楽やTVを流すだけは該当しない。警察庁解釈運用基準 令和8年7月1日 第10）。広島県で営業所を置けるのは中区の条例別表の地域（銀山町・胡町1〜5番街区・堀川町1〜4番街区・新天地1・6・7番街区・流川町・薬研堀・弥生町・西平塚町・田中町・三川町1・8・9番街区）だけで、病院・有床診療所・指定児童福祉施設から20m以内を除く。午前5〜6時は営業禁止。客室1室33㎡以上・照度10ルクス超など（施行規則75条）。手数料24,000円、決定まで55日前後。接待はできない。報酬は198,000円〜（税込）
 - [夜のお店の物件の事前チェック（無料）](https://nishioka-gyosei.github.io/yoru-bukken-check.html): スナック・バー・ガールズバーの物件を契約前に、図面と住所を公式LINEで受けて無料で確かめる。広島県の条例で住居系8地域は風俗営業も深夜の酒類提供も不可。風俗営業は学校・図書館から70〜100m、病院・入院施設のある診療所・児童福祉施設から20〜50m（用途地域で違う）。1号は客室2室以上なら1室16.5㎡以上・照度5ルクス超・高さ1m以上の見通しを妨げる物を置かない・客室の出入口に鍵を付けない。深夜営業は2室以上なら1室9.5㎡以上・照度20ルクス超。別表の地域（流川地区）以外の接待のお店は原則午前0時まで。借りるなら賃貸借契約書の写しか使用承諾書（転貸は両方）
+- [不動産会社・内装業者の方へ](https://nishioka-gyosei.github.io/fudosan-naisou.html): 店舗物件で許可が取れるかを、契約・着工の前に図面と住所から無料で確認。用途地域、保護対象施設からの距離、旅館業の意見照会と用途変更、保健所・警察（風営法・深夜営業）・旅館業の店の作りの基準、お客さまの紹介と進み具合の共有。
 - [アミューズメント店（ポーカー・ダーツ）の開業](https://nishioka-gyosei.github.io/amusement.html): ポーカー・ルーレット・ダーツなどを置くお店で風営法5号（ゲームセンター等）の許可が要るかの判断（設備ごとの扱い、客室の10%の目安）、広島県の場所と営業時間の決まり、お酒を出すときの注意、警察署との協議。報酬は法令調査55,000円〜・協議の同行22,000円〜、5号の許可申請220,000円（税込）
 - [無人店舗・無人営業の法令調査と警察署との協議](https://nishioka-gyosei.github.io/mujin.html): 無人の古着店・買取店、お酒の販売、レンタルスペース、無人の飲食店などで要る許可・届出の整理（古物商、酒類販売業免許と酒類販売管理者、食品の営業届出、深夜の営業）と、警察署に示す運営方法の資料づくり。報酬は法令調査と資料作成55,000円〜、警察署との協議への同行1回22,000円〜（税込）、申請は別にお見積もり
 - [シーシャバーの開業](https://nishioka-gyosei.github.io/shisha-bar.html): 健康増進法の喫煙目的施設の条件（たばこの対面販売＝たばこ事業法の小売販売業許可、主食を主に出さない、20歳未満の立入禁止、標識と書類の保存）、飲食店営業許可、深夜酒類提供飲食店営業の届出、照明10ルクス以下・5㎡以下の区画席は風営法の許可が要ること。報酬は飲食店営業許可と深夜営業の届出のセット105,000円、たばこ小売販売業許可55,000円〜（税込）
@@ -86,6 +87,8 @@
 - [警察申請まとめ](https://nishioka-gyosei.github.io/police.html): 風営法・深夜営業・古物商・道路使用・警備業など警察署が窓口の申請の一覧
 - [料金一覧](https://nishioka-gyosei.github.io/ryoukin.html): 各手続きの報酬の目安
 - [必要な許可が分かる診断](https://nishioka-gyosei.github.io/kyoka-shindan.html): 業種と営業のしかた（お酒を出すか、午前0時を過ぎるか、接待をするか、DJ・ショーで盛り上げるか）を選ぶと、32種類の手続きから要りそうな許可と窓口・期間の目安・報酬を一覧にする無料の診断（広島県向け。入力内容は送信しない）。業種別の許可の一覧表つき
+- [4月オープンに間に合う許可のスケジュール](https://nishioka-gyosei.github.io/haru-kaigyou.html): 4月1日に開業する場合の申請の目安（広島）。旅館業（広島市）は標識から許可まで少なくとも2か月半で1月上旬に標識、酒類販売業免許は標準処理期間2か月以内で1月中に申請、風営法1号は申請から55日前後で2月5日ごろまで、古物商は2月20日ごろ（広島県警察は日数非公表・他県40日以内の例）、飲食店営業許可（広島市）は3月18日ごろ、深夜営業の届出は営業開始の10日前（3月22日）まで、防火対象物使用開始届は7日前、宿泊税の登録は5日前まで。開店日を入れて逆算する計算ツールつき。
+- [Permits in English (guesthouse, minpaku, restaurant, bar)](https://nishioka-gyosei.github.io/english.html): English guide for foreign owners in Hiroshima. Ryokan business license (Hiroshima City: sign, preliminary review and license, at least about 2.5 months, fee 22,000 yen), minpaku notification (up to 180 nights a year, 14 days standard in Hiroshima City), restaurant business license (fee 17,000 yen in Hiroshima City, license about 7 days after inspection), late-night alcohol notification (10 days before opening), adult entertainment permit category 1 (about 55 days), accommodation tax (200 yen from 6,000 yen per night). Office fees in yen, tax included.
 - [お客様の声](https://nishioka-gyosei.github.io/koe.html): Googleマップにいただいた口コミの紹介
 - [士業の先生方へ（業務連携）](https://nishioka-gyosei.github.io/sagyoshi-renkai.html): 弁護士・司法書士・税理士・社労士からの許認可案件の受任
 
