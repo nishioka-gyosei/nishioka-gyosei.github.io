@@ -631,6 +631,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .drawer-kicker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; color: var(--muted); padding-right: 76px; }
 .drawer-title { margin: 6px 40px 2px 0; font-size: 19px; font-weight: 900; line-height: 1.4; overflow-wrap: anywhere; }
 .drawer-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--muted); }
+.drawer-client { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.drawer-client-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.drawer-client .select { flex: 1 1 200px; min-width: 0; max-width: 340px; height: 36px; padding-top: 0; padding-bottom: 0; }
 .drawer-head .head-btns { position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; }
 .linkish { border: 0; background: transparent; padding: 0; color: var(--blue-ink); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--blue) 35%, transparent); }
 .drawer-body { flex: 1 1 auto; overflow-y: auto; padding: 14px 18px 26px; display: flex; flex-direction: column; gap: 18px; }
@@ -923,6 +926,7 @@ details.fold > .fold-body { padding: 4px 14px 14px; }
 .ml-checks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 4px; }
 .ml-check { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
 .ml-check input { width: 16px; height: 16px; }
+.ml-check-head { flex: 0 0 100%; font-size: 12.5px; font-weight: 800; color: var(--muted); margin-bottom: -2px; }
 .ml-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .ml-qrows { max-height: 320px; overflow-y: auto; }
 .ml-qrow .row-title { font-size: 13.5px; }
@@ -1623,6 +1627,16 @@ body.drawer-open .dx .edit-preview { display: none; }
 .pa .item .helper-row { display: flex; gap: 4px; flex-wrap: wrap; }
 .pa .phrase-box { margin-top: 8px; padding: 9px 10px; background: var(--paper-2); border: 1px dashed var(--line-2); border-radius: 8px; }
 .pa .phrase-box .chips { margin-top: 6px; }
+.pa .opt-box { background: var(--accent-2); border-color: color-mix(in srgb, var(--blue) 35%, var(--line)); }
+.pa .show-box { margin-top: 16px; padding: 12px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; }
+.pa .show-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px 12px; margin: 10px 0 8px; }
+.pa .switch.fixed { cursor: default; color: var(--muted); }
+.pa .switch.fixed input { cursor: default; opacity: .55; }
+.pa .show-want { margin-top: 8px; padding: 8px 10px; background: var(--warn-2); border: 1px solid color-mix(in srgb, var(--amber-strong) 35%, var(--line)); border-radius: 6px; font-size: 11.5px; line-height: 1.65; color: var(--amber); }
+.pa .show-want .btn { margin-left: 4px; }
+.pa #btnShowDefault { margin-top: 8px; }
+.pa .show-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 9px; }
+.pa .show-chips .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-right: 2px; }
 .pa .tail-item { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; margin-bottom: 5px; }
 .pa .tail-item input[type=text] { padding: 5px 8px; font-size: 12.5px; }
 .pa .tail-item.off input[type=text] { color: var(--faint); text-decoration: line-through; background: var(--paper); }
@@ -2368,6 +2382,10 @@ body.drawer-open .dx .edit-preview { display: none; }
           <div class="sec-h"><h2 class="sec-title">記（委任事項）</h2><span class="spacer"></span></div>
           <div id="itemList"></div>
           <button class="btn dashed block" type="button" data-act="add-item"><i data-ic="plus" data-cls="sm"></i>項目を追加</button>
+          <div class="phrase-box opt-box" id="optBox" hidden>
+            <div class="hint"><b>この手続きで足せる項目</b>（必要なものだけクリックで追加）</div>
+            <div class="chips" id="optChips"></div>
+          </div>
           <div class="phrase-box">
             <div class="hint"><b>よく使う委任事項</b>（クリックで追加）</div>
             <div class="chips" id="phraseChips"></div>
@@ -2381,6 +2399,7 @@ body.drawer-open .dx .edit-preview { display: none; }
           <div class="sec-h"><h2 class="sec-title">委任者（依頼人）</h2><span class="spacer"></span>
             <button class="btn ghost sm" type="button" data-act="bulk-persons" title="Excelから貼り付けてまとめて入力"><i data-ic="table" data-cls="sm"></i>一括入力</button>
           </div>
+          <div class="show-chips" id="showChips" role="group" aria-label="委任者の欄に印字する項目"></div>
           <div id="personList"></div>
           <div class="grid2">
             <button class="btn dashed" type="button" data-act="add-person"><i data-ic="plus" data-cls="sm"></i>委任者を追加</button>
@@ -2407,11 +2426,24 @@ body.drawer-open .dx .edit-preview { display: none; }
 
           <div class="prow" style="margin-top:14px;gap:18px;flex-wrap:wrap">
             <label class="switch"><input type="checkbox" data-bind="sutein"> 捨印欄</label>
-            <label class="switch"><input type="checkbox" data-bind="showZip"> 郵便番号を印字</label>
-            <label class="switch"><input type="checkbox" data-bind="showTel"> 委任者の電話番号を印字</label>
-            <label class="switch"><input type="checkbox" data-bind="showBirth"> 委任者の生年月日を印字</label>
-            <label class="switch"><input type="checkbox" data-bind="showHonseki"> 委任者の本籍・筆頭者を印字</label>
             <label class="switch"><input type="checkbox" data-bind="showAgentBirth"> 受任者の生年月日を印字</label>
+            <label class="switch" id="footSwitch"><input type="checkbox" data-bind="footOn"> 下部の注記</label>
+          </div>
+
+          <div class="show-box">
+            <div class="f-label" style="margin:0">委任者の欄に印字する項目</div>
+            <div class="show-grid">
+              <label class="switch fixed" title="住所は必ず印字します"><input type="checkbox" checked disabled> 住所</label>
+              <label class="switch"><input type="checkbox" data-bind="showHonseki"> 本籍</label>
+              <label class="switch"><input type="checkbox" id="swPrintName"> 氏名</label>
+              <label class="switch"><input type="checkbox" data-bind="showHittousha"> 筆頭者</label>
+              <label class="switch"><input type="checkbox" data-bind="showBirth"> 生年月日</label>
+              <label class="switch"><input type="checkbox" data-bind="showTel"> 電話番号</label>
+              <label class="switch"><input type="checkbox" data-bind="showZip"> 郵便番号</label>
+            </div>
+            <div class="hint">氏名をオフにすると、手書きしてもらう自署欄になります。本籍・筆頭者・生年月日は、個人の委任者にだけ入ります。</div>
+            <div class="show-want" id="showWant" hidden></div>
+            <button class="btn xs ghost" type="button" data-act="show-default" id="btnShowDefault" hidden>この選び方を次からの初期設定にする</button>
           </div>
 
           <label class="f" for="fMemo" style="margin-top:16px">メモ <span class="opt" style="font-weight:400;color:var(--ink-3)">（印刷されません）</span></label>
@@ -8191,7 +8223,7 @@ function normMailLabel(x) {
     if (Array.isArray(v)) custom[k] = v.filter(o => o && typeof o === "object").map(o => ({ id: str(o.id) || uidC("mo"), ...addr(o) }));
   });
   const queue = (Array.isArray(s.queue) ? s.queue : []).filter(q => q && typeof q === "object" && q.to).map(q => ({
-    id: str(q.id) || uidC("ml"), code: str(q.code), caseId: str(q.caseId), ret: q.ret !== false,
+    id: str(q.id) || uidC("ml"), code: str(q.code), caseId: str(q.caseId), ret: q.ret !== false, toUse: q.toUse !== false, from: q.from === true,
     to: { ...addr(q.to), enclose: str(q.to.enclose) }, at: str(q.at)
   }));
   const r = obj(s.ret);
@@ -8200,6 +8232,7 @@ function normMailLabel(x) {
     recent: (Array.isArray(s.recent) ? s.recent : []).map(str).filter(Boolean).slice(0, 10),
     lastOffice: Object.fromEntries(Object.entries(obj(s.lastOffice)).map(([k, v]) => [k, str(v)])),
     enclose: str(s.enclose || ML_ENCLOSE[0]),
+    useTo: s.useTo !== false, useFrom: s.useFrom === true,
     ret: { use: r.use !== false, zip: str(r.zip), addr: str(r.addr), name: str(r.name), person: str(r.person), tel: str(r.tel), honor: str(r.honor || "行") }
   };
 }
@@ -8267,7 +8300,7 @@ function mlSearch(q) {
 }
 
 /* ラベル1枚分のHTML（mm指定・印刷とプレビュー共通） */
-function mlLabelHTML(a, { ret = false } = {}) {
+function mlLabelHTML(a, { ret = false, from = false } = {}) {
   const zip = String(a.zip || "").replace(/^〒/, "").trim();
   const name = String(a.name || "");
   const dept = String(a.dept || "");
@@ -8275,25 +8308,34 @@ function mlLabelHTML(a, { ret = false } = {}) {
   const addr = String(a.addr || "");
   const addrCls = addr.length > 46 ? " xs" : addr.length > 34 ? " sm" : "";
   const honor = ret ? (a.honor || "行") : "御中";
-  const lines = ret
+  const lines = from
+    ? `<div class="ml-name${nameCls}">${esc(name)}</div>${a.person ? `<div class="ml-dept"><span>${esc(a.person)}</span></div>` : ""}`
+    : ret
     ? `<div class="ml-name${nameCls}">${esc(name)}</div><div class="ml-dept"><span>${esc(a.person || "")}</span><b class="ml-honor">${esc(honor)}</b></div>`
     : `<div class="ml-name${nameCls}">${esc(name)}</div><div class="ml-dept"><span>${esc(dept)}</span><b class="ml-honor">${esc(honor)}</b></div>`;
-  return `<div class="ml-label${ret ? " ret" : ""}">
-    ${ret ? `<div class="ml-tag">返信用</div>` : ""}
+  return `<div class="ml-label${ret || from ? " ret" : ""}">
+    ${ret ? `<div class="ml-tag">返信用</div>` : from ? `<div class="ml-tag">ご依頼主</div>` : ""}
     <div class="ml-zip">${zip ? `〒&thinsp;${esc(zip)}` : `<span class="ml-ph">〒（郵便番号）</span>`}</div>
     <div class="ml-addr${addrCls}">${addr ? esc(addr) : `<span class="ml-ph">（住所）</span>`}</div>
     ${name || dept ? lines : `<div class="ml-name"><span class="ml-ph">（宛名）</span></div>`}
     <div class="ml-foot">
-      ${!ret && a.enclose ? `<span class="ml-enc">${esc(a.enclose)}</span>` : "<span></span>"}
+      ${!ret && !from && a.enclose ? `<span class="ml-enc">${esc(a.enclose)}</span>` : "<span></span>"}
       ${a.tel ? `<span class="ml-tel">TEL&nbsp;${esc(a.tel)}</span>` : ""}
     </div>
   </div>`;
 }
+/* 1件で印刷するラベルの種類（宛先・送り主・返信用の順） */
+function mlKinds(q) {
+  const k = [];
+  if (q.toUse !== false) k.push("to");
+  if (q.from) k.push("from");
+  if (q.ret) k.push("ret");
+  return k;
+}
 function mlPagesHTML(items) {
   const cells = [];
   items.forEach(q => {
-    cells.push(mlLabelHTML(q.to));
-    if (q.ret) cells.push(mlLabelHTML(mlReturnInfo(), { ret: true }));
+    mlKinds(q).forEach(k => cells.push(k === "to" ? mlLabelHTML(q.to) : mlLabelHTML(mlReturnInfo(), { [k]: true })));
   });
   const pages = [];
   for (let i = 0; i < cells.length; i += 8) {
@@ -8474,7 +8516,12 @@ Views.mailLabel = {
           <select class="select" id="mlCase"><option value="">（案件にひも付けない）</option>${open.map(c => `<option value="${esc(c.id)}"${c.id === this.ui.caseId ? " selected" : ""}>${esc(c.title || "（無題）")}${caseClientName(c) ? `（${esc(caseClientName(c))}）` : ""}</option>`).join("")}</select></div>
       </div>
       <div class="ml-checks">
-        <label class="ml-check"><input type="checkbox" id="mlRetUse"${ML().ret.use ? " checked" : ""}> 返信用ラベル（事務所あて）も付ける</label>
+        <span class="ml-check-head">印刷するラベル</span>
+        <label class="ml-check"><input type="checkbox" id="mlToUse"${ML().useTo ? " checked" : ""}> 宛先（役場あて）</label>
+        <label class="ml-check"><input type="checkbox" id="mlFromUse"${ML().useFrom ? " checked" : ""}> 送り主（ご依頼主欄・事務所）</label>
+        <label class="ml-check"><input type="checkbox" id="mlRetUse"${ML().ret.use ? " checked" : ""}> 返信用（事務所あて）</label>
+      </div>
+      <div class="ml-checks">
         <label class="ml-check"><input type="checkbox" id="mlRemember"${f.remember ? " checked" : ""}> ${isNew ? "この窓口を登録して次から出す" : "直した内容をこの窓口に記憶する"}</label>
       </div>
       ${f.tel ? "" : `<p class="hint warn">レターパックの宛名欄には電話番号の欄があります。分かれば入れてください。</p>`}
@@ -8488,28 +8535,30 @@ Views.mailLabel = {
     const box = $("#mlPreview");
     if (!box) return;
     const f = this.ui.form;
-    const useRet = ML().ret.use;
+    const L = ML();
+    const kinds = mlKinds({ toUse: L.useTo, from: L.useFrom, ret: L.ret.use });
     box.innerHTML = f
-      ? `<div class="ml-paper">${mlLabelHTML(f)}</div>${useRet ? `<div class="ml-paper">${mlLabelHTML(mlReturnInfo(), { ret: true })}</div>` : ""}`
+      ? (kinds.length ? kinds.map(k => `<div class="ml-paper">${k === "to" ? mlLabelHTML(f) : mlLabelHTML(mlReturnInfo(), { [k]: true })}</div>`).join("") : `<div class="empty small-empty">印刷するラベルが選ばれていません。</div>`)
       : `<div class="empty small-empty">市区町村を選ぶと、ここにラベルが出ます。</div>`;
   },
   renderQueue() {
     const box = $("#mlQueue");
     if (!box) return;
     const qs = ML().queue;
-    const sheets = Math.ceil(qs.reduce((n, q) => n + (q.ret ? 2 : 1), 0) / 8);
+    const sheets = Math.ceil(qs.reduce((n, q) => n + mlKinds(q).length, 0) / 8);
+    const kindLabel = q => mlKinds(q).map(k => ({ to: "宛先", from: "送り主", ret: "返信用" })[k]).join("・");
     box.innerHTML = `
       <div class="sec-head"><h2 class="sec-title">${icon("list")}印刷リスト <span class="count">${qs.length}件</span></h2>${qs.length ? `<span class="hint">A4 ${sheets}枚</span>` : ""}</div>
       ${qs.length ? `<div class="rows ml-qrows">${qs.map(q => `<div class="row ml-qrow">
-          <div class="row-main"><div class="row-title">${esc(q.to.name)}${q.to.dept ? `　<span class="muted">${esc(q.to.dept)}</span>` : ""}</div>
-          <div class="row-meta">〒${esc(q.to.zip)}　${esc(q.to.addr)}${q.ret ? "　＋返信用" : ""}${q.caseId && caseById(q.caseId) ? `　｜案件：${esc(caseById(q.caseId).title)}` : ""}</div></div>
+          <div class="row-main"><div class="row-title">${q.toUse === false ? "事務所のラベルだけ" : `${esc(q.to.name)}${q.to.dept ? `　<span class="muted">${esc(q.to.dept)}</span>` : ""}`}</div>
+          <div class="row-meta">${q.toUse === false ? `${esc(mlReturnInfo().name)}　${esc(mlReturnInfo().addr)}` : `〒${esc(q.to.zip)}　${esc(q.to.addr)}`}　［${esc(kindLabel(q))}］${q.caseId && caseById(q.caseId) ? `　｜案件：${esc(caseById(q.caseId).title)}` : ""}</div></div>
           <button type="button" class="icon-btn" data-ml-qdel="${esc(q.id)}" title="リストから外す" aria-label="リストから外す">${icon("x")}</button>
         </div>`).join("")}</div>
         <div class="ml-actions">
           <button type="button" class="btn ghost danger" data-ml-act="clear">リストを空にする</button>
           <button type="button" class="btn primary" data-ml-act="print-queue">${icon("print")}まとめて印刷</button>
         </div>
-        <p class="hint">A4普通紙に1枚8面（宛先と返信用を左右に並べます）。点線で切って、レターパックの「お届け先」欄に貼ってください。印刷の設定は「倍率100％（実際のサイズ）」にしてください。</p>`
+        <p class="hint">A4普通紙に1枚8面。選んだラベルを、宛先・送り主・返信用の順に左上から並べます。点線で切って、レターパックの「お届け先」欄に貼ってください。印刷の設定は「倍率100％（実際のサイズ）」にしてください。</p>`
       : `<div class="empty small-empty">まだありません。いくつかの役場の分をためて、まとめて印刷できます。</div>`}`;
   },
   renderRet() {
@@ -8558,6 +8607,8 @@ Views.mailLabel = {
     }
     if (t.id === "mlCase") { this.ui.caseId = t.value; return; }
     if (t.id === "mlRetUse") { ML().ret.use = t.checked; persist(); this.renderPreview(); return; }
+    if (t.id === "mlToUse") { ML().useTo = t.checked; persist(); this.renderPreview(); return; }
+    if (t.id === "mlFromUse") { ML().useFrom = t.checked; persist(); this.renderPreview(); return; }
     if (t.id === "mlRemember" && this.ui.form) { this.ui.form.remember = t.checked; return; }
     if (t.dataset.mlR) { ML().ret[t.dataset.mlR] = t.value; persist(); this.renderPreview(); }
   },
@@ -8602,13 +8653,15 @@ Views.mailLabel = {
   addCurrent(printNow) {
     const f = this.readForm();
     const to = { zip: f.zip.trim(), addr: f.addr.trim().replace(/\s*\n\s*/g, "　"), name: f.name.trim(), dept: f.dept.trim(), tel: f.tel.trim(), enclose: f.enclose.trim() };
-    if (!to.name || !to.addr) { toast("宛名と住所を入れてください", { type: "error" }); return; }
+    const L0 = ML();
+    if (!L0.useTo && !L0.useFrom && !L0.ret.use) { toast("印刷するラベルを1つ以上選んでください", { type: "error" }); return; }
+    if (L0.useTo && (!to.name || !to.addr)) { toast("宛名と住所を入れてください", { type: "error" }); return; }
     if (to.zip && !/^\d{3}-?\d{4}$/.test(to.zip.normalize("NFKC"))) { toast("郵便番号は7けたで入れてください（例：730-8586）", { type: "error" }); return; }
     if (to.zip) { const z = to.zip.normalize("NFKC").replace(/-/g, ""); to.zip = z.slice(0, 3) + "-" + z.slice(3); }
     Object.assign(f, { zip: to.zip, addr: to.addr, name: to.name, dept: to.dept, tel: to.tel, enclose: to.enclose });
     const L = ML();
     const code = this.ui.code;
-    if (f.remember) {
+    if (f.remember && to.name && to.addr) {
       const rec = { zip: to.zip, addr: to.addr, name: to.name, dept: to.dept, tel: to.tel };
       if (this.ui.key === "new") {
         const id = uidC("mo");
@@ -8625,7 +8678,7 @@ Views.mailLabel = {
       }
     }
     if (this.ui.key !== "new") L.lastOffice[code] = this.ui.key;
-    const item = { id: uidC("ml"), code, caseId: this.ui.caseId || "", ret: L.ret.use, to, at: nowISO() };
+    const item = { id: uidC("ml"), code, caseId: this.ui.caseId || "", ret: L.ret.use, toUse: L.useTo, from: L.useFrom, to, at: nowISO() };
     if (printNow) {
       persist();
       this.renderOffice();
@@ -8643,7 +8696,7 @@ Views.mailLabel = {
     let items = ML().queue.slice();
     if (!items.length && this.ui && this.ui.form && this.ui.form.name) {
       const f = this.ui.form;
-      items = [{ to: { zip: f.zip, addr: f.addr, name: f.name, dept: f.dept, tel: f.tel, enclose: f.enclose }, ret: ML().ret.use }];
+      items = [{ to: { zip: f.zip, addr: f.addr, name: f.name, dept: f.dept, tel: f.tel, enclose: f.enclose }, ret: ML().ret.use, toUse: ML().useTo, from: ML().useFrom }];
     }
     $("#printRoot").innerHTML = mlPagesHTML(items);
     setPrintMode("a4");
@@ -9713,6 +9766,11 @@ function caseDrawerHTML(c) {
       <div class="drawer-kicker">${catLabel(c.category)}${c.caseNo ? `<span>No.${esc(c.caseNo)}</span>` : ""}<span>登録 ${esc(fmtDate(isoToYMD(c.createdAt), { year: true, wd: false }))}</span>${c.archived ? `<span class="badge">保管中</span>` : ""}${c.demo ? `<span class="badge blue">サンプル</span>` : ""}</div>
       <h2 class="drawer-title">${c.priority === "high" && isOpen(c) ? `<span class="prio-flag">${icon("flag")}</span>` : ""}${esc(c.title || "（無題）")}</h2>
       <div class="drawer-sub">${client ? `<button type="button" class="linkish" data-open-client="${esc(client.id)}">${esc(client.name)}</button>${client.person ? `<span>${esc(client.person)}</span>` : ""}` : `<span class="faint">顧客未設定</span>`}</div>
+      <div class="drawer-client">
+        <label class="drawer-client-label" for="drawerClient-${esc(c.id)}">${icon("users")}顧客</label>
+        <select class="select" id="drawerClient-${esc(c.id)}" data-change="drawer-client" data-id="${esc(c.id)}" aria-label="この案件の顧客">${clientOptionsHTML(c.clientId)}</select>
+        ${client ? `<button type="button" class="btn small" data-action="edit-client" data-id="${esc(client.id)}">${icon("edit")}顧客情報を編集</button>` : ""}
+      </div>
       <div class="head-btns">
         <button type="button" class="icon-btn plain" data-action="edit-case" data-id="${esc(c.id)}" title="編集" aria-label="編集">${icon("edit")}</button>
         <button type="button" class="icon-btn plain drawer-close" data-action="drawer-close" title="閉じる（Esc）" aria-label="閉じる">${icon("x")}</button>
@@ -11621,6 +11679,26 @@ function openDuplicateFinder() {
 /* ============ 操作 ============ */
 
 /* ---------- 案件 ---------- */
+/* 案件の画面から顧客を付け替える（「＋ 新しい顧客を登録…」なら登録画面を開いて、登録した顧客を付ける） */
+function setCaseClient(id, clientId, sel) {
+  const c = caseById(id);
+  if (!c) return;
+  if (clientId === "__new") {
+    if (sel) sel.value = c.clientId || "";
+    openClientForm(null, { afterSave: newId => setCaseClient(id, newId) });
+    return;
+  }
+  if ((c.clientId || "") === (clientId || "")) return;
+  const title = c.title || "（無題）";
+  const cl = clientById(clientId);
+  commit(data => {
+    const x = data.cases.find(y => y.id === id);
+    if (!x) return false;
+    x.clientId = clientId || "";
+    x.updatedAt = nowISO();
+    return true;
+  }, { undo: () => cl ? `「${title}」の顧客を「${cl.name}」にしました` : `「${title}」の顧客を外しました` });
+}
 function setStatus(id, status) {
   const c = caseById(id);
   if (!c || !status) return;
@@ -12373,6 +12451,8 @@ function bindGlobalEvents() {
       Views.licenses.update($("#view"));
     } else if (ch === "drawer-status") {
       setStatus(t.dataset.id, t.value);
+    } else if (ch === "drawer-client") {
+      setCaseClient(t.dataset.id, t.value, t);
     } else if (ch === "check-item") {
       toggleCheck(t.dataset.id, t.dataset.check);
     } else if (t.dataset.settingSelect) {
@@ -15143,7 +15223,8 @@ const NOTE_FUEI = 'なお、この手続きに関して代理人行政書士が�
 const NOTE_NOUCHI = 'なお、この手続きに関して代理人行政書士が作成した申請書（届出書）の記載事項を了解し、その内容に従って事業を行います。';
 const NOTE_GENERIC = 'なお、この手続きに関して代理人行政書士が作成した申請書の記載事項を了解しています。';
 const PH_LAND = '例：広島市安佐北区可部町大字〇〇字〇〇　１２３番　田　４５６㎡';
-// [ラベル, 既定値, 入力例, ヘルパー]
+// [ラベル, 既定値, 入力例, ヘルパー, 'opt'＝最初は入れず「足せる項目」に出す]
+// want：その手続きで記載を求める役所がある項目（印字は最初オフ。案内だけ出す）
 const BUILTIN = [
   { key: 'fuei_new', cat: 'police', label: '風俗営業許可（新規）', procedure: `${FUEI}第３条第１項の規定に基づく風俗営業許可申請手続き`, note: NOTE_FUEI, noteOn: true,
     items: [['営業所の名称', '', '例：Club〇〇'], ['営業所の所在地', '', '例：広島市中区流川町〇番〇号　〇〇ビル３階'], ['営業の種別', '第１号営業（社交飲食店）', '']], roles: ['申請者'], kw: '風営 1号 キャバクラ スナック 接待 社交飲食店 麻雀 まあじゃん ぱちんこ ゲームセンター', legacy: ['fuei1'] },
@@ -15177,43 +15258,43 @@ const BUILTIN = [
     items: [['車名・型式', '', ''], ['車台番号', '', ''], ['使用の本拠の位置', '', ''], ['保管場所の位置', '', '']], roles: ['届出者'], kw: '車庫 軽自動車 届出' },
 
   { key: 'juminhyo', cat: 'cert', label: '住民票の写し（本籍入り）の取得', procedure: '住民基本台帳法第１２条第１項の規定に基づく住民票の写しの交付請求及び受領手続き',
-    items: [['請求する証明書', '住民票の写し（本籍・筆頭者の記載あり、個人番号・住民票コードの記載なし）', ''], ['対象者', '委任者本人のみ', '例：委任者本人のみ／世帯全員'], ['通数', '１通', ''], ['使用目的', '', '例：古物商許可申請の添付書類として（提出先：広島県公安委員会）'], ['請求先', '', '例：広島市中区長（住所地の市区町村長）']],
-    roles: ['本人'], tail: false, showBirth: true, selfSign: true, agentBirth: true,
-    hint: '住所地の市区町村に請求します。市区町村によっては、委任状の記載事項を本人が記入（自署）するよう求めています（例：広島市）。提出先の要件を確認してください。',
+    items: [['請求する証明書', '住民票の写し（本籍・筆頭者の記載あり、個人番号・住民票コードの記載なし）', ''], ['対象者', '委任者本人のみ', '例：委任者本人のみ／世帯全員', '', 'opt'], ['通数', '１通', '', '', 'opt'], ['使用目的', '', '例：古物商許可申請の添付書類として（提出先：広島県公安委員会）', '', 'opt'], ['請求先', '', '例：広島市中区長（住所地の市区町村長）', '', 'opt']],
+    roles: ['本人'], tail: false, want: ['hittousha', 'birth', 'agentBirth'],
+    hint: '住所地の市区町村に請求します。市区町村によっては、委任状の記載事項を本人が記入（自署）するよう求めています（例：広島市）。その場合は「氏名」の印字をオフにして自署欄にしてください。',
     kw: '住民票 本籍 筆頭者 証明書 取得 代理 市役所 区役所 役員 添付書類' },
   { key: 'mibun', cat: 'cert', label: '身分証明書の取得', procedure: '身分証明書（破産者等でないことの証明）の交付請求及び受領手続き',
-    items: [['請求する証明書', '身分証明書（禁治産・準禁治産の宣告、後見の登記及び破産宣告・破産手続開始決定の通知を受けていない旨の証明）', ''], ['通数', '１通', ''], ['使用目的', '', '例：古物商許可申請の添付書類として（提出先：広島県公安委員会）'], ['請求先', '', '例：広島市中区長（本籍地の市区町村長）']],
-    roles: ['本人'], tail: false, showBirth: true, showHonseki: true, selfSign: true, agentBirth: true,
-    hint: '本籍地の市区町村に請求します（郵送請求も可）。委任者の本籍・筆頭者を記載します。市区町村によっては、委任状の記載事項を本人が記入（自署）するよう求めています（例：広島市）。提出先の要件を確認してください。',
+    items: [['請求する証明書', '身分証明書（禁治産・準禁治産の宣告、後見の登記及び破産宣告・破産手続開始決定の通知を受けていない旨の証明）', ''], ['通数', '１通', '', '', 'opt'], ['使用目的', '', '例：古物商許可申請の添付書類として（提出先：広島県公安委員会）', '', 'opt'], ['請求先', '', '例：広島市中区長（本籍地の市区町村長）', '', 'opt']],
+    roles: ['本人'], tail: false, want: ['hittousha', 'birth', 'agentBirth'],
+    hint: '本籍地の市区町村に請求します（郵送請求も可）。筆頭者・生年月日の記載を求める市区町村もあるので、必要なら委任者の「印字する項目」でオンにしてください。委任状の記載事項を本人が記入（自署）するよう求めている市区町村では（例：広島市）、「氏名」の印字をオフにすると自署欄になります。',
     kw: '身分証明書 破産 後見 禁治産 本籍 筆頭者 証明書 取得 代理 役員 欠格 添付書類' },
   { key: 'nozei_shomei', cat: 'cert', label: '納税証明書（国税）の取得', procedure: '国税通則法第１２３条第１項の規定に基づく納税証明書の交付請求及び受領手続き',
-    items: [['請求する証明書', '納税証明書（その１：納付すべき税額、納付した税額及び未納税額等の証明）', '例：その１／その２（所得金額の証明）／その３（未納税額のない証明）'], ['税目', '申告所得税及復興特別所得税', '例：申告所得税及復興特別所得税／法人税'], ['年分（事業年度）', '', '例：令和５年分・令和６年分・令和７年分（直前３年分）'], ['通数', '各１通', ''], ['使用目的', '', '例：産業廃棄物収集運搬業許可更新申請の添付書類として（提出先：広島県）'], ['請求先', '', '例：広島東税務署長（住所地を所轄する税務署長）']],
-    roles: ['本人'], tail: false, selfSign: true,
+    items: [['請求する証明書', '納税証明書（その１：納付すべき税額、納付した税額及び未納税額等の証明）', '例：その１／その２（所得金額の証明）／その３（未納税額のない証明）'], ['税目', '申告所得税及復興特別所得税', '例：申告所得税及復興特別所得税／法人税'], ['年分（事業年度）', '', '例：令和５年分・令和６年分・令和７年分（直前３年分）'], ['通数', '各１通', '', '', 'opt'], ['使用目的', '', '例：産業廃棄物収集運搬業許可更新申請の添付書類として（提出先：広島県）', '', 'opt'], ['請求先', '', '例：広島東税務署長（住所地を所轄する税務署長）', '', 'opt']],
+    roles: ['本人'], tail: false, want: ['tel'],
     hint: '住所地（法人は本店所在地）を所轄する税務署に請求します。法人の場合は税目を「法人税」、年分を「事業年度」に変えてください。e-Taxで代理請求する場合は、この委任状ではなく納税証明用電子委任状が必要です。税務署から委任者に確認の電話が入ることがあるため、委任者の電話番号も印字しておくと安心です。',
     kw: '納税証明書 その1 その１ 所得税 法人税 国税 税務署 証明書 取得 代理 添付書類 産廃 建設業 酒類' },
   { key: 'nozei_shomei_shi', cat: 'cert', label: '納税証明書（市税）の取得', procedure: '地方税法第２０条の１０の規定に基づく市税の納税証明書の交付請求及び受領手続き',
-    items: [['請求する証明書', '納税証明書', '例：納税証明書／課税証明書（所得証明書）'], ['税目', '個人市・県民税', '例：個人市・県民税／固定資産税／軽自動車税／法人市民税'], ['年度', '', '例：令和７年度'], ['通数', '各１通', ''], ['使用目的', '', '例：建設業許可申請の添付書類として（提出先：広島県）'], ['委任者の生年月日', '', '例：昭和〇〇年〇月〇日（法人の場合は不要）'], ['日中の連絡先', '', '例：090-0000-0000'], ['請求先', '', '例：広島市長（中区市税事務所）']],
-    roles: ['本人'], tail: false, selfSign: true,
-    hint: '個人市・県民税は住所地の区、固定資産税は資産のある区、軽自動車税は使用の本拠の区に請求します（広島市の場合）。法人市民税・事業所税は市役所税務部市民税課です。広島市は委任状に本人の現住所・氏名・生年月日、使用目的、証明書の種類・年度・通数、日中の連絡先を書くよう求めています。手数料は1件350円です（広島市）。ほかの市町は様式や手数料が違うことがあるので確認してください。',
+    items: [['請求する証明書', '納税証明書', '例：納税証明書／課税証明書（所得証明書）'], ['税目', '個人市・県民税', '例：個人市・県民税／固定資産税／軽自動車税／法人市民税'], ['年度', '', '例：令和７年度'], ['通数', '各１通', '', '', 'opt'], ['使用目的', '', '例：建設業許可申請の添付書類として（提出先：広島県）', '', 'opt'], ['日中の連絡先', '', '例：090-0000-0000', '', 'opt'], ['請求先', '', '例：広島市長（中区市税事務所）', '', 'opt']],
+    roles: ['本人'], tail: false, want: ['birth', 'tel'],
+    hint: '個人市・県民税は住所地の区、固定資産税は資産のある区、軽自動車税は使用の本拠の区に請求します（広島市の場合）。法人市民税・事業所税は市役所税務部市民税課です。広島市は委任状に本人の現住所・氏名・生年月日、使用目的、証明書の種類・年度・通数、日中の連絡先を書くよう求めているので、広島市に出すときは「足せる項目」と「印字する項目」から選んで入れてください。手数料は1件350円です（広島市）。ほかの市町は様式や手数料が違うことがあるので確認してください。',
     kw: '納税証明書 市税 市民税 県民税 住民税 固定資産税 軽自動車税 法人市民税 課税証明書 所得証明書 市税事務所 区役所 証明書 取得 代理 添付書類' },
   { key: 'nozei_shomei_ken', cat: 'cert', label: '納税証明書（県税）の取得', procedure: '地方税法第２０条の１０の規定に基づく県税の納税証明書の交付請求及び受領手続き',
-    items: [['請求する証明書', '税額証明書', '例：税額証明書／未納がないことの証明書／滞納処分を受けたことがないことの証明書'], ['税目', '法人県民税・法人事業税', '例：法人県民税・法人事業税／個人事業税／自動車税（種別割）／不動産取得税'], ['年度（事業年度）', '', '例：令和７年度（法人は事業年度）'], ['通数', '各１通', ''], ['使用目的', '', '例：建設業許可申請の添付書類として（提出先：広島県）'], ['日中の連絡先', '', '例：090-0000-0000'], ['請求先', '', '例：広島県西部県税事務所長']],
-    roles: ['本人'], tail: false, selfSign: true,
+    items: [['請求する証明書', '税額証明書', '例：税額証明書／未納がないことの証明書／滞納処分を受けたことがないことの証明書'], ['税目', '法人県民税・法人事業税', '例：法人県民税・法人事業税／個人事業税／自動車税（種別割）／不動産取得税'], ['年度（事業年度）', '', '例：令和７年度（法人は事業年度）'], ['通数', '各１通', '', '', 'opt'], ['使用目的', '', '例：建設業許可申請の添付書類として（提出先：広島県）', '', 'opt'], ['日中の連絡先', '', '例：090-0000-0000', '', 'opt'], ['請求先', '', '例：広島県西部県税事務所長', '', 'opt']],
+    roles: ['本人'], tail: false, want: ['tel'],
     hint: '県税事務所（本所・分室）に請求します。建設業許可は「税額証明書」、入札参加資格は「未納がないことの証明書」、酒類販売業免許は「未納がないこと」と「滞納処分を受けたことがないこと」の証明書を使うのが一般的です。手数料は1件400円（酒類販売業免許用は1件800円）です（広島県）。家族や法人の従業者が窓口に行く場合も委任状が必要です。',
     kw: '納税証明書 県税 法人事業税 法人県民税 個人事業税 自動車税 不動産取得税 未納がないこと 滞納処分 税額証明書 県税事務所 証明書 取得 代理 添付書類 建設業 酒類 入札' },
   { key: 'tokisarete_inai', cat: 'cert', label: '登記されていないことの証明書の取得', procedure: '登記されていないことの証明書の申請及び受領',
-    items: [['証明の種類', '成年被後見人、被保佐人とする記録がない', '例：成年被後見人、被保佐人とする記録がない／成年被後見人、被保佐人、被補助人とする記録がない'], ['通数', '１通', ''], ['使用目的', '', '例：古物商許可申請の添付書類として（提出先：広島県公安委員会）'], ['請求先', '', '例：広島法務局（窓口）／東京法務局 後見登録課（郵送）']],
+    items: [['証明の種類', '成年被後見人、被保佐人とする記録がない', '例：成年被後見人、被保佐人とする記録がない／成年被後見人、被保佐人、被補助人とする記録がない'], ['通数', '１通', '', '', 'opt'], ['使用目的', '', '例：古物商許可申請の添付書類として（提出先：広島県公安委員会）', '', 'opt'], ['請求先', '', '例：広島法務局（窓口）／東京法務局 後見登録課（郵送）', '', 'opt']],
     roles: ['本人'], tail: false,
     hint: '法務局（地方法務局）の本局の戸籍課窓口か、東京法務局後見登録課で申請します。支局・出張所では扱っていません。郵送で申請できるのは東京法務局後見登録課だけです。代理人が申請するときは、この委任状と代理人の本人確認書類が必要です。手数料は1通300円で、収入印紙を申請書に貼ります。証明の種類（被補助人を含めるかなど）は、提出先に確認してください。',
     kw: '登記されていないことの証明書 後見 成年被後見人 被保佐人 被補助人 任意後見 法務局 後見登録課 証明書 取得 代理 欠格 役員 添付書類 古物商 建設業 宅建業' },
   { key: 'kakeizu_haha', cat: 'cert', label: '家系図作成のための戸籍の取得（母方）', procedure: '戸籍法第１０条第１項及び住民基本台帳法第１２条第１項の規定に基づく戸籍謄本等及び住民票の写しの交付請求及び受領手続き',
-    items: [['請求する戸籍', '①委任者本人の戸籍謄本（全部事項証明書）・除籍謄本・改製原戸籍謄本\n②委任者の母方の直系尊属（母・祖父母・曾祖父母等）に関する戸籍謄本（全部事項証明書）・除籍謄本・改製原戸籍謄本', ''], ['請求する住民票', '委任者本人の住民票の写し（本籍・筆頭者の記載あり、個人番号の記載なし）', ''], ['委任者の母の氏名', '', ''], ['母の本籍（分かる範囲で）', '', '例：広島県〇〇市〇〇町〇番地'], ['通数', '各１通', ''], ['使用目的', '家系の調査及び家系図の作成のため。依頼者本人の戸籍から、父母、祖父母等の直系尊属の戸籍を順次さかのぼり、親族関係及び身分事項を確認するため。', ''], ['上記戸籍が廃棄・焼失等により存在しない場合の、その旨の証明書（廃棄証明書・焼失告知書等）の請求及び受領に関する一切の件', '', ''], ['上記戸籍及び住民票の写しの請求及び受領に関する一切の件', '', '']],
-    roles: ['本人'], tail: false, showBirth: true, showHonseki: true, selfSign: true, agentBirth: true,
+    items: [['請求する戸籍', '①委任者本人の戸籍謄本（全部事項証明書）・除籍謄本・改製原戸籍謄本\n②委任者の母方の直系尊属（母・祖父母・曾祖父母等）に関する戸籍謄本（全部事項証明書）・除籍謄本・改製原戸籍謄本', ''], ['請求する住民票', '委任者本人の住民票の写し（本籍・筆頭者の記載あり、個人番号の記載なし）', ''], ['委任者の母の氏名', '', ''], ['母の本籍（分かる範囲で）', '', '例：広島県〇〇市〇〇町〇番地'], ['通数', '各１通', '', '', 'opt'], ['使用目的', '家系の調査及び家系図の作成のため。依頼者本人の戸籍から、父母、祖父母等の直系尊属の戸籍を順次さかのぼり、親族関係及び身分事項を確認するため。', '', '', 'opt'], ['上記戸籍が廃棄・焼失等により存在しない場合の、その旨の証明書（廃棄証明書・焼失告知書等）の請求及び受領に関する一切の件', '', ''], ['上記戸籍及び住民票の写しの請求及び受領に関する一切の件', '', '']],
+    roles: ['本人'], tail: false, want: ['hittousha', 'birth', 'agentBirth'],
     hint: '委任者本人の戸籍と、直系尊属（母・祖父母・曾祖父母…）の戸籍は、委任者本人の委任状で請求できます。本人の戸籍は家系図の起点として、本人の住民票の写しは現住所と本籍の確認のために取ります。住民票は住所地の役所に請求します（本籍地と違う場合は役所が分かれます）。おじ・おば・いとこ等の傍系の方が筆頭者となった戸籍は、その方本人（または直系の方）の委任状が必要です。記念用の家系図には職務上請求書を使えません。本籍地ごとに請求するため、役所の数だけ委任状を用意すると安全です。',
     kw: '家系図 戸籍 住民票 母方 直系尊属 除籍 改製原戸籍 祖父母 曾祖父母 ルーツ 取得 代理' },
   { key: 'kakeizu_chichi', cat: 'cert', label: '家系図作成のための戸籍の取得（父方）', procedure: '戸籍法第１０条第１項及び住民基本台帳法第１２条第１項の規定に基づく戸籍謄本等及び住民票の写しの交付請求及び受領手続き',
-    items: [['請求する戸籍', '①委任者本人の戸籍謄本（全部事項証明書）・除籍謄本・改製原戸籍謄本\n②委任者の父方の直系尊属（父・祖父母・曾祖父母等）に関する戸籍謄本（全部事項証明書）・除籍謄本・改製原戸籍謄本', ''], ['請求する住民票', '委任者本人の住民票の写し（本籍・筆頭者の記載あり、個人番号の記載なし）', ''], ['委任者の父の氏名', '', ''], ['父の本籍（分かる範囲で）', '', '例：広島県〇〇市〇〇町〇番地'], ['通数', '各１通', ''], ['使用目的', '家系の調査及び家系図の作成のため。依頼者本人の戸籍から、父母、祖父母等の直系尊属の戸籍を順次さかのぼり、親族関係及び身分事項を確認するため。', ''], ['上記戸籍が廃棄・焼失等により存在しない場合の、その旨の証明書（廃棄証明書・焼失告知書等）の請求及び受領に関する一切の件', '', ''], ['上記戸籍及び住民票の写しの請求及び受領に関する一切の件', '', '']],
-    roles: ['本人'], tail: false, showBirth: true, showHonseki: true, selfSign: true, agentBirth: true,
+    items: [['請求する戸籍', '①委任者本人の戸籍謄本（全部事項証明書）・除籍謄本・改製原戸籍謄本\n②委任者の父方の直系尊属（父・祖父母・曾祖父母等）に関する戸籍謄本（全部事項証明書）・除籍謄本・改製原戸籍謄本', ''], ['請求する住民票', '委任者本人の住民票の写し（本籍・筆頭者の記載あり、個人番号の記載なし）', ''], ['委任者の父の氏名', '', ''], ['父の本籍（分かる範囲で）', '', '例：広島県〇〇市〇〇町〇番地'], ['通数', '各１通', '', '', 'opt'], ['使用目的', '家系の調査及び家系図の作成のため。依頼者本人の戸籍から、父母、祖父母等の直系尊属の戸籍を順次さかのぼり、親族関係及び身分事項を確認するため。', '', '', 'opt'], ['上記戸籍が廃棄・焼失等により存在しない場合の、その旨の証明書（廃棄証明書・焼失告知書等）の請求及び受領に関する一切の件', '', ''], ['上記戸籍及び住民票の写しの請求及び受領に関する一切の件', '', '']],
+    roles: ['本人'], tail: false, want: ['hittousha', 'birth', 'agentBirth'],
     hint: '委任者本人の戸籍と、直系尊属（父・祖父母・曾祖父母…）の戸籍は、委任者本人の委任状で請求できます。本人の戸籍は家系図の起点として、本人の住民票の写しは現住所と本籍の確認のために取ります。住民票は住所地の役所に請求します（本籍地と違う場合は役所が分かれます）。おじ・おば・いとこ等の傍系の方が筆頭者となった戸籍は、その方本人（または直系の方）の委任状が必要です。記念用の家系図には職務上請求書を使えません。本籍地ごとに請求するため、役所の数だけ委任状を用意すると安全です。',
     kw: '家系図 戸籍 住民票 父方 直系尊属 除籍 改製原戸籍 祖父母 曾祖父母 ルーツ 取得 代理' },
   { key: 'kensetsu_new', cat: 'build', label: '建設業許可（新規）', procedure: '建設業法第３条第１項の規定に基づく建設業許可申請手続き',
@@ -15254,7 +15335,7 @@ const BUILTIN = [
   { key: 'nouchi5_todoke', cat: 'farm', label: '農地法第５条 届出（市街化区域）', procedure: '農地法第５条第１項第６号の規定に基づく農地転用届出手続き', note: NOTE_NOUCHI, noteOn: true,
     items: [['土地の表示', '', PH_LAND, 'land'], ['転用の目的', '農地から宅地への変更', ''], ['権利の内容', '所有権移転', '']], roles: ['譲渡人', '譲受人'], kw: '農地 5条 届出 市街化区域' },
   { key: 'hinouchi', cat: 'farm', label: '非農地証明の申請', procedure: '農業委員会に対する非農地証明（農地法の適用を受けない土地であることの証明）の申請及び証明書の受領に関する手続き',
-    items: [['土地の表示', '', PH_LAND, 'land'], ['土地の現況', '', '例：宅地（昭和〇〇年頃から住宅の敷地として使用）'], ['証明の使用目的', '地目変更登記のため', '']],
+    items: [['土地の表示', '', PH_LAND, 'land'], ['土地の現況', '', '例：宅地（昭和〇〇年頃から住宅の敷地として使用）'], ['証明の使用目的', '地目変更登記のため', '', '', 'opt']],
     roles: ['申請者'],
     hint: '登記の地目が田・畑のままでも、長い間農地として使われていない土地について、農業委員会が「農地ではない」ことを証明するものです（地目変更登記などに使います）。広島市は手数料1枚700円（6筆まで）、締切は毎月15日と月末、交付は申請から約2週間後です。添付書類は事前に農業委員会事務局へ確認してください。',
     kw: '非農地 非農地証明 現況証明 地目変更 農業委員会 田 畑 宅地 雑種地 農地でない' },
@@ -15344,14 +15425,20 @@ function defaultSettings() {
     autoSaveOnOutput: true, autoClient: true,
     newDocTpl: 'last', backupDays: 30,
     frame: 'none', frameColor: 'auto',
+    /* 新しい委任状で、委任者の欄に最初から印字する項目（住所は必ず入る） */
+    personShow: { honseki: true, name: true, hittousha: false, birth: false, tel: false, zip: false, agentBirth: false },
   };
 }
+/* 印字する項目 → 文書の項目名 */
+const SHOW_KEYS = { honseki: 'showHonseki', hittousha: 'showHittousha', birth: 'showBirth', tel: 'showTel', zip: 'showZip', agentBirth: 'showAgentBirth' };
+const SHOW_LABEL = { honseki: '本籍', name: '氏名', hittousha: '筆頭者', birth: '生年月日', tel: '電話番号', zip: '郵便番号', agentBirth: '受任者の生年月日' };
+const SHOW_ORDER = ['honseki', 'name', 'hittousha', 'birth', 'tel', 'zip'];
 let settings = defaultSettings();
 
 function normSettings(s) {
   const d = defaultSettings();
   if (!s || typeof s !== 'object') return d;
-  const out = { ...d, ...s, footer: { ...d.footer, ...(s.footer || {}) } };
+  const out = { ...d, ...s, footer: { ...d.footer, ...(s.footer || {}) }, personShow: { ...d.personShow, ...(s.personShow || {}) } };
   if (!Array.isArray(out.agentLines) || !out.agentLines.length) out.agentLines = d.agentLines;
   if (!Array.isArray(out.tail)) out.tail = d.tail;
   if (!Array.isArray(out.phrases)) out.phrases = d.phrases;
@@ -15409,7 +15496,7 @@ function blankDoc() {
     v: 8, id: null, name: '', tpl: '', procedure: '', bodyMode: 'auto', body: '', note: NOTE_GENERIC, noteOn: false,
     items: [], tail: settings.tail.map(x => ({ id: uid('t'), text: x.text, on: !!x.on })),
     date: todayISO(), dateBlank: false, persons: [], layout: settings.layoutDefault, sutein: !!settings.suteinDefault,
-    showZip: false, showTel: false, showBirth: false, showHonseki: false, showAgentBirth: false, memo: '', caseId: '', createdAt: t, updatedAt: t,
+    showZip: false, showTel: false, showBirth: false, showHonseki: false, showHittousha: false, showAgentBirth: false, showPicked: false, memo: '', caseId: '', createdAt: t, updatedAt: t,
   };
 }
 function newDoc(tplKey) {
@@ -15424,9 +15511,11 @@ function normalizeDoc(d) {
   const b = blankDoc();
   const out = { ...b, ...d };
   ['name', 'tpl', 'procedure', 'body', 'note', 'date', 'memo', 'caseId'].forEach(k => { out[k] = str(out[k]); });
-  ['noteOn', 'dateBlank', 'sutein', 'showZip', 'showTel', 'showBirth', 'showHonseki', 'showAgentBirth'].forEach(k => { out[k] = !!out[k]; });
+  if (d.showHittousha === undefined) out.showHittousha = !!d.showHonseki;   // 本籍と筆頭者が1つの設定だったころの委任状は、見た目を変えない
+  ['noteOn', 'dateBlank', 'sutein', 'showZip', 'showTel', 'showBirth', 'showHonseki', 'showHittousha', 'showAgentBirth', 'showPicked'].forEach(k => { out[k] = !!out[k]; });
+  if (d.footOn === undefined) delete out.footOn; else out.footOn = !!d.footOn;   // 以前の委任状は「設定」のとおり
   out.bodyMode = out.bodyMode === 'manual' ? 'manual' : 'auto';
-  out.items = (Array.isArray(d.items) ? d.items : []).filter(Boolean).map(i => ({ id: i.id || uid('i'), label: str(i.label), value: str(i.value), ph: str(i.ph), helper: str(i.helper) }));
+  out.items = (Array.isArray(d.items) ? d.items : []).filter(Boolean).map(i => ({ id: i.id || uid('i'), label: str(i.label), value: str(i.value), ph: str(i.ph), helper: str(i.helper), ...(i.opt ? { opt: true } : {}) }));
   out.tail = (Array.isArray(d.tail) ? d.tail : b.tail).filter(Boolean).map(x => ({ id: x.id || uid('t'), text: str(x.text), on: !!x.on }));
   out.persons = (Array.isArray(d.persons) ? d.persons : []).filter(Boolean).map(p => {
     const o = { ...blankPerson(), ...p };
@@ -15450,10 +15539,12 @@ function applyTemplateTo(d, key, { fresh = false } = {}) {
   // 同じ項目名の入力値は引き継ぐ。ただし切替先に既定値がある項目は、切替元でも同じ既定値だった場合に限り引き継ぐ
   const oldDef = new Map(((old && old.items) || []).map(([l = '', v = '']) => [l, v]));
   const carry = new Map(d.items.filter(i => i.value.trim() && i.label.trim()).map(i => [i.label.trim(), i.value]));
-  d.items = t.items.map(([label = '', value = '', ph = '', helper = '']) => {
+  // 任意の項目は、自分で足したもの・書き換えたものだけ引き継ぐ
+  const picked = label => { const i = d.items.find(x => x.label.trim() === label); return !!i && (!!i.opt || (!!i.value.trim() && i.value !== oldDef.get(label))); };
+  d.items = t.items.filter(([label = '', , , , o]) => o !== 'opt' || picked(label)).map(([label = '', value = '', ph = '', helper = '', o = '']) => {
     const prev = carry.get(label);
     const keep = prev != null && (!value || (oldDef.get(label) === value && prev !== value));
-    return { id: uid('i'), label, value: keep ? prev : value, ph, helper };
+    return { id: uid('i'), label, value: keep ? prev : value, ph, helper, ...(o === 'opt' ? { opt: true } : {}) };
   });
   d.tail = d.tail.map(x => ({ ...x, on: t.tail === false ? false : (tailDefaultOn(x.text) ?? x.on) }));
   const roles = t.roles && t.roles.length ? t.roles : ['依頼者'];
@@ -15467,9 +15558,48 @@ function applyTemplateTo(d, key, { fresh = false } = {}) {
     while (d.persons.length > roles.length && personIsBlank(d.persons[d.persons.length - 1])) d.persons.pop();
     for (let i = d.persons.length; i < roles.length; i++) d.persons.push(blankPerson(roles[i]));
   }
-  d.showBirth = !!t.showBirth; d.showHonseki = !!t.showHonseki; d.showAgentBirth = !!t.agentBirth;
-  if (t.selfSign) d.persons.forEach(p => { p.selfSign = true; });
-  else if (old && old.selfSign) d.persons.forEach(p => { p.selfSign = false; });
+  if (fresh || isCertTpl(old) !== isCertTpl(t)) d.footOn = !!settings.footer.on && !isCertTpl(t);
+  // 印字する項目：マイテンプレートで決めてあればそれ、なければ初期設定。自分で切り替えたあとはテンプレートを変えても保つ
+  if (fresh || !d.showPicked) {
+    const def = settings.personShow;
+    Object.entries(SHOW_KEYS).forEach(([k, f]) => { const v = tplShow(t, k); d[f] = v === undefined ? !!def[k] : v; });
+    const self = t.selfSign === undefined ? !def.name : !!t.selfSign;
+    d.persons.forEach(p => { p.selfSign = self; });
+  } else if (d.persons.length > 1 && d.persons.slice(0, -1).every(p => p.selfSign)) d.persons.forEach(p => { p.selfSign = true; });
+}
+/* マイテンプレートに保存された印字の設定（決めていなければ undefined） */
+function tplShow(t, k) {
+  if (k === 'agentBirth') return t.agentBirth === undefined ? undefined : !!t.agentBirth;
+  if (k === 'hittousha' && t.showHittousha === undefined) return t.showHonseki === undefined ? undefined : !!t.showHonseki;
+  const v = t[SHOW_KEYS[k]];
+  return v === undefined ? undefined : !!v;
+}
+/* 下部の注記（「原本を保管し、写しを申請書に添付します」）。証明書の取得では委任状そのものを出すので、最初は入れない */
+const isCertTpl = t => !!t && (t.cat === 'cert' || !!t.noFoot);
+const footShown = d => (d.footOn === undefined ? !!settings.footer.on : !!d.footOn) && !!settings.footer.text.trim();
+const nameShown = d => !d.persons.length || !d.persons.every(p => p.selfSign);
+const isShownItem = (d, k) => (k === 'name' ? nameShown(d) : !!d[SHOW_KEYS[k]]);
+function setShow(k, v) {
+  if (k === 'name') doc.persons.forEach(p => { p.selfSign = !v; }); else doc[SHOW_KEYS[k]] = !!v;
+  doc.showPicked = true;
+}
+/* 今のテンプレートの任意項目のうち、まだ記に入れていないもの */
+function optLeft() {
+  const t = getTpl(doc.tpl);
+  const have = new Set(doc.items.map(i => i.label.trim()));
+  return ((t && t.items) || []).filter(x => x[4] === 'opt' && !have.has(x[0]));
+}
+function addOptItem(label) {
+  const t = getTpl(doc.tpl); if (!t) return -1;
+  const at = t.items.findIndex(x => x[4] === 'opt' && x[0] === label); if (at < 0) return -1;
+  const [l, value = '', ph = '', helper = ''] = t.items[at];
+  // テンプレートの並び順に合わせて入れる
+  const after = t.items.slice(0, at).map(x => x[0]);
+  let pos = 0;
+  doc.items.forEach((i, n) => { if (after.includes(i.label.trim())) pos = n + 1; });
+  if (!pos) { const next = t.items.slice(at + 1).map(x => x[0]); const n = doc.items.findIndex(i => next.includes(i.label.trim())); pos = n >= 0 ? n : doc.items.length; }
+  doc.items.splice(pos, 0, { id: uid('i'), label: l, value, ph, helper, opt: true });
+  return pos;
 }
 
 const bodySubject = n => (settings.jointSubject === 'watashitachi' && n > 1 ? '私たちは' : '私は');
@@ -15493,8 +15623,12 @@ const isDirty = () => snap(doc) !== savedSnap;
    トースト・ダイアログ（統合版の部品を使う）
    ========================================================= */
 function toast(msg, { type = '', action = null, timeout = 3800 } = {}) {
-  return coreToast(msg, { type: type === 'err' ? 'error' : type, action: action ? action.label : '', onAction: action ? action.fn : null, timeout: action ? Math.max(timeout, 7000) : timeout });
+  /* お知らせは1つだけ出す。古い「元に戻す」を残すと、押したときに別の操作が戻ってしまうため */
+  if (lastToast && lastToast.isConnected) { const x = lastToast.querySelector('.t-x'); if (x) x.click(); }
+  lastToast = coreToast(msg, { type: type === 'err' ? 'error' : type, action: action ? action.label : '', onAction: action ? action.fn : null, timeout: action ? Math.max(timeout, 7000) : timeout });
+  return lastToast;
 }
+let lastToast = null;
 const SIZE_MAP = { wide: 'xl', narrow: 'sm', tall: 'tall' };
 const modalStack = [];
 function openModal({ title, body = '', footer = '', size = '', onClose = null, cls = '' }) {
@@ -15610,6 +15744,9 @@ function renderItems() {
       </div></div>`;
   }).join('');
   $$('textarea', list).forEach(autoGrow);
+  const opts = optLeft();
+  $('#optBox').hidden = !opts.length;
+  $('#optChips').innerHTML = opts.map(x => `<button type="button" class="chip" data-act="add-opt" data-label="${esc(x[0])}" title="${esc(x[1] ? `「${x[1]}」が入ります（あとで直せます）` : x[2] || '')}">＋ ${esc(x[0])}</button>`).join('');
   $('#phraseChips').innerHTML = settings.phrases.map((p, i) => `<button type="button" class="chip" data-act="add-phrase" data-idx="${i}" title="${esc(p)}">＋ ${esc(p.length > 18 ? p.slice(0, 17) + '…' : p)}</button>`).join('');
 }
 function renderTail() {
@@ -15619,7 +15756,20 @@ function renderTail() {
       <button type="button" class="icon-btn del" data-act="tail-del" data-idx="${i}" title="この案件から削除">${icon('x', 'sm')}</button></div>`).join('') || '<div class="hint">定型事項はありません。</div>';
 }
 function personLabel(p) { return p.kind === 'corp' ? [p.corp, p.name && `${p.repTitle || ''} ${p.name}`].filter(Boolean).join('　') : p.name; }
+function renderShow() {
+  $('#showChips').innerHTML = `<span class="lbl">印字する項目</span><span class="chip on" title="住所は必ず印字します">住所</span>${SHOW_ORDER.map(k => { const on = isShownItem(doc, k); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="toggle-show" data-key="${k}" aria-pressed="${on}" title="${on ? '押すと印字しません' : '押すと印字します'}">${on ? '' : '＋ '}${SHOW_LABEL[k]}</button>`; }).join('')}`;
+  Object.values(SHOW_KEYS).forEach(f => { $(`[data-bind="${f}"]`).checked = !!doc[f]; });
+  $('#swPrintName').checked = nameShown(doc);
+  const t = getTpl(doc.tpl);
+  const want = ((t && t.want) || []).filter(k => !isShownItem(doc, k));
+  const box = $('#showWant');
+  box.hidden = !want.length;
+  box.innerHTML = want.length ? `この手続きでは、${want.map(k => SHOW_LABEL[k]).join('・')}の記載を求める役所があります。<button type="button" class="btn xs" data-act="show-want">まとめてオンにする</button>` : '';
+  const def = settings.personShow;
+  $('#btnShowDefault').hidden = [...SHOW_ORDER, 'agentBirth'].every(k => isShownItem(doc, k) === !!def[k]);
+}
 function renderPersons() {
+  renderShow();
   const n = doc.persons.length;
   $('#personList').innerHTML = doc.persons.map((p, i) => {
     const corp = p.kind === 'corp';
@@ -15652,13 +15802,13 @@ function renderPersons() {
             <div><label class="f">代表者の肩書</label><input type="text" data-bind="${b('repTitle')}" value="${esc(p.repTitle)}" placeholder="代表取締役"></div>
             <div><label class="f">代表者氏名</label><input type="text" data-bind="${b('name')}" value="${esc(p.name)}" placeholder="例：山田　太郎"></div></div>`
           : `<label class="f">氏名</label><input type="text" list="clientNameList" data-bind="${b('name')}" value="${esc(p.name)}" placeholder="例：山田　太郎">`}
-        ${!corp && doc.showHonseki ? `<label class="f">本籍</label><input type="text" data-bind="${b('honseki')}" value="${esc(p.honseki)}" placeholder="例：広島県広島市中区大手町四丁目６番">` : ''}
-        ${!corp && (doc.showHonseki || doc.showBirth) ? `<div class="grid2">
-          ${doc.showHonseki ? `<div><label class="f">筆頭者 <button type="button" class="btn xs" data-act="hittousha-self" data-idx="${i}" title="氏名と同じにする">本人</button></label><input type="text" data-bind="${b('hittousha')}" value="${esc(p.hittousha)}" placeholder="例：山田　太郎"></div>` : ''}
+        ${!corp && doc.showHonseki ? `<label class="f">本籍 <button type="button" class="btn xs" data-act="honseki-addr" data-idx="${i}" title="住所の欄の内容を本籍に写す">住所と同じ</button></label><input type="text" data-bind="${b('honseki')}" value="${esc(p.honseki)}" placeholder="例：広島県広島市中区大手町四丁目６番">` : ''}
+        ${!corp && (doc.showHittousha || doc.showBirth) ? `<div class="grid2">
+          ${doc.showHittousha ? `<div><label class="f">筆頭者 <button type="button" class="btn xs" data-act="hittousha-self" data-idx="${i}" title="氏名と同じにする">本人</button></label><input type="text" data-bind="${b('hittousha')}" value="${esc(p.hittousha)}" placeholder="例：山田　太郎"></div>` : ''}
           ${doc.showBirth ? `<div><label class="f">生年月日 <span class="mini">S55.1.1 や 1980/1/1 も可</span></label><input type="text" data-bind="${b('birth')}" value="${esc(p.birth)}" placeholder="例：昭和55年1月1日"></div>` : ''}</div>` : ''}
         <div class="grid2" style="margin-top:8px;align-items:end">
-          <div><label class="f">電話番号 <span class="mini">（台帳用・任意）</span></label><input type="tel" data-bind="${b('tel')}" value="${esc(p.tel)}" placeholder="090-0000-0000"></div>
-          <label class="switch" style="padding-bottom:7px"><input type="checkbox" data-bind="${b('selfSign')}" ${p.selfSign ? 'checked' : ''}> 氏名は自署（空欄で印刷）</label>
+          <div><label class="f">電話番号 <span class="mini">${doc.showTel ? '' : '（印字しません・任意）'}</span></label><input type="tel" data-bind="${b('tel')}" value="${esc(p.tel)}" placeholder="090-0000-0000"></div>
+          <label class="switch" style="padding-bottom:7px"><input type="checkbox" data-bind="${b('selfSign')}" ${p.selfSign ? 'checked' : ''} title="氏名を空欄で印刷します"> この人だけ自署</label>
         </div>
         <div class="prow" style="margin-top:9px;gap:6px">
           <button type="button" class="btn sm" data-act="pick-client" data-idx="${i}">${icon('book', 'sm')}顧客から選ぶ</button>
@@ -15674,11 +15824,10 @@ function renderOutput() {
   $('#dateEcho').textContent = `文書上の表記：${formatDocDate(doc)}`;
   $$('#segLayout button').forEach(b => b.classList.toggle('on', b.dataset.layout === doc.layout));
   $('[data-bind="sutein"]').checked = !!doc.sutein;
-  $('[data-bind="showZip"]').checked = !!doc.showZip;
-  $('[data-bind="showTel"]').checked = !!doc.showTel;
-  $('[data-bind="showBirth"]').checked = !!doc.showBirth;
-  $('[data-bind="showHonseki"]').checked = !!doc.showHonseki;
-  $('[data-bind="showAgentBirth"]').checked = !!doc.showAgentBirth;
+  $('[data-bind="footOn"]').checked = footShown(doc);
+  $('#footSwitch').hidden = !settings.footer.text.trim();
+  $('#footSwitch').title = settings.footer.text;
+  renderShow();
   $('#fMemo').value = doc.memo || '';
 }
 function refreshLists() {
@@ -15720,8 +15869,8 @@ function onBindInput(e) {
   if (m && e.type === 'input') { const digits = toHanNum(v).replace(/\D/g, ''); if (digits.length === 7) zipLookup(+m[1], { auto: true }); }
   m = /^tail\.(\d+)\.on$/.exec(path);
   if (m) el.closest('.tail-item').classList.toggle('off', !v);
-  if (path === 'showBirth' || path === 'showHonseki') renderPersons();
-  if (path === 'persons' || /^persons\.\d+\.selfSign$/.test(path)) { /* no-op */ }
+  if (Object.values(SHOW_KEYS).includes(path)) { doc.showPicked = true; renderPersons(); }
+  if (/^persons\.\d+\.selfSign$/.test(path)) { doc.showPicked = true; renderShow(); }
   touch();
 }
 function onBindChange(e) {
@@ -15750,10 +15899,8 @@ function personModel(p, i, d) {
   const addr = (d.showZip && p.zip.trim() ? `〒${Z(fmtZip(p.zip.trim()))}　` : '') + Z(p.address.trim());
   rows.push({ label: corp ? '所在地' : '住所', value: addr, path: `persons.${i}.address`, ph: corp ? '本店所在地' : '住所' });
   if (corp) rows.push({ label: '名称', value: Z(p.corp.trim()), path: `persons.${i}.corp`, ph: '法人名' });
-  if (!corp && d.showHonseki) {
-    rows.push({ label: '本籍', value: Z(p.honseki.trim()), path: `persons.${i}.honseki`, ph: '本籍' });
-    rows.push({ label: '筆頭者', value: Z(p.hittousha.trim()), path: `persons.${i}.hittousha`, ph: '筆頭者' });
-  }
+  if (!corp && d.showHonseki) rows.push({ label: '本籍', value: Z(p.honseki.trim()), path: `persons.${i}.honseki`, ph: '本籍' });
+  if (!corp && d.showHittousha) rows.push({ label: '筆頭者', value: Z(p.hittousha.trim()), path: `persons.${i}.hittousha`, ph: '筆頭者' });
   const nm = p.selfSign ? '' : Z(p.name.trim());
   if (corp) rows.push({ label: '代表者', value: [Z((p.repTitle || '').trim()), nm].filter(Boolean).join('　'), path: `persons.${i}.name`, ph: '代表者', name: true, selfSign: p.selfSign });
   else rows.push({ label: '氏名', value: nm, path: `persons.${i}.name`, ph: p.selfSign ? '' : '氏名', name: true, selfSign: p.selfSign });
@@ -15777,7 +15924,7 @@ function buildModels(d = doc) {
   const groups = d.layout === 'separate' && persons.length > 1 ? persons.map(p => [p]) : [persons];
   return groups.map(ps => {
     const body = Z(bodyText(d, ps.length)).split(/\n+/).map(s => s.replace(/^[\s　]+/, '')).filter(Boolean);
-    return { agent, body, note, items, date, persons: ps, sutein: d.sutein ? Math.min(Math.max(ps.length, 1), 6) : 0, footer: settings.footer.on && settings.footer.text.trim() ? Z(settings.footer.text.trim()) : '' };
+    return { agent, body, note, items, date, persons: ps, sutein: d.sutein ? Math.min(Math.max(ps.length, 1), 6) : 0, footer: footShown(d) ? Z(settings.footer.text.trim()) : '' };
   });
 }
 const itemLayout = it => (!it.value ? 'single' : !it.label ? 'single' : (it.label.length <= 9 || (it.label.length + it.value.length <= 30 && !it.value.includes('\n'))) ? 'side' : 'stack');
@@ -15907,17 +16054,19 @@ function runChecks() {
   d.persons.forEach((p, i) => {
     const who = `委任者${i + 1}${p.role.trim() ? `（${p.role.trim()}）` : ''}`;
     if (p.kind === 'corp' && !p.corp.trim()) out.push({ lv: 'warn', msg: `${who}の法人名が未入力です`, focus: `persons.${i}.corp`, step: 'persons' });
-    if (!p.selfSign && !p.name.trim()) out.push({ lv: 'warn', msg: `${who}の${p.kind === 'corp' ? '代表者氏名' : '氏名'}が未入力です`, sub: '手書きしてもらう場合は「氏名は自署」をオンにしてください', focus: `persons.${i}.name`, step: 'persons' });
+    if (!p.selfSign && !p.name.trim()) out.push({ lv: 'warn', msg: `${who}の${p.kind === 'corp' ? '代表者氏名' : '氏名'}が未入力です`, sub: '手書きしてもらう場合は、「印字する項目」で氏名をオフにしてください', focus: `persons.${i}.name`, step: 'persons' });
     if (!p.address.trim()) out.push({ lv: 'warn', msg: `${who}の${p.kind === 'corp' ? '所在地' : '住所'}が未入力です`, focus: `persons.${i}.address`, step: 'persons' });
-    if (p.kind !== 'corp' && d.showHonseki && !p.honseki.trim()) out.push({ lv: 'warn', msg: `${who}の本籍が未入力です`, focus: `persons.${i}.honseki`, step: 'persons' });
-    if (p.kind !== 'corp' && d.showHonseki && !p.hittousha.trim()) out.push({ lv: 'warn', msg: `${who}の筆頭者が未入力です`, focus: `persons.${i}.hittousha`, step: 'persons' });
+    if (p.kind !== 'corp' && d.showHonseki && !p.honseki.trim()) out.push({ lv: 'warn', msg: `${who}の本籍が未入力です`, sub: '本籍がいらない手続きなら、「印字する項目」で本籍をオフにできます', focus: `persons.${i}.honseki`, step: 'persons' });
+    if (p.kind !== 'corp' && d.showHittousha && !p.hittousha.trim()) out.push({ lv: 'warn', msg: `${who}の筆頭者が未入力です`, focus: `persons.${i}.hittousha`, step: 'persons' });
     if (p.kind !== 'corp' && d.showBirth && !p.birth.trim()) out.push({ lv: 'warn', msg: `${who}の生年月日が未入力です`, focus: `persons.${i}.birth`, step: 'persons' });
+    if (d.showTel && !p.tel.trim()) out.push({ lv: 'info', msg: `${who}の電話番号が未入力です`, sub: '電話番号の行は、入力があるときだけ印字されます', focus: `persons.${i}.tel`, step: 'persons' });
   });
+  { const t = getTpl(d.tpl); const want = ((t && t.want) || []).filter(k => !isShownItem(d, k)); if (want.length) out.push({ lv: 'info', msg: `${want.map(k => SHOW_LABEL[k]).join('・')}は印字していません`, sub: 'この手続きでは記載を求める役所があります。必要なら「印字する項目」でオンにしてください', focus: 'show' }); }
   if (d.showAgentBirth && !(settings.agentBirth || '').trim()) out.push({ lv: 'info', msg: '受任者（代理人）の生年月日が未設定です', sub: '「設定 → 受任者（事務所）」で一度登録すると自動で入ります。空欄のまま印刷して手書きもできます', focus: 'agent' });
   if (!d.dateBlank && !parseISO(d.date)) out.push({ lv: 'warn', msg: '作成日が未入力です', sub: '空欄で印刷する場合は「日付を空欄にする」をオンにしてください', focus: 'date', step: 'output' });
   const text = [d.procedure, bodyText(d), d.noteOn ? d.note : '', ...d.items.map(i => `${i.label} ${i.value}`), ...d.tail.filter(t => t.on).map(t => t.text)].join('\n');
   GYOSAI.forEach(g => { if (g.re.test(g.strip ? text.replace(g.strip, '') : text)) out.push({ lv: 'warn', msg: `業際チェック：${g.msg}`, sub: g.sub, step: 'proc' }); });
-  const all = [text, ...d.persons.map(p => [p.role, p.corp, p.repTitle, p.name, p.address, p.tel].join(' ')), ...settings.agentLines.map(l => l.label + l.value), settings.footer.on ? settings.footer.text : ''].join(' ');
+  const all = [text, ...d.persons.map(p => [p.role, p.corp, p.repTitle, p.name, p.address, p.tel].join(' ')), ...settings.agentLines.map(l => l.label + l.value), footShown(d) ? settings.footer.text : ''].join(' ');
   const miss = missingGlyphs(settings.zenkaku ? toZen(all) : all);
   if (miss.length) out.push({ lv: 'info', msg: `埋め込みフォントにない文字：${miss.slice(0, 12).join(' ')}${miss.length > 12 ? ' ほか' : ''}`, sub: 'パソコンに入っているフォントで表示・印刷されます（字形が変わることがあります）' });
   if (lastFit.overflow) out.push({ lv: 'err', msg: '分量が多すぎて、最小の文字サイズでもA4に収まりません', sub: '「個別（1人1枚）」にする、記の内容を「別紙のとおり」として別紙に回す、などで分量を減らしてください', step: 'output' });
@@ -15972,6 +16121,7 @@ function preflight(what) {
 function focusPath(path) {
   if (!path) return;
   if (path === 'agent') { openSettings('agent'); return; }
+  if (path === 'show') { $('#appBody').classList.remove('show-preview'); $('.show-box').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   if (path.startsWith('tail.') && !path.endsWith('.text') && !path.endsWith('.on')) path += '.text';
   let el = path === 'date' ? $('#fDate') : $(`[data-bind="${CSS.escape(path)}"]`);
   if (!el && /^persons\.\d+$/.test(path)) el = $(`[data-bind="${path}.name"]`);
@@ -16081,11 +16231,11 @@ async function saveAsTemplate() {
   }
   Object.assign(t, {
     procedure: doc.procedure, note: doc.note, noteOn: doc.noteOn,
-    items: doc.items.map(i => [i.label, i.value, i.ph || '', i.helper || '']),
+    items: [...doc.items.map(i => [i.label, i.value, i.ph || '', i.helper || '']), ...optLeft().map(x => [x[0], x[1] || '', x[2] || '', x[3] || '', 'opt'])],
     roles: doc.persons.map(p => p.role).filter(Boolean),
     tail: doc.tail.some(x => x.on) ? undefined : false,
-    showBirth: doc.showBirth, showHonseki: doc.showHonseki, agentBirth: doc.showAgentBirth,
-    selfSign: doc.persons.length > 0 && doc.persons.every(p => p.selfSign), hint: (cur && cur.hint) || '',
+    showBirth: doc.showBirth, showHonseki: doc.showHonseki, showHittousha: doc.showHittousha, showTel: doc.showTel, showZip: doc.showZip, agentBirth: doc.showAgentBirth, want: (cur && cur.want) || undefined,
+    selfSign: doc.persons.length > 0 && doc.persons.every(p => p.selfSign), hint: (cur && cur.hint) || '', noFoot: !footShown(doc),
     kw: 'マイテンプレート', updatedAt: Date.now(),
   });
   if (!overwrite) customTemplates.push(t);
@@ -16338,7 +16488,16 @@ function upsertClientFromPerson(p, { onlyNew = false, defer = false } = {}) {
   let c = p.clientId ? clientById(p.clientId) : null;
   if (c && clientNameKey(c.name) !== clientNameKey(nm)) c = null;
   if (!c) c = findClientMatch(p);
-  if (c && onlyNew) { p.clientId = c.id; return false; }
+  if (c && onlyNew) {
+    /* 登録済みの顧客は書き換えず、空いている欄だけ補う（同じ人と分かるときだけ） */
+    if (p.clientId === c.id || sameLoose(p.address, c.address || '')) {
+      let filled = false;
+      Object.entries(clientFieldsFromPerson(p)).forEach(([k, v]) => { if (v && !String(c[k] || '').trim()) { c[k] = v; filled = true; } });
+      if (filled) c.updatedAt = nowISO();
+    }
+    p.clientId = c.id;
+    return false;
+  }
   const f = clientFieldsFromPerson(p);
   if (!c) {
     const now = nowISO();
@@ -16502,7 +16661,7 @@ function openBulkInput({ target = 'persons', onDone = null } = {}) {
       map.forEach((f, i) => { if (f && r[i] != null && r[i] !== '') p[f] = r[i]; });
       if (p.corp) p.kind = 'corp';
       if (p.birth) p.birth = normalizeBirth(p.birth);
-      if (!toClients && getTpl(doc.tpl)?.selfSign) p.selfSign = true;
+      if (!toClients && !nameShown(doc)) p.selfSign = true;
       return p;
     }).filter(p => !personIsBlank(p));
     if (toClients) {
@@ -16516,6 +16675,8 @@ function openBulkInput({ target = 'persons', onDone = null } = {}) {
     doc.persons.push(...ps);
     if ($('#bkSeparate', m.el).checked) doc.layout = 'separate';
     if ($('#bkToBook', m.el).checked) { ps.forEach(p => upsertClientFromPerson(p, { defer: true })); persist(); refreshLists(); }
+    /* 貼り付けた表に列があった項目は、そのまま印字もオンにする */
+    ['honseki', 'hittousha', 'birth'].forEach(k => { if (map.includes(k) && ps.some(p => p[k]) && !isShownItem(doc, k)) setShow(k, true); });
     m.close(); renderPersons(); renderOutput(); renderLink(); touch();
     toast(`委任者を${ps.length}名取り込みました`, { type: 'ok', action: undoAction() });
   });
@@ -16882,7 +17043,7 @@ function openSettings(tab = 'agent') {
     if (cur === 'agent') body.innerHTML = `<p class="hint" style="margin:0 0 10px">委任状の「（受任者）」欄に表示する内容です。チェックを外した行は表示されません。見出しは文字数に関係なく均等に割り付けて表示します。</p>
       ${listEditor(tmp.agentLines, 'agent')}<button class="btn sm" type="button" data-add="agent" style="margin-top:8px">${icon('plus', 'sm')}行を追加</button>
       <div class="fieldset" style="margin-top:16px"><div class="pa-legend">受任者（代理人）の生年月日</div>
-        <p class="hint" style="margin:0 0 8px">住民票・身分証明書などの証明書請求では、代理人の生年月日の記載を求める市区町村があります（例：広島市）。登録しておくと、該当するテンプレートの委任状に自動で入ります（他の委任状には表示されません）。</p>
+        <p class="hint" style="margin:0 0 8px">住民票・身分証明書などの証明書請求では、代理人の生年月日の記載を求める市区町村があります（例：広島市）。登録しておくと、「④ 日付・出力」で「受任者の生年月日を印字」をオンにした委任状に入ります。</p>
         <input type="text" data-txt="agentBirth" value="${esc(tmp.agentBirth || '')}" placeholder="例：昭和55年1月1日（S55.1.1 や 1980/1/1 でも可）" style="max-width:360px"></div>`;
     else if (cur === 'phr') body.innerHTML = `<div class="fieldset"><div class="pa-legend">末尾の定型事項（新規作成時の既定）</div><p class="hint" style="margin:0 0 8px">記の最後に入る定型文です。チェックした項目が新しい委任状で最初からオンになります。</p>
         ${listEditor(tmp.tail, 'tail')}<button class="btn sm" type="button" data-add="tail" style="margin-top:8px">${icon('plus', 'sm')}追加</button></div>
@@ -16894,9 +17055,10 @@ function openSettings(tab = 'agent') {
         <label>英数字の全角化</label><div>${sw('zenkaku', '数字・英字・ハイフンを全角にそろえる（入力はそのまま、文書だけ全角）')}</div>
         <label>押印欄</label><div>${seg('sealStyle', [['circle', '○（空欄の円）'], ['in', '円の中に「印」'], ['none', '表示しない']])}</div>
         <label>連名のときの書き出し</label><div>${seg('jointSubject', [['watashi', '私は'], ['watashitachi', '私たちは']])}</div>
+        <label>委任者の欄（新規の既定）</label><div><div class="prow" style="flex-wrap:wrap;gap:8px 16px">${SHOW_ORDER.map(k => sw(`personShow.${k}`, SHOW_LABEL[k])).join('')}${sw('personShow.agentBirth', '受任者の生年月日')}</div><div class="hint">新しい委任状で最初から印字する項目です。住所は必ず入ります。氏名をオフにすると自署欄になります。1枚ごとの変更は「③ 委任者」か「④ 日付・出力」でできます。</div></div>
         <label>捨印欄（新規の既定）</label><div>${sw('suteinDefault', '新しい委任状で捨印欄をオンにする')}</div>
         <label>複数の委任者（新規の既定）</label><div>${seg('layoutDefault', [['joint', '連名（1枚）'], ['separate', '個別（1人1枚）']])}</div>
-        <label>下部の注記</label><div><div>${sw('footer.on', '文書の下に注記を入れる', tmp, 'footer.on')}</div><input type="text" data-txt="footer.text" value="${esc(tmp.footer.text)}" style="margin-top:6px"></div>
+        <label>下部の注記</label><div><div>${sw('footer.on', '文書の下に注記を入れる', tmp, 'footer.on')}</div><input type="text" data-txt="footer.text" value="${esc(tmp.footer.text)}" style="margin-top:6px"><div class="hint">「証明書の取得」の委任状では、最初はオフになっています（委任状そのものを役所に出すため）。1枚ごとの変更は「④ 日付・出力」でできます。</div></div>
         <label>飾り枠</label><div><div class="seg pa-frames" data-seg="frame">${Object.entries(NK_FRAME_KINDS).map(([k, f]) => `<button type="button" data-v="${k}" class="${(tmp.frame || 'none') === k ? 'on' : ''}" title="${esc(f.label)}">${nkFrameThumb(k, nkFrameColor(tmp.frameColor, '3A3F47'))}<span>${esc(f.label)}</span></button>`).join('')}</div><div class="hint">印刷・PDF・Word のどれにも同じ枠が入ります（Word では線の枠は「ページ罫線」、飾りのある枠は背面の画像になります）。</div></div>
         <label>枠の色</label><div><div class="seg pa-fcolors" data-seg="frameColor">${Object.entries(NK_FRAME_COLORS).map(([k, c]) => `<button type="button" data-v="${k}" class="${(tmp.frameColor || 'auto') === k ? 'on' : ''}"><i style="background:${c.hex ? '#' + c.hex : 'linear-gradient(135deg,#3A3F47 50%,#9A7B3C 50%)'}"></i>${esc(c.label)}</button>`).join('')}</div><div class="hint">「おまかせ」は墨色です。お客様あてなら金茶・桜、役所あてなら墨・紺が落ち着きます。</div></div>
       </div>`;
@@ -16929,12 +17091,13 @@ function openSettings(tab = 'agent') {
       tmp.agentBirth = normalizeBirth(tmp.agentBirth || '');
       tmp.tail = tmp.tail.filter(t => t.text.trim());
       tmp.phrases = tmp.phrases.map(p => p.trim()).filter(Boolean);
+      if (!!tmp.footer.on !== !!settings.footer.on) doc.footOn = !!tmp.footer.on && !isCertTpl(getTpl(doc.tpl));
       settings = tmp; saveSettings(); m.close(); renderAll(); toast('設定を保存しました', { type: 'ok' });
     } else if (a === 'reset-tab') {
       const d = defaultSettings();
       if (cur === 'agent') tmp.agentLines = d.agentLines;
       if (cur === 'phr') { tmp.tail = d.tail; tmp.phrases = d.phrases; }
-      if (cur === 'look') ['dateStyle', 'gannen', 'zenkaku', 'sealStyle', 'jointSubject', 'suteinDefault', 'layoutDefault', 'footer', 'frame', 'frameColor'].forEach(k => { tmp[k] = clone(d[k]); });
+      if (cur === 'look') ['dateStyle', 'gannen', 'zenkaku', 'sealStyle', 'jointSubject', 'suteinDefault', 'layoutDefault', 'footer', 'frame', 'frameColor', 'personShow'].forEach(k => { tmp[k] = clone(d[k]); });
       if (cur === 'out') ['wordFont', 'wordSeal', 'autoSaveOnOutput', 'autoClient', 'newDocTpl', 'backupDays'].forEach(k => { tmp[k] = d[k]; });
       draw();
     }
@@ -16957,10 +17120,11 @@ function openHelp() {
       <h3>便利な機能</h3><ul>
       <li>プレビューの文字をクリックすると、その入力欄に移動します。</li>
       <li>委任者が複数のとき「個別（1人1枚）」にすると、人数分の委任状をまとめて印刷・Word出力できます。Excelから貼り付けて一括入力もできます。</li>
-      <li>氏名を手書きしてもらうときは「氏名は自署」をオン、日付を手書きしてもらうときは「日付を空欄にする」をオン。</li>
+      <li>委任者の欄には、最初は住所・本籍・氏名が入ります。筆頭者・生年月日・電話番号・郵便番号は「③ 委任者」の上のボタンか「④ 日付・出力」で選びます。最初から入れる項目は「設定 → 文書の体裁」で変えられます。</li>
+      <li>氏名を手書きしてもらうときは「印字する項目」の氏名をオフ、日付を手書きしてもらうときは「日付を空欄にする」をオン。</li>
       <li>「チェック」バッジで未入力や業際（他士業の独占業務）に関わる語句、フォントにない文字を確認できます。</li>
       <li>よく使う内容は「マイテンプレートに保存」しておくと次から一瞬で呼び出せます。</li>
-      <li>「証明書の取得」テンプレート（住民票の写し・身分証明書）では、委任者の生年月日・本籍・筆頭者の欄が出て、氏名は自署欄になります。受任者の生年月日は「設定 → 受任者」に一度登録すれば自動で入ります。</li>
+      <li>「証明書の取得」テンプレート（住民票の写し・身分証明書）では、通数・使用目的・請求先などは最初は入っていません。必要なものだけ「この手続きで足せる項目」から足してください。受任者の生年月日は「設定 → 受任者」に一度登録しておくと、印字をオンにしたときに入ります。</li>
       <li>PDFに保存するときは、印刷画面の送信先で「PDFに保存」を選んでください。ファイル名は自動で「委任状_氏名_手続_日付」になります。</li></ul>
       <h3>ショートカット（委任状の画面で）</h3><table>
       <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>保存</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>印刷・PDF</td></tr>
@@ -16996,7 +17160,7 @@ async function handleAct(act, el) {
     case 'land-helper': return openLandHelper(idx);
     case 'add-tail': doc.tail.push({ id: uid('t'), text: '', on: true }); renderTail(); touch(); { const ins = $$('#tailList input[type=text]'); if (ins.length) ins[ins.length - 1].focus(); } return undefined;
     case 'tail-del': pushUndo('定型事項の削除'); doc.tail.splice(idx, 1); renderTail(); touch(); toast('定型事項を削除しました', { action: undoAction() }); return undefined;
-    case 'add-person': doc.persons.push(blankPerson((getTpl(doc.tpl)?.roles || ['依頼者']).slice(-1)[0])); renderPersons(); touch(); focusPath(`persons.${doc.persons.length - 1}.name`); return undefined;
+    case 'add-person': { const np = blankPerson((getTpl(doc.tpl)?.roles || ['依頼者']).slice(-1)[0]); if (doc.persons.length && !nameShown(doc)) np.selfSign = true; doc.persons.push(np); } renderPersons(); touch(); focusPath(`persons.${doc.persons.length - 1}.name`); return undefined;
     case 'pick-client-new': return openClients({ pickFor: null });
     case 'pick-client': return openClients({ pickFor: idx });
     case 'save-client': { const p = doc.persons[idx]; if (p && upsertClientFromPerson(p)) { toast('顧客に登録しました', { type: 'ok' }); renderLink(); touch(); } else toast('氏名（法人名）と住所を入力してから登録してください', { type: 'warn' }); return undefined; }
@@ -17005,6 +17169,11 @@ async function handleAct(act, el) {
     case 'person-up': case 'person-down': if (move(doc.persons, idx, act === 'person-up' ? -1 : 1)) { renderPersons(); touch(); } return undefined;
     case 'person-dup': { const p = clone(doc.persons[idx]); p.id = uid('p'); p.name = ''; p.clientId = ''; doc.persons.splice(idx + 1, 0, p); renderPersons(); touch(); focusPath(`persons.${idx + 1}.name`); toast('住所などを引き継いで委任者を追加しました（氏名は空欄）'); return undefined; }
     case 'person-del': { pushUndo('委任者の削除'); const [p] = doc.persons.splice(idx, 1); renderPersons(); renderLink(); touch(); toast(`委任者「${personLabel(p) || idx + 1}」を削除しました`, { action: undoAction() }); return undefined; }
+    case 'add-opt': { const pos = addOptItem(el.dataset.label); if (pos < 0) return undefined; renderItems(); touch(); if (!doc.items[pos].value.trim()) focusPath(`items.${pos}.value`); else toast(`記に「${el.dataset.label}」を追加しました`); return undefined; }
+    case 'toggle-show': { const k = el.dataset.key; setShow(k, !isShownItem(doc, k)); renderPersons(); touch(); const c = $(`#showChips [data-key="${k}"]`); if (c) c.focus({ preventScroll: true }); return undefined; }
+    case 'show-want': { ((getTpl(doc.tpl) || {}).want || []).forEach(k => setShow(k, true)); renderPersons(); touch(); return undefined; }
+    case 'show-default': [...SHOW_ORDER, 'agentBirth'].forEach(k => { settings.personShow[k] = isShownItem(doc, k); }); saveSettings(); renderShow(); toast('次に作る委任状から、この項目が最初から印字されます', { type: 'ok' }); return undefined;
+    case 'honseki-addr': { const p = doc.persons[idx]; if (!p.address.trim()) { toast('先に住所を入れてください', { type: 'warn' }); return undefined; } p.honseki = p.address; renderPersons(); touch(); focusPath(`persons.${idx}.honseki`); return undefined; }
     case 'hittousha-self': { const p = doc.persons[idx]; p.hittousha = p.name; renderPersons(); touch(); return undefined; }
     case 'copy-address': { const a = doc.persons[idx - 1]; const p = doc.persons[idx]; p.address = a.address; p.zip = a.zip; renderPersons(); touch(); return undefined; }
     case 'zip-lookup': return zipLookup(idx);
@@ -17028,6 +17197,7 @@ function bindEvents() {
   });
   $('#appBody').addEventListener('input', onBindInput);
   $('#appBody').addEventListener('change', onBindChange);
+  $('#swPrintName').addEventListener('change', e => { setShow('name', e.target.checked); renderPersons(); touch(); });
   $('#caseName').addEventListener('input', e => { doc.name = e.target.value; touch({ dirtyOnly: true }); });
   $('#paLink').addEventListener('change', e => { if (e.target.id === 'paCaseSel') onCaseSelect(e.target); });
   $('#segLayout').addEventListener('click', e => { const b = e.target.closest('[data-layout]'); if (!b) return; doc.layout = b.dataset.layout; renderOutput(); touch(); });
@@ -17071,6 +17241,7 @@ function init() {
     } catch (e) { doc = null; }
   }
   if (doc && doc.id && !cases.some(c => c.id === doc.id)) { doc.id = null; savedSnap = null; }
+  if (doc && !doc.id && !isDirty() && !doc.caseId && !doc.name && doc.persons.every(personIsBlank)) doc = null;   // 手を付けていない新規は、今日の日付と今の初期設定で作り直す
   if (!doc) { doc = newDoc(); savedSnap = snap(doc); }
   bindEvents();
   inited = true;
