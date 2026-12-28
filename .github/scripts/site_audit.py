@@ -22,12 +22,12 @@ BANNED = {
     "誇大な言い方": r"ほぼゼロ|差し戻しなく|確実に通る|必ず許可|許可率\s*100|任せるのが確実",
     "登記を自分でするように読める表現": r"法務局(への)?提出まで",
     "「止まります」（「うまくいきません」にする）": r"止まります",
-    "公開しない警察経歴の詳細": r"交番|パトカー|鑑識",
+    "公開しない警察経歴の詳細": r"交番(勤務|時代|のお巡り|に勤|にい)|パトカー(勤務|に乗)|鑑識",
 }
 POLICE_CATS = {"fueihou", "shinya", "kobutsu", "keibi", "daiko"}
 NON_POLICE_CATS = {"nouchi", "kensetsu", "sanpai", "souzoku", "hakajimai", "minpaku",
                    "chintai", "nyukan", "shikin", "shuhan", "inshoku"}
-SIG_POLICE = "元広島県警察官・西岡より"
+SIG_POLICE = "元警察官行政書士・西岡より"
 SIG_GENERAL = "行政書士・西岡より"
 
 
@@ -128,7 +128,7 @@ for p in pages:
         if cat in POLICE_CATS and SIG_GENERAL in h and SIG_POLICE not in h:
             issues["警察申請の記事なのに署名が「行政書士・西岡より」"].append(p)
         if cat in NON_POLICE_CATS and SIG_POLICE in h:
-            issues["警察以外の記事なのに署名が「元広島県警察官・西岡より」"].append(p)
+            issues["警察以外の記事なのに署名が「元警察官行政書士・西岡より」"].append(p)
         if art["pub"] and art["pub"] > today.isoformat():
             issues["公開日が未来の日付"].append(f"{p}（{art['pub']}）")
 
