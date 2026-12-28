@@ -180,7 +180,7 @@
       "headline": "駐車場を変えたら15日以内に届出｜保管場所の変更届と引越しのときの車庫証明",
       "description": "駐車場だけを変えたときの保管場所の変更届出（車庫法第7条第1項、15日以内、変更後の保管場所を管轄する警察署長）と、引越しで使用の本拠の位置が変わるときの車庫証明の取り直しと変更登録の違い、必要書類、手数料、軽自動車の場合、届け出ないときの10万円以下の罰金（第17条第3項第1号）、虚偽の証明や道路を保管場所として使った場合の罰則を解説。",
       "datePublished": "2026-09-07T10:00:00+09:00",
-      "dateModified": "2026-09-07T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -547,6 +547,22 @@ body > .svc-link { max-width: 696px; margin: 48px auto; padding: 0 24px; }
     <p>駐車場を借り換えたら、まず住所が変わるかどうかを確認してください。住所がそのままなら、新しい駐車場を管轄する警察署に15日以内に変更届を出します。引越しで住所も変わるなら、新しい住所で車庫証明を取り直して、運輸支局で変更登録をします。どちらの場合も、新しい駐車場の承諾書を貸主に書いてもらう必要があるので、駐車場を契約するときに一緒にお願いしておくと手続きが早く済みます。</p>
   </div>
 
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="広島で頼む場合の料金（税込）">
+  <div class="fee-box__ttl">広島で頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/shako.html"><span class="fee-box__name">車庫証明（引越しで取り直すとき・図面作成込み）</span><span class="fee-box__price">1件 5,500円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/shako.html"><span class="fee-box__name">軽自動車の保管場所届出</span><span class="fee-box__price">1件 5,500円〜</span></a></li>
+  </ul>
+  <p class="fee-box__note">駐車場だけを変えたときの変更届は、内容を伺って金額をお伝えします。警察署の手数料などの実費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで無料相談する</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
+
   <nav class="toc" aria-label="目次">
     <div class="toc__ttl">目次</div>
     <ol>
@@ -741,7 +757,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>

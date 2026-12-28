@@ -180,7 +180,7 @@
       "headline": "広島で車庫証明を取るには？必要書類・手数料と2kmルール",
       "description": "車庫証明について、車庫法第4条の構造と登録との関係、2キロメートルの距離要件と使用権原という保管場所の3要件、広島県で手続きが必要な地域、申請書2枚綴りと所在図・配置図・自認書などの必要書類、書面申請2,300円と電子申請2,100円の手数料、2025年4月1日の保管場所標章の廃止、軽自動車の届出が必要な4市、道路を保管場所として使用することの禁止と12時間・夜間8時間の駐車の禁止を解説。",
       "datePublished": "2026-10-22T10:00:00+09:00",
-      "dateModified": "2026-10-22T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -557,6 +557,22 @@ body > .svc-link { max-width: 696px; margin: 48px auto; padding: 0 24px; }
     <p>車庫証明でつまずく原因は、ほぼ<strong>2キロメートルと使用権原</strong>のどちらかです。駐車場を借りるなら、<strong>契約する前に距離を測り、承諾書を書いてもらえるかを確認する</strong>。この順番を守れば、あとは書類を出すだけの手続きです。逆に契約してから距離が足りないと分かると、借り直しになります。納車日が決まっているときは、<span class="ng">承諾書を貸主に書いてもらう時間</span>を日程に入れておいてください。ここが一番読みにくい部分です。</p>
   </div>
 
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="広島で頼む場合の料金（税込）">
+  <div class="fee-box__ttl">広島で頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/shako.html"><span class="fee-box__name">車庫証明（普通自動車・図面作成込み）</span><span class="fee-box__price">1件 5,500円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/shako.html"><span class="fee-box__name">軽自動車の保管場所届出</span><span class="fee-box__price">1件 5,500円〜</span></a></li>
+  </ul>
+  <p class="fee-box__note">警察署への申請と受け取りまで行います。警察署の手数料と、広島市の外の警察署へうかがう交通費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで車庫証明を頼む</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
+
   <nav class="toc" aria-label="目次">
     <div class="toc__ttl">目次</div>
     <ol>
@@ -864,7 +880,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>
