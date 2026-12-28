@@ -940,6 +940,84 @@ details.fold > .fold-body { padding: 4px 14px 14px; }
 .ml-paper { width: 95mm; max-width: 100%; height: 66mm; background: #fff; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 18px rgba(0,0,0,.08); overflow: hidden; outline: 1px dashed #c9ced6; outline-offset: -1px; }
 @media (max-width: 420px) { .ml-paper { zoom: .85; } }
 
+/* 証明書・郵送請求（戻り待ち・まとめて作成） */
+.ml-tabbar { margin-bottom: 14px; }
+.ml-tabbar .seg button { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ml-wrap[hidden] { display: none; }
+.ml-sugs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+.ml-sug { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--blue) 35%, var(--line)); border-radius: 10px; background: var(--card); text-align: left; color: var(--ink); }
+.ml-sug:hover, .ml-sug.active { background: var(--blue-soft); border-color: var(--blue); }
+.ml-sug b { font-size: 14px; }
+.ml-sug span { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+#mlSuggest .hint { margin-top: 8px; }
+.ml-items { margin-bottom: 14px; }
+.ml-itemlist { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.ml-itemchip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-ink); font-size: 12.5px; font-weight: 800; }
+.ml-itemchip button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: inherit; }
+.ml-itemchip button:hover { background: color-mix(in srgb, var(--blue) 18%, transparent); }
+.ml-itemchip svg.i { width: 13px; height: 13px; }
+.ml-retto { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.ml-retto .hint { flex: 0 0 100%; }
+.ml-qrow.editing { border-color: var(--blue); background: var(--blue-soft); }
+.ml-qret { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.ml-sug .warn, .hint.warn { color: var(--amber); }
+.ml-waitset { margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.ml-waitset .input { display: inline-block; width: 70px; height: 34px; margin: 0 4px; }
+.mail-row, .cert-row { cursor: default; }
+.cert-row[data-action], .cert-row[data-open-case] { cursor: pointer; }
+.mail-row .row-title, .cert-row .row-title { white-space: normal; }
+.mail-row .row-side { align-items: center; }
+.rows .mail-row .row-side, .rows .cert-row .row-side { padding-left: 0; }
+.got-item.off .got-date { display: none; }
+.mail-acts { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.mr-item { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
+.mr-item .select { flex: 1 1 200px; min-width: 0; }
+.mr-item .input { flex: 1 1 130px; min-width: 0; }
+.got-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.got-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.got-date { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 0 24px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.got-date label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.got-date .input, .got-date .select { width: auto; height: 36px; padding-top: 0; padding-bottom: 0; }
+.got-checks { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.got-checks summary { display: inline-block; margin: 6px 0; cursor: pointer; font-size: 12.5px; }
+.backup-card { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; border-color: color-mix(in srgb, var(--amber-strong) 45%, var(--line)); background: var(--amber-soft); }
+.backup-card .bk-ic { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--amber); }
+.backup-card .bk-ic svg.i { width: 22px; height: 22px; }
+.backup-card .grow { flex: 1 1 auto; min-width: 0; }
+.backup-card h2 { margin: 0 0 4px; font-size: 16px; }
+.backup-card p, .backup-card ol { margin: 0 0 4px; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.backup-card ol { padding-left: 1.4em; font-weight: 700; }
+.backup-btns { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+@media (max-width: 760px) { .backup-card { flex-direction: column; } .backup-btns { width: 100%; } }
+/* まとめて作成（委任状） */
+.pa .bk-sec { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pa .bk-sec:first-child { padding-top: 0; }
+.pa .bk-sec > .f:first-child, .pa .bk-sec > .f-label:first-child { margin-top: 0; }
+.pa .bk-person { display: grid; grid-template-columns: 22px 1fr 28px; gap: 8px; align-items: start; padding: 10px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); }
+.pa .bk-person.off .bk-fields { opacity: .45; }
+.pa .bk-person > input[type=checkbox] { width: 16px; height: 16px; margin: 30px 0 0; accent-color: var(--green-strong); }
+.pa .bk-person > .icon-btn { margin-top: 24px; }
+.pa .bk-fields { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px 8px; }
+.pa .bk-fields .f { margin-top: 0; }
+.pa .bk-fields .w2 { grid-column: span 2; }
+.pa .bk-fields .wf { grid-column: 1 / -1; }
+.pa .bk-fields .wf:empty { display: none; }
+.pa .bk-certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 9px 16px; }
+.pa .bk-common { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-bottom: 8px; }
+.pa .bk-common .f { margin-top: 0; }
+.pa .bk-sum { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--accent-2); font-size: 13px; line-height: 1.7; }
+.pa .bk-sum.warn { background: var(--warn-2); }
+.pa .warn { color: var(--amber); }
+.pa .bk-sum .warn { font-weight: 700; }
+.pa .mail-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13px; }
+.pa .mail-line .hint { margin: 0; }
+.pa .mail-line .btn { flex: 0 0 auto; }
+.pa #mailBox { margin-top: 12px; }
+@media (max-width: 760px) { .pa .bk-fields { grid-template-columns: 1fr; } .pa .bk-fields .w2 { grid-column: auto; } .pa .bk-common { grid-template-columns: 1fr; } }
+.pa .bk-fields .f .btn.xs { margin: -5px 0 -5px 4px; }
+.got-list + .hint { margin-top: 8px; }
+.pa .list + .hint { margin-top: 8px; }
+
 /* ラベル本体（印刷と見本で共通。紙は白・文字は黒） */
 .ml-label { position: relative; width: 95mm; height: 66mm; box-sizing: border-box; padding: 6.5mm 7mm 5.5mm 7.5mm; display: flex; flex-direction: column; color: #111; background: #fff; font-family: "NKDocR", "NKDoc", "Noto Serif JP", "Noto Serif CJK JP", "Yu Mincho", YuMincho, serif; font-weight: 400; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .ml-label .ml-ph { color: #b9bec6; }
@@ -2352,6 +2430,7 @@ body.drawer-open .dx .edit-preview { display: none; }
 
         <section class="section" id="sec-proc">
           <div class="sec-h"><h2 class="sec-title">手続き</h2><span class="spacer"></span>
+            <button class="btn ghost sm" type="button" data-act="bulk-certs" title="何人分・何種類もの証明書の委任状を一度に作る"><i data-ic="copy" data-cls="sm"></i>まとめて作成</button>
             <button class="btn ghost sm" type="button" data-act="save-as-template" title="現在の内容をマイテンプレートとして保存"><i data-ic="bookmark" data-cls="sm"></i>マイテンプレートに保存</button>
           </div>
           <div class="tpl-current" id="tplCurrent" role="button" tabindex="0" data-act="open-templates" title="テンプレートを選ぶ（Ctrl+K）">
@@ -2445,6 +2524,7 @@ body.drawer-open .dx .edit-preview { display: none; }
             <div class="show-want" id="showWant" hidden></div>
             <button class="btn xs ghost" type="button" data-act="show-default" id="btnShowDefault" hidden>この選び方を次からの初期設定にする</button>
           </div>
+          <div class="show-box" id="mailBox" hidden></div>
 
           <label class="f" for="fMemo" style="margin-top:16px">メモ <span class="opt" style="font-weight:400;color:var(--ink-3)">（印刷されません）</span></label>
           <textarea id="fMemo" data-bind="memo" rows="2" placeholder="受付日、必要書類の回収状況、連絡事項など"></textarea>
@@ -6115,7 +6195,7 @@ function gcalUrl({ title, date, details = "" }) {
 
 /* ============ 保存（IndexedDB） ============ */
 
-const COLLECTIONS = ["clients", "cases", "licenses", "invoices", "poas", "letters", "letterApp", "settings", "docsMaster", "poaTemplates", "trash", "invoiceVersions", "meta"];
+const COLLECTIONS = ["clients", "cases", "licenses", "invoices", "poas", "letters", "mailReqs", "letterApp", "settings", "docsMaster", "poaTemplates", "trash", "invoiceVersions", "meta"];
 
 const state = {
   data: null,
@@ -6524,7 +6604,7 @@ function buildExport() {
     data: {
       clients: d.clients, cases: d.cases, licenses: d.licenses, invoices: d.invoices, poas: d.poas,
       settings: d.settings, docsMaster: JSON.parse(Store.serialize("docsMaster")), poaTemplates: d.poaTemplates,
-      letters: d.letters, letterApp: d.letterApp,
+      letters: d.letters, mailReqs: d.mailReqs, letterApp: d.letterApp,
       trash: d.trash, invoiceVersions: d.invoiceVersions, meta: d.meta
     }
   };
@@ -6702,6 +6782,7 @@ function normalizeCase(item = {}, settings = null) {
     memo: composeMemo(memoSections),
     memoSections,
     checklist: normalizeChecklist(item.checklist),
+    certs: arr(item.certs).filter(x => x && typeof x === "object").map(normalizeCert),
     completed,
     completedAt: item.completedAt || (completed ? (item.updatedAt || "") : ""),
     archived: Boolean(item.archived),
@@ -6822,6 +6903,7 @@ function normalizeData(raw) {
   const poaTemplates = arr(src.poaTemplates).filter(t => t && typeof t === "object" && t.key);
   const letters = normalizeLetters(src.letters);
   const letterApp = normalizeLetterApp(src.letterApp);
+  const mailReqs = arr(src.mailReqs).filter(r => r && typeof r === "object").map(normalizeMailReq);
   const tr = src.trash && typeof src.trash === "object" ? src.trash : {};
   const trash = {
     invoices: arr(tr.invoices).filter(t => t && t.case && typeof t.case === "object"),
@@ -6842,6 +6924,7 @@ function normalizeData(raw) {
   dedupeIds(licenses, "lic");
   dedupeBy(invoices, () => uidC("c"));
   dedupeBy(poas, () => uidC("c"));
+  dedupeBy(mailReqs, () => uidC("mr"));
   poas.forEach(r => { r.doc.id = r.id; });
   const m = src.meta && typeof src.meta === "object" ? src.meta : {};
   const mp = m.poa && typeof m.poa === "object" ? m.poa : {};
@@ -6856,6 +6939,7 @@ function normalizeData(raw) {
     docsMaster,
     poaTemplates,
     letters,
+    mailReqs,
     letterApp,
     trash,
     invoiceVersions,
@@ -7023,6 +7107,7 @@ function mergeUnified(current, incomingRaw, { withSettings = true } = {}) {
   out.licenses = mergeList(out.licenses, incoming.licenses);
   out.invoices = mergeList(out.invoices, incoming.invoices);
   out.poas = mergeList(out.poas, incoming.poas);
+  out.mailReqs = mergeList(out.mailReqs, incoming.mailReqs);
   {
     const lm = new Map(out.letters.map(h => [h.id, h]));
     incoming.letters.forEach(h => { const cur = lm.get(h.id); if (!cur) { lm.set(h.id, h); stats.added++; } else if (h.ts > cur.ts) { lm.set(h.id, h); stats.updated++; } else stats.kept++; });
@@ -7749,6 +7834,7 @@ const coreToast = (...a) => toast(...a);
 const coreOpenModal = (...a) => openModal(...a);
 const coreCloseModal = (...a) => closeModal(...a);
 const coreUid = (...a) => uid(...a);
+const coreRenderAll = (...a) => renderAll(...a);
 const coreIcon = (...a) => icon(...a);
 
 /* ============ 集計・判定 ============ */
@@ -7995,6 +8081,7 @@ function counts() {
     open: open.length, overdue, today, week, renew,
     unpaid: unpaid.length, unpaidSum: unpaid.reduce((a, i) => a + i.total, 0),
     unpaidOverdue: unpaid.filter(isItemOverdue).length,
+    mailLate: waitingReqs().filter(r => mailReqInfo(r).state === "late").length,
     clients: state.data.clients.filter(c => !c.archived).length
   };
 }
@@ -8085,6 +8172,7 @@ function navBadges(k) {
     licenses: k.renew ? { n: k.renew, cls: "violet" } : null,
     money: k.unpaid ? { n: k.unpaid, cls: "" } : null,
     docs: k.unpaidOverdue ? { n: k.unpaidOverdue, cls: "red" } : null,
+    mailLabel: k.mailLate ? { n: k.mailLate, cls: "red" } : null,
     settings: (needsBackupReminder() || autosave.status === "paused" || autosave.status === "error") ? { n: "!", cls: "amber" } : null
   };
 }
@@ -8102,7 +8190,7 @@ function renderChrome() {
     <div class="side-date">${fmtDateLong(state.today)}${hol ? `<span class="hol">${esc(hol)}</span>` : ""}</div>
     <div class="side-kbd"><span class="kbd">N</span> 新規　<span class="kbd">/</span> 検索　<span class="kbd">?</span> ヘルプ</div>`;
   const moreActive = ["docs", "poa", "letter", "mailLabel", "licenses", "money", "settings"].includes(state.view);
-  const moreN = (badge.licenses ? badge.licenses.n : 0) + (badge.money ? badge.money.n : 0) + (badge.docs ? badge.docs.n : 0);
+  const moreN = (badge.licenses ? badge.licenses.n : 0) + (badge.money ? badge.money.n : 0) + (badge.docs ? badge.docs.n : 0) + (badge.mailLabel ? badge.mailLabel.n : 0);
   $("#bottomNav").innerHTML = NAV.slice(0, 4).map(n => `
     <button type="button" class="bn-item ${state.view === n.key ? "active" : ""}" data-view="${n.key}">
       ${icon(n.icon)}<span>${n.label}</span>${badge[n.key] ? `<span class="bn-badge ${badge[n.key].cls === "violet" ? "violet" : ""}">${badge[n.key].n}</span>` : ""}
@@ -8184,6 +8272,391 @@ function applyTheme() {
   try { Letters.syncTheme(); } catch { /* noop */ }
 }
 
+/* ---------- 証明書の種類と、郵送請求の記録 ---------- */
+/* addr：請求先を決める住所（address＝住所地 / honseki＝本籍地）、fixed：請求先が全国で1か所のもの、months：有効期間の初期値 */
+const CERT_KINDS = [
+  { key: "juminhyo", label: "住民票の写し", short: "住民票", addr: "address", enc: "住民票請求書在中", re: /住民票/, months: 3 },
+  { key: "mibun", label: "身分証明書", short: "身分証明書", addr: "honseki", enc: "証明書交付請求書在中", re: /身分証明/, months: 3 },
+  { key: "tokinai", label: "登記されていないことの証明書", short: "登記されていないこと", fixed: "KOKEN", enc: "証明申請書在中", re: /登記されていない/, months: 3 },
+  { key: "koseki", label: "戸籍謄本等", short: "戸籍", addr: "honseki", enc: "戸籍謄本等請求書在中", re: /戸籍(?!の附票)/, months: 3 },
+  { key: "fuhyo", label: "戸籍の附票", short: "附票", addr: "honseki", enc: "戸籍謄本等請求書在中", re: /附票/, months: 3 },
+  { key: "nozei_shi", label: "納税証明書（市税）", short: "納税（市税）", addr: "address", enc: "納税証明書請求書在中", re: /納税証明/, months: 3 },
+  { key: "nozei_ken", label: "納税証明書（県税）", short: "納税（県税）", enc: "納税証明書請求書在中", re: /納税証明/, months: 3 },
+  { key: "nozei_koku", label: "納税証明書（国税）", short: "納税（国税）", enc: "納税証明書請求書在中", re: /納税証明/, months: 3 },
+  { key: "hyoka", label: "評価証明書", short: "評価証明", enc: "評価証明書請求書在中", re: /評価証明/, months: 3 },
+  { key: "tokijiko", label: "登記事項証明書", short: "登記事項", enc: "証明書交付請求書在中", re: /登記事項証明|登記簿/, months: 3 },
+  { key: "inkan", label: "印鑑証明書", short: "印鑑証明", enc: "証明書交付請求書在中", re: /印鑑証明/, months: 3 }
+];
+const certKindOf = key => CERT_KINDS.find(k => k.key === key) || null;
+const certLabelOf = x => (x && (x.label || (certKindOf(x.kind) || {}).label)) || "証明書";
+const TPL_CERT_KIND = { juminhyo: "juminhyo", mibun: "mibun", tokisarete_inai: "tokinai", kakeizu_haha: "koseki", kakeizu_chichi: "koseki", nozei_shomei: "nozei_koku", nozei_shomei_shi: "nozei_shi", nozei_shomei_ken: "nozei_ken" };
+/* 委任状の中身から、どの証明書の請求かを読み取る */
+function certKindOfPoa(d) {
+  if (!d) return "";
+  if (TPL_CERT_KIND[d.tpl]) return TPL_CERT_KIND[d.tpl];
+  const p = String(d.procedure || "");
+  if (!/交付|取得|請求/.test(p)) return "";
+  return (["tokinai", "mibun", "juminhyo", "koseki"].map(certKindOf).find(k => k.re.test(p)) || {}).key || "";
+}
+const itemText = i => `${certLabelOf(i)}${i.who ? `（${i.who}）` : ""}`;
+/* 同じ証明書は「住民票の写し（山田 太郎、佐藤 花子）」のようにまとめて書く */
+const itemsText = list => {
+  const g = new Map();
+  arr(list).forEach(i => { const l = certLabelOf(i); g.set(l, [...(g.get(l) || []), i.who].filter(Boolean)); });
+  return [...g].map(([l, who]) => l + (who.length ? `（${uniq(who).join("、")}）` : "")).join("、");
+};
+
+/* 住所・本籍の文字から市区町村を判定する */
+const MUNI_KE = s => s.replace(/[ヶケ]/g, "ケ");
+function mlFindMuni(text) {
+  const d = mlData();
+  const s = MUNI_KE(String(text || "").normalize("NFKC").replace(/\s/g, "").replace(/^〒?\d{3}-?\d{4}/, ""));
+  if (!s) return { hits: [], empty: true };
+  const pref = uniq(d.munis.map(m => m.p)).find(p => s.startsWith(p)) || "";
+  const rest = s.slice(pref.length);
+  const find = r => d.munis.filter(m => !m.sp && (!pref || m.p === pref) && r.startsWith(MUNI_KE(m.n)));
+  let hits = find(rest);
+  if (!hits.length) hits = find(rest.replace(/^.{1,5}?郡/, ""));   // 「安芸郡府中町」のように郡が付く町村
+  const len = Math.max(0, ...hits.map(m => m.n.length));
+  hits = hits.filter(m => m.n.length === len);
+  if (hits.length > 1) {   // 都道府県が書かれていない同名の市町村は、事務所と同じ県を先に
+    const home = uniq(d.munis.map(m => m.p)).find(p => String((S().office || {}).address || "").startsWith(p)) || "広島県";
+    hits.sort((a, b) => Number(b.p === home) - Number(a.p === home));
+  }
+  return { hits, sure: hits.length === 1, muni: hits[0] || null };
+}
+/* 委任状1枚 → 「だれの・何を・どこに」請求するか */
+function mailJobsOfPoa(d) {
+  const kind = certKindOfPoa(d);
+  const k = certKindOf(kind);
+  if (!k || (!k.addr && !k.fixed)) return [];
+  const honsekiItem = arr(d.items).find(i => /本籍/.test(i.label || "") && String(i.value || "").trim());
+  return arr(d.persons).filter(p => String(p.kind === "corp" ? p.corp : p.name).trim()).map(p => ({
+    kind, who: String(p.kind === "corp" ? p.corp : p.name).trim(), fixed: k.fixed || "",
+    text: k.fixed ? "" : k.addr === "honseki" ? (honsekiItem ? honsekiItem.value : p.honseki) : p.address, by: k.addr === "honseki" ? "本籍" : "住所"
+  }));
+}
+/* 市税の納税証明書は、同じ役場でも担当課（税の窓口）が違うので、住民票などとは別の1通にする */
+const ML_TAX_DEPT = "納税証明書 郵送請求担当";
+const deskOf = items => (arr(items).length && items.every(i => i.kind === "nozei_shi") ? "#tax" : "");
+/* 同じ役場あてのものを1通にまとめる */
+function groupMailJobs(jobs) {
+  const groups = [], failed = [];
+  jobs.forEach(j => {
+    let code = j.fixed, note = "";
+    if (!code) {
+      const r = mlFindMuni(j.text);
+      if (r.empty) { failed.push({ ...j, why: `${j.by}が未入力です` }); return; }
+      if (!r.muni) { failed.push({ ...j, why: `「${String(j.text).slice(0, 14)}」の市区町村が、今の市区町村名に見つかりません（合併などで変わった可能性）` }); return; }
+      code = r.muni.c;
+      if (!r.sure) note = `同じ名前の市町村がほかにもあります（${r.hits.slice(1, 4).map(m => m.p + m.n).join("、")}）`;
+    }
+    const desk = deskOf([j]);
+    let g = groups.find(x => x.code === code && x.desk === desk);
+    if (!g) { g = { code, desk, items: [], notes: [] }; groups.push(g); }
+    if (!g.items.some(i => i.kind === j.kind && i.who === j.who)) g.items.push({ kind: j.kind, label: certKindOf(j.kind).label, who: j.who });
+    if (note && !g.notes.includes(note)) g.notes.push(note);
+  });
+  return { groups, failed };
+}
+const encFor = items => { const e = uniq(arr(items).map(i => (certKindOf(i.kind) || {}).enc || ML_ENCLOSE[0])); return e.length === 1 ? e[0] : ML_ENCLOSE[0]; };
+function muniLabel(code) { const m = mlData().byCode[code]; return m ? (m.sp ? m.n : `${m.p === "広島県" ? "" : m.p}${m.n}`) : ""; }
+
+/* ---------- 郵送請求の記録（戻り待ち） ---------- */
+function normalizeReqItem(i) {
+  const x = i && typeof i === "object" ? i : {};
+  return { id: String(x.id || uidC("ri")), kind: String(x.kind || ""), label: String(x.label || (certKindOf(x.kind) || {}).label || ""), who: String(x.who || ""), got: Boolean(x.got) };
+}
+function normalizeMailReq(r) {
+  const x = r && typeof r === "object" ? r : {};
+  const to = x.to && typeof x.to === "object" ? x.to : {};
+  return {
+    id: String(x.id || uidC("mr")), srcId: String(x.srcId || ""), code: String(x.code || ""),
+    to: { name: String(to.name || ""), dept: String(to.dept || ""), zip: String(to.zip || ""), addr: String(to.addr || ""), tel: String(to.tel || "") },
+    items: arr(x.items).map(normalizeReqItem), caseId: String(x.caseId || ""),
+    sentDate: validYMD(x.sentDate), checkDate: validYMD(x.checkDate), doneDate: validYMD(x.doneDate),
+    status: ["waiting", "done", "cancel"].includes(x.status) ? x.status : "waiting",
+    trackNo: String(x.trackNo || ""), memo: String(x.memo || ""),
+    createdAt: x.createdAt || nowISO(), updatedAt: x.updatedAt || x.createdAt || nowISO()
+  };
+}
+const mailReqById = id => arr(state.data.mailReqs).find(r => r.id === id) || null;
+const mailReqsOfCase = id => (id ? arr(state.data.mailReqs).filter(r => r.caseId === id && r.status !== "cancel") : []);
+function mailReqInfo(r) {
+  const days = r.sentDate ? diffDays(r.sentDate, state.today) : null;
+  if (r.status === "done") return { state: "done", days, label: `届いた${r.doneDate ? ` ${fmtDate(r.doneDate, { wd: false })}` : ""}`, cls: "green" };
+  if (r.status === "cancel") return { state: "cancel", days, label: "取りやめ", cls: "" };
+  const part = r.items.some(i => i.got);
+  if (r.checkDate && r.checkDate <= state.today) return { state: "late", days, label: `発送から${days === null ? "" : `${days}日`}・未着`, cls: "red" };
+  return { state: "waiting", days, label: `${part ? "一部届いた" : "戻り待ち"}${days === null ? "" : `・${days === 0 ? "今日発送" : `${days}日目`}`}`, cls: "amber" };
+}
+const waitingReqs = () => arr(state.data.mailReqs).filter(r => r.status === "waiting").sort((a, b) => String(a.checkDate || "9999").localeCompare(String(b.checkDate || "9999")));
+/* 印刷したラベルから記録を作る（印刷し直しでは二重に作らない） */
+function addMailReqsFrom(queue) {
+  const made = [];
+  const sent = todayYMD();
+  queue.forEach(q => {
+    if (q.toUse === false || q.track === false) return;
+    const key = JSON.stringify([q.to.name, q.caseId || "", arr(q.items).map(i => [i.kind, i.who])]);
+    const dup = state.data.mailReqs.some(r => (r.srcId && r.srcId === q.id) || (r.status === "waiting" && r.sentDate === sent && JSON.stringify([r.to.name, r.caseId, r.items.map(i => [i.kind, i.who])]) === key));
+    if (dup) return;
+    const r = normalizeMailReq({ srcId: q.id, code: q.code, to: q.to, items: arr(q.items).map(i => ({ ...i, id: "" })), caseId: q.caseId, sentDate: sent, checkDate: addDays(sent, ML().waitDays) });
+    state.data.mailReqs.unshift(r);
+    made.push(r.id);
+  });
+  if (made.length) persist();
+  return made;
+}
+function mailReqRow(r, { compact = false } = {}) {
+  const info = mailReqInfo(r);
+  const c = caseById(r.caseId);
+  const track = r.trackNo.replace(/[^0-9A-Za-z]/g, "");
+  return `<div class="row mail-row ${info.state === "late" ? "overdue" : info.state === "waiting" ? "soon" : ""}">
+    <div class="row-main">
+      <div class="row-title">${esc(r.to.name || "（宛先未記入）")}</div>
+      <div class="row-meta"><span>${esc(r.status === "waiting" && r.items.some(i => i.got) ? `残り：${itemsText(r.items.filter(i => !i.got))}` : itemsText(r.items) || "請求したものは未記入")}</span></div>
+      <div class="row-meta"><span>発送 ${fmtDate(r.sentDate, { empty: "未記録" })}</span>${r.status === "waiting" && r.checkDate ? `<span>確認日 ${fmtDate(r.checkDate)}</span>` : ""}${c && !compact ? `<button type="button" class="linkish" data-open-case="${esc(c.id)}">${esc(c.title || "（無題）")}</button>` : ""}${track ? `<a class="linkish" href="https://trackings.post.japanpost.jp/services/srv/search/direct?locale=ja&amp;reqCodeNo1=${encodeURIComponent(track)}" target="_blank" rel="noopener">追跡 ${esc(r.trackNo)}</a>` : ""}${r.memo && !compact ? `<span>${esc(r.memo.slice(0, 40))}</span>` : ""}</div>
+    </div>
+    <div class="row-side"><span class="badge ${info.cls}">${esc(info.label)}</span>
+      <div class="mail-acts">${r.status === "waiting" ? `<button type="button" class="btn tiny success" data-action="mail-got" data-id="${esc(r.id)}">${icon("check")}届いた</button>${info.state === "late" ? `<button type="button" class="btn tiny" data-action="mail-later" data-id="${esc(r.id)}" title="役場に確認したときなど、確認日を1週間のばします">1週間待つ</button>` : ""}` : ""}<button type="button" class="btn tiny" data-action="mail-edit" data-id="${esc(r.id)}">編集</button></div></div>
+  </div>`;
+}
+const kindOptions = cur => `<option value="">（その他・自由入力）</option>${CERT_KINDS.map(k => `<option value="${k.key}"${k.key === cur ? " selected" : ""}>${esc(k.label)}</option>`).join("")}`;
+const openCaseOptions = cur => {
+  const list = state.data.cases.filter(c => c.id === cur || (!c.archived && !c.completed)).sort((x, y) => String(y.updatedAt).localeCompare(String(x.updatedAt))).slice(0, 120);
+  const sel = caseById(cur);
+  if (sel && !list.includes(sel)) list.unshift(sel);
+  return `<option value="">（案件にひも付けない）</option>${list.map(c => `<option value="${esc(c.id)}"${c.id === cur ? " selected" : ""}>${esc(c.title || "（無題）")}${caseClientName(c) ? `（${esc(caseClientName(c))}）` : ""}</option>`).join("")}`;
+};
+/* 記録の追加・編集 */
+function openMailReqForm(id = null, preset = {}) {
+  const cur = id ? mailReqById(id) : null;
+  if (id && !cur) return;
+  const r = cur ? JSON.parse(JSON.stringify(cur)) : normalizeMailReq({ sentDate: todayYMD(), checkDate: addDays(todayYMD(), ML().waitDays), ...preset });
+  if (!r.items.length) r.items.push(normalizeReqItem({}));
+  const itemsHTML = () => r.items.map((i, n) => `<div class="mr-item" data-n="${n}">
+      <select class="select" data-k="kind" aria-label="請求したもの">${kindOptions(i.kind)}</select>
+      ${certKindOf(i.kind) ? "" : `<input class="input" data-k="label" value="${esc(i.label)}" placeholder="例：固定資産評価証明書" aria-label="請求したものの名前">`}
+      <input class="input" data-k="who" value="${esc(i.who)}" placeholder="だれの分" aria-label="だれの分">
+      <button type="button" class="icon-btn" data-mr-del="${n}" title="この行を消す" aria-label="この行を消す">${icon("x")}</button></div>`).join("");
+  openModal({
+    title: cur ? "郵送請求の記録" : "郵送請求の記録を追加",
+    body: `<form id="mailReqForm" novalidate autocomplete="off"><div class="form-grid">
+      <label class="field full"><span class="label">請求先</span><input class="input" name="to" value="${esc(r.to.name)}" placeholder="例：呉市役所"></label>
+      <div class="field full"><span class="label">請求したもの</span><div id="mrItems">${itemsHTML()}</div><div class="btn-row" style="margin-top:6px"><button type="button" class="btn small" data-mr-add>${icon("plus")}行を足す</button></div></div>
+      <label class="field full"><span class="label">案件</span><select class="select" name="caseId">${openCaseOptions(r.caseId)}</select></label>
+      <label class="field"><span class="label">発送日</span><input class="input" type="date" name="sentDate" value="${esc(r.sentDate)}"></label>
+      <label class="field"><span class="label">届いているか確認する日</span><input class="input" type="date" name="checkDate" value="${esc(r.checkDate)}"></label>
+      <label class="field"><span class="label">状態</span><select class="select" name="status">${[["waiting", "戻り待ち"], ["done", "届いた"], ["cancel", "取りやめ"]].map(([v, l]) => `<option value="${v}"${r.status === v ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+      <label class="field"><span class="label">レターパックの追跡番号</span><input class="input" name="trackNo" value="${esc(r.trackNo)}" inputmode="numeric" placeholder="1234-5678-9012"></label>
+      <label class="field full"><span class="label">メモ</span><input class="input" name="memo" value="${esc(r.memo)}" placeholder="例：定額小為替 300円×2枚を同封"></label>
+    </div></form>`,
+    foot: `${cur ? `<button type="button" class="btn danger" data-mr-remove>${icon("trash")}削除</button><span style="flex:1"></span>` : ""}<button type="button" class="btn" data-action="modal-close">キャンセル</button><button type="submit" form="mailReqForm" class="btn primary">${icon("check")}${cur ? "更新する" : "追加する"}</button>`,
+    onMount: (m, mo) => {
+      const form = $("#mailReqForm", m);
+      const read = () => $$(".mr-item", form).forEach(row => { const i = r.items[+row.dataset.n]; $$("[data-k]", row).forEach(el => { i[el.dataset.k] = el.value.trim(); }); if (certKindOf(i.kind)) i.label = certKindOf(i.kind).label; });
+      const draw = () => { $("#mrItems", form).innerHTML = itemsHTML(); };
+      form.addEventListener("change", e => { if (e.target.dataset.k === "kind") { read(); if (!e.target.value) r.items[+e.target.closest(".mr-item").dataset.n].label = ""; draw(); } });
+      m.addEventListener("click", e => {
+        if (e.target.closest("[data-mr-add]")) { read(); r.items.push(normalizeReqItem({ who: (r.items[r.items.length - 1] || {}).who })); draw(); }
+        const del = e.target.closest("[data-mr-del]"); if (del) { read(); r.items.splice(+del.dataset.mrDel, 1); if (!r.items.length) r.items.push(normalizeReqItem({})); draw(); }
+        if (e.target.closest("[data-mr-remove]")) { mo.close(); commit(data => { data.mailReqs = data.mailReqs.filter(x => x.id !== id); return true; }, { undo: `「${r.to.name}」への郵送請求の記録を削除しました` }); }
+      });
+      form.addEventListener("submit", e => {
+        e.preventDefault(); read();
+        const f = form.elements;
+        r.items = r.items.filter(i => i.kind || i.label);
+        if (!f.to.value.trim()) { toast("請求先を入れてください", { type: "error" }); f.to.focus(); return; }
+        const next = normalizeMailReq({ ...r, to: { ...r.to, name: f.to.value.trim() }, caseId: f.caseId.value, sentDate: f.sentDate.value, checkDate: f.checkDate.value, status: f.status.value, doneDate: f.status.value === "done" ? (r.doneDate || todayYMD()) : "", trackNo: f.trackNo.value.trim(), memo: f.memo.value.trim(), updatedAt: nowISO() });
+        mo.close();
+        commit(data => { if (cur) data.mailReqs = data.mailReqs.map(x => (x.id === id ? next : x)); else data.mailReqs.unshift(next); return true; }, { message: cur ? "記録を更新しました" : "戻り待ちに追加しました" });
+      });
+    }
+  });
+}
+/* 届いたとき：発行日を控え、案件のチェックリストに印を付ける */
+function openMailGot(id) {
+  const r = mailReqById(id);
+  if (!r) return;
+  const c = caseById(r.caseId);
+  const items = r.items.filter(i => !i.got);
+  const others = c ? mailReqsOfCase(c.id).filter(x => x.id !== r.id && x.status === "waiting").flatMap(x => x.items.filter(i => !i.got).map(i => i.kind)) : [];
+  const checks = c ? c.checklist.filter(x => !x.done).map(x => ({ x, on: items.some(i => { const k = certKindOf(i.kind); return k && k.re.test(x.text) && !others.includes(i.kind); }) })).sort((a, b) => Number(b.on) - Number(a.on)) : [];
+  const hitN = checks.filter(x => x.on).length;
+  const row = x => `<label class="check-item"><input type="checkbox" data-got-check value="${esc(x.x.id)}"${x.on ? " checked" : ""}><span class="check-text">${esc(x.x.text)}</span></label>`;
+  openModal({
+    title: "届いた証明書を記録",
+    body: `<form id="mailGotForm" novalidate autocomplete="off">
+      <p class="hint" style="margin-bottom:10px">${esc(r.to.name)}　発送 ${fmtDate(r.sentDate, { empty: "未記録" })}</p>
+      <label class="field" style="max-width:220px"><span class="label">届いた日</span><input class="input" type="date" name="doneDate" value="${todayYMD()}"></label>
+      ${items.length ? `<div class="got-list">${items.map(i => `<div class="got-item" data-id="${esc(i.id)}">
+        <label class="ml-check"><input type="checkbox" data-got-on checked> ${esc(itemText(i))}</label>
+        ${c ? `<div class="got-date"><label>発行日 <input class="input" type="date" data-got-issue></label><label>有効期間 <select class="select" data-got-months>${certMonthOptions((certKindOf(i.kind) || { months: 3 }).months)}</select></label></div>` : ""}</div>`).join("")}</div>
+      <p class="hint">${c ? "発行日を入れておくと、期限が切れる前にホームと案件の画面でお知らせします（空欄でもかまいません）。" : "案件にひも付けると、発行日と期限も記録できます。"}</p>` : ""}
+      ${checks.length ? `<div class="got-checks"><div class="field-label">チェックリストに印を付ける（${esc(c.title)}）</div>${checks.filter(x => x.on).map(row).join("") || `<p class="hint">名前が合う項目は見つかりませんでした。必要なら下から選んでください。</p>`}
+        ${checks.length > hitN ? `<details><summary class="linkish">ほかの項目も表示（${checks.length - hitN}件）</summary>${checks.filter(x => !x.on).map(row).join("")}</details>` : ""}</div>` : ""}
+    </form>`,
+    foot: `<button type="button" class="btn" data-action="modal-close">キャンセル</button><button type="submit" form="mailGotForm" class="btn success">${icon("check")}記録する</button>`,
+    onMount: (m, mo) => {
+      const form = $("#mailGotForm", m);
+      /* 同じ証明書でまだ届いていない分があるときは、チェックリストの印を付けない */
+      form.addEventListener("change", e => {
+        if (!e.target.matches("[data-got-on]")) return;
+        const el = e.target.closest(".got-item"), i = items.find(x => x.id === el.dataset.id), k = i && certKindOf(i.kind);
+        el.classList.toggle("off", !e.target.checked);
+        if (!k) return;
+        const left = $$(".got-item", form).some(x => { const y = items.find(z => z.id === x.dataset.id); return y && y.kind === i.kind && !$("[data-got-on]", x).checked; });
+        checks.filter(x => x.on && k.re.test(x.x.text)).forEach(x => { const c2 = $(`[data-got-check][value="${CSS.escape(x.x.id)}"]`, form); if (c2) c2.checked = !left; });
+      });
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const day = validYMD(form.elements.doneDate.value) || todayYMD();
+        const got = $$(".got-item", form).filter(el => $("[data-got-on]", el).checked).map(el => ({ id: el.dataset.id, issueDate: validYMD(($("[data-got-issue]", el) || {}).value), months: toIntOrNull(($("[data-got-months]", el) || {}).value) || 0 }));
+        if (items.length && !got.length) { toast("届いたものを1つ以上選んでください", { type: "error" }); return; }
+        const ticks = $$("[data-got-check]:checked", form).map(el => el.value);
+        const all = got.length === items.length;
+        mo.close();
+        commit(data => {
+          const x = data.mailReqs.find(y => y.id === id);
+          if (!x) return false;
+          x.items.forEach(i => { if (got.some(g => g.id === i.id)) i.got = true; });
+          if (all) { x.status = "done"; x.doneDate = day; }
+          x.updatedAt = nowISO();
+          const cs = data.cases.find(y => y.id === x.caseId);
+          if (cs) {
+            got.forEach(g => { const i = x.items.find(y => y.id === g.id); if (g.issueDate) cs.certs.push(normalizeCert({ kind: i.kind, label: i.label, who: i.who, issueDate: g.issueDate, months: g.months })); });
+            cs.checklist.forEach(k => { if (ticks.includes(k.id)) k.done = true; });
+            const text = itemsText(x.items.filter(i => got.some(g => g.id === i.id)));
+            const line = `[${stampNow()}] 届いた：${text || "書類"}（${x.to.name}）`;
+            const p = cs.memoSections.process.replace(/\s+$/, "");
+            cs.memoSections.process = p ? `${p}\n${line}` : line;
+            cs.memo = composeMemo(cs.memoSections);
+            cs.updatedAt = nowISO();
+          }
+          return true;
+        }, { undo: all ? `「${r.to.name}」の分が届いたことを記録しました` : "届いた分を記録しました（残りは戻り待ちのままです）" });
+      });
+    }
+  });
+}
+
+/* ---------- 証明書の期限（案件ごと） ---------- */
+function normalizeCert(x = {}) {
+  const m = toIntOrNull(x.months);
+  return { id: String(x.id || uidC("ct")), kind: String(x.kind || ""), label: String(x.label || (certKindOf(x.kind) || {}).label || ""), who: String(x.who || ""), issueDate: validYMD(x.issueDate), months: m === null ? 3 : clamp(m, 0, 36), memo: String(x.memo || "") };
+}
+const certMonthOptions = cur => [[1, "1か月"], [3, "3か月"], [6, "6か月"], [12, "1年"], [0, "期限なし"]].map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${l}</option>`).join("");
+/* 使い終わった案件（申請済み・完了・保管）では知らせない */
+const certsMatter = c => !c.archived && !c.completed && !c.appliedDate && !isUnderReview(c);
+function certInfo(ct, c) {
+  if (!ct.issueDate || !ct.months) return { state: "none", exp: "", label: ct.issueDate ? "期限なし" : "発行日 未記入", cls: "" };
+  const exp = addMonths(ct.issueDate, ct.months);
+  const days = diffDays(state.today, exp);
+  if (!certsMatter(c)) return { state: "used", exp, days, label: `${fmtDate(exp, { wd: false })}まで`, cls: "" };
+  if (days < 0) return { state: "expired", exp, days, label: `期限切れ（${-days}日経過）`, cls: "solid-red" };
+  if (c.dueDate && c.dueDate > exp) return { state: "short", exp, days, label: `案件の期限（${fmtDate(c.dueDate, { wd: false })}）より先に切れます`, cls: "red" };
+  if (days <= 21) return { state: "soon", exp, days, label: days === 0 ? "今日まで" : `あと${days}日`, cls: "amber" };
+  return { state: "ok", exp, days, label: `${fmtDate(exp, { wd: false })}まで`, cls: "green" };
+}
+function certAlerts() {
+  const out = [];
+  state.data.cases.filter(certsMatter).forEach(c => c.certs.forEach(ct => { const info = certInfo(ct, c); if (["expired", "short", "soon"].includes(info.state)) out.push({ c, ct, info }); }));
+  return out.sort((a, b) => a.info.days - b.info.days);
+}
+function openCertForm(caseId, certId = "") {
+  const c = caseById(caseId);
+  if (!c) return;
+  const cur = certId ? c.certs.find(x => x.id === certId) : null;
+  const ct = cur || normalizeCert({ kind: "juminhyo", who: (() => { const cl = clientById(c.clientId); return cl && !(cl.type === "法人") ? cl.name : ""; })() });
+  openModal({
+    title: cur ? "証明書の記録" : "証明書を記録", size: "sm",
+    body: `<form id="certForm" novalidate autocomplete="off"><div class="form-grid">
+      <label class="field full"><span class="label">証明書</span><select class="select" name="kind">${kindOptions(ct.kind)}</select></label>
+      <label class="field full" id="certLabelBox"${certKindOf(ct.kind) ? " hidden" : ""}><span class="label">証明書の名前</span><input class="input" name="label" value="${esc(certKindOf(ct.kind) ? "" : ct.label)}"></label>
+      <label class="field full"><span class="label">だれの分</span><input class="input" name="who" value="${esc(ct.who)}"></label>
+      <label class="field"><span class="label">発行日</span><input class="input" type="date" name="issueDate" value="${esc(ct.issueDate)}"></label>
+      <label class="field"><span class="label">有効期間</span><select class="select" name="months">${certMonthOptions(ct.months)}</select></label>
+      <label class="field full"><span class="label">メモ</span><input class="input" name="memo" value="${esc(ct.memo)}"></label>
+    </div><p class="hint" id="certPrev" style="margin-top:8px"></p></form>`,
+    foot: `${cur ? `<button type="button" class="btn danger" data-cert-del>${icon("trash")}削除</button><span style="flex:1"></span>` : ""}<button type="button" class="btn" data-action="modal-close">キャンセル</button><button type="submit" form="certForm" class="btn primary">${icon("check")}${cur ? "更新する" : "記録する"}</button>`,
+    onMount: (m, mo) => {
+      const form = $("#certForm", m), f = form.elements;
+      const read = () => normalizeCert({ id: ct.id, kind: f.kind.value, label: certKindOf(f.kind.value) ? "" : f.label.value.trim(), who: f.who.value.trim(), issueDate: f.issueDate.value, months: f.months.value, memo: f.memo.value.trim() });
+      const prev = () => { $("#certLabelBox", form).hidden = !!certKindOf(f.kind.value); const x = read(); const i = certInfo(x, c); $("#certPrev", form).textContent = i.exp ? `${fmtDate(i.exp, { year: true })}まで使えます${["short", "expired", "soon"].includes(i.state) ? `　※${i.label}` : ""}` : ""; };
+      form.addEventListener("input", prev); form.addEventListener("change", prev); prev();
+      m.addEventListener("click", e => { if (e.target.closest("[data-cert-del]")) { mo.close(); commit(data => { const x = data.cases.find(y => y.id === caseId); x.certs = x.certs.filter(y => y.id !== ct.id); x.updatedAt = nowISO(); return true; }, { undo: "証明書の記録を削除しました" }); } });
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const x = read();
+        if (!x.kind && !x.label) { toast("証明書の名前を入れてください", { type: "error" }); f.label.focus(); return; }
+        mo.close();
+        commit(data => { const y = data.cases.find(z => z.id === caseId); if (cur) y.certs = y.certs.map(z => (z.id === ct.id ? x : z)); else y.certs.push(x); y.updatedAt = nowISO(); return true; }, { message: "証明書を記録しました" });
+      });
+    }
+  });
+}
+function caseCertsHTML(c) {
+  const reqs = mailReqsOfCase(c.id).sort((a, b) => Number(a.status !== "waiting") - Number(b.status !== "waiting") || String(b.sentDate).localeCompare(String(a.sentDate)));
+  const wait = reqs.filter(r => r.status === "waiting").length;
+  return `<section class="dsec">
+    <h3>${icon("mail")}証明書・郵送請求${wait ? `<span class="meta">戻り待ち ${wait}件</span>` : ""}</h3>
+    ${reqs.length ? `<div class="rows compact">${reqs.map(r => mailReqRow(r, { compact: true })).join("")}</div>` : ""}
+    ${c.certs.length ? `<div class="rows compact"${reqs.length ? ` style="margin-top:8px"` : ""}>${c.certs.map(ct => { const i = certInfo(ct, c); return `<div class="row cert-row" data-action="cert-edit" data-id="${esc(c.id)}" data-cert="${esc(ct.id)}" tabindex="0"><div class="row-main"><div class="row-title">${esc(itemText(ct))}</div><div class="row-meta"><span>発行 ${fmtDate(ct.issueDate, { empty: "未記入", year: true, wd: false })}</span>${i.exp ? `<span>${fmtDate(i.exp, { year: true, wd: false })}まで</span>` : ""}</div></div><div class="row-side"><span class="badge ${i.cls}">${esc(i.label)}</span></div></div>`; }).join("")}</div>` : ""}
+    ${!reqs.length && !c.certs.length ? `<p class="hint">役場などへの郵送請求と、取った証明書の期限をここで管理できます。</p>` : ""}
+    ${c.archived ? "" : `<div class="btn-row" style="margin-top:8px">
+      <button type="button" class="btn small" data-action="bulk-certs-for-case" data-id="${esc(c.id)}">${icon("seal")}証明書の委任状をまとめて作成</button>
+      <button type="button" class="btn small" data-action="mail-label-for-case" data-id="${esc(c.id)}">${icon("parcel")}郵送ラベルを作成</button>
+      <button type="button" class="btn small ghost" data-action="cert-new" data-id="${esc(c.id)}">${icon("plus")}取った証明書を記録</button>
+    </div>`}
+  </section>`;
+}
+function homeMailHTML() {
+  const wait = waitingReqs();
+  const al = certAlerts();
+  if (!wait.length && !al.length) return "";
+  const late = wait.filter(r => mailReqInfo(r).state === "late");
+  const rest = wait.filter(r => mailReqInfo(r).state !== "late");
+  let html = `<div class="sec-head"><h2 class="sec-title">${icon("mail")}証明書の戻り待ち・期限</h2><button type="button" class="btn small ghost" data-action="mail-list">一覧${icon("chevRight")}</button></div>`;
+  if (late.length) html += `<div class="group-label red">まだ届いていません<span class="n">${late.length}件</span></div><div class="rows compact">${late.slice(0, 6).map(r => mailReqRow(r)).join("")}</div>`;
+  if (al.length) html += `<div class="group-label amber">期限に注意<span class="n">${al.length}件</span></div><div class="rows compact">${al.slice(0, 6).map(({ c, ct, info }) => `<div class="row cert-row" data-open-case="${esc(c.id)}" tabindex="0"><div class="row-main"><div class="row-title">${esc(itemText(ct))}</div><div class="row-meta"><span>${esc(c.title || "（無題）")}</span><span>${fmtDate(info.exp, { year: true })}まで</span></div></div><div class="row-side"><span class="badge ${info.cls}">${esc(info.label)}</span></div></div>`).join("")}</div>`;
+  if (rest.length) html += `<div class="group-label">戻り待ち<span class="n">${rest.length}件</span></div><div class="rows compact">${rest.slice(0, 4).map(r => mailReqRow(r)).join("")}</div>`;
+  return html;
+}
+/* ほかの画面から郵送ラベルを開く */
+function openMailLabel({ caseId = "", code = "", items = [], tab = "make" } = {}) {
+  closeAllModals();
+  if (state.drawer) closeDrawer();
+  const V = Views.mailLabel;
+  V.ui = { q: "", code: "", key: "", form: null, caseId, who: "", tab };
+  if (state.view === "mailLabel") { state.mounted = null; }
+  setView("mailLabel");
+  if (code) V.pick(code, items);
+}
+/* まとめて作った委任状などから、役場ごとに印刷リストへ入れる */
+function queueMailJobs(jobs, caseId) {
+  const { groups, failed } = groupMailJobs(jobs);
+  const L = ML();
+  const added = [];
+  groups.forEach(g => {
+    const offs = mlOffices(g.code);
+    const off = offs.find(o => o.key === L.lastOffice[g.code + g.desk]) || offs[0];
+    if (!off) { g.items.forEach(i => failed.push({ ...i, why: `${muniLabel(g.code)}の役場の住所がまだ入っていません` })); return; }
+    const to = mlOfficeAddr(off, g.desk);
+    /* 同じ案件・同じ役場の分がもう印刷リストにあれば、1通にまとめる */
+    const same = L.queue.find(x => x.code === g.code && deskOf(x.items) === g.desk && (x.caseId || "") === (caseId || "") && x.toUse !== false);
+    if (same) {
+      g.items.forEach(i => { if (!arr(same.items).some(y => y.kind === i.kind && y.who === i.who)) (same.items = arr(same.items)).push({ ...i }); });
+      same.to.enclose = encFor(same.items);
+      added.push({ q: same, notes: g.notes }); return;
+    }
+    const q = { id: uidC("ml"), code: g.code, caseId, ret: L.ret.use, retTo: L.ret.place, toUse: true, from: L.useFrom, track: true, items: g.items.map(i => ({ ...i })), to: { zip: to.zip, addr: to.addr, name: to.name, dept: to.dept || "", tel: to.tel || "", enclose: encFor(g.items) }, at: nowISO() };
+    L.queue.push(q);
+    added.push({ q, notes: g.notes });
+  });
+  if (added.length) persist();
+  return { added, failed };
+}
+
 /* ---------- 郵送ラベル（全国の役場あての郵送請求・レターパック用ラベル） ---------- */
 const ML_ENCLOSE = ["証明書交付請求書在中", "住民票請求書在中", "戸籍謄本等請求書在中", "納税証明書請求書在中", "評価証明書請求書在中"];
 const ML_DEPTS = ["戸籍・住民票 郵送請求担当", "市民課", "住民課", "戸籍住民課", "税務課", "資産税課"];
@@ -8202,6 +8675,11 @@ function mlData() {
     byCode[c] = m;
     return m;
   });
+  /* 役場ではない請求先（全国で1か所だけのもの） */
+  raw.o = raw.o || {};
+  const koken = { c: "KOKEN", p: "東京都", n: "東京法務局 後見登録課", k: "とうきょうほうむきょくこうけんとうろくか", par: "", sp: true };
+  munis.push(koken); byCode.KOKEN = koken;
+  raw.o.KOKEN = [["東京法務局 民事行政部", "102-8226", "東京都千代田区九段南1-1-15　九段第2合同庁舎", "s", "後見登録課", "03-5213-1360"]];
   munis.forEach(m => {
     m.key = mlNorm(m.p + m.n) + "|" + mlNorm(m.n) + "|" + mlNorm(m.k);
   });
@@ -8223,7 +8701,7 @@ function normMailLabel(x) {
     if (Array.isArray(v)) custom[k] = v.filter(o => o && typeof o === "object").map(o => ({ id: str(o.id) || uidC("mo"), ...addr(o) }));
   });
   const queue = (Array.isArray(s.queue) ? s.queue : []).filter(q => q && typeof q === "object" && q.to).map(q => ({
-    id: str(q.id) || uidC("ml"), code: str(q.code), caseId: str(q.caseId), ret: q.ret !== false, toUse: q.toUse !== false, from: q.from === true,
+    id: str(q.id) || uidC("ml"), code: str(q.code), caseId: str(q.caseId), ret: q.ret !== false, toUse: q.toUse !== false, from: q.from === true, retTo: q.retTo === "home" ? "home" : "office", track: q.track !== false, items: (Array.isArray(q.items) ? q.items : []).map(normalizeReqItem),
     to: { ...addr(q.to), enclose: str(q.to.enclose) }, at: str(q.at)
   }));
   const r = obj(s.ret);
@@ -8232,14 +8710,25 @@ function normMailLabel(x) {
     recent: (Array.isArray(s.recent) ? s.recent : []).map(str).filter(Boolean).slice(0, 10),
     lastOffice: Object.fromEntries(Object.entries(obj(s.lastOffice)).map(([k, v]) => [k, str(v)])),
     enclose: str(s.enclose || ML_ENCLOSE[0]),
-    useTo: s.useTo !== false, useFrom: s.useFrom === true,
-    ret: { use: r.use !== false, zip: str(r.zip), addr: str(r.addr), name: str(r.name), person: str(r.person), tel: str(r.tel), honor: str(r.honor || "行") }
+    useTo: s.useTo !== false, useFrom: s.useFrom === true, track: s.track !== false,
+    waitDays: clamp(toIntOrNull(s.waitDays) || 14, 1, 90),
+    ret: { use: r.use !== false, zip: str(r.zip), addr: str(r.addr), name: str(r.name), person: str(r.person), tel: str(r.tel), honor: str(r.honor || "行"),
+      place: r.place === "home" ? "home" : "office",
+      home: { zip: str(obj(r.home).zip), addr: str(obj(r.home).addr), name: str(obj(r.home).name), person: str(obj(r.home).person), tel: str(obj(r.home).tel), honor: str(obj(r.home).honor || "行") } }
   };
 }
 const ML = () => { const s = S(); if (!s.mailLabel) s.mailLabel = normMailLabel({}); return s.mailLabel; };
-function mlReturnInfo() {
+/* 返信用（place：office＝事務所 / home＝自宅）と送り主の内容。自宅は、委任状の受任者欄に「自宅」の行があればそこから補う */
+const mlOfficeAddr = (off, desk = "") => ({ ...off.base, ...(ML().saved[off.key] || {}), ...(desk ? { dept: ML_TAX_DEPT, ...(ML().saved[off.key + desk] || {}) } : {}) });
+function mlReturnInfo(place = "office") {
   const o = S().office || {};
   const r = ML().ret;
+  if (place === "home") {
+    const h = r.home;
+    const line = arr((S().poa || {}).agentLines).find(l => /自宅|住民票/.test(l.label || "") && String(l.value || "").trim());
+    const sp = splitZip(String((line || {}).value || ""));
+    return { zip: h.zip || sp.zip || "", addr: h.addr || sp.address || "", name: h.name || "", person: h.person || o.person || "", tel: h.tel || o.phone || "", honor: h.honor || "行" };
+  }
   return {
     zip: r.zip || o.postal || "",
     addr: r.addr || o.address || "",
@@ -8272,6 +8761,7 @@ function mlOffices(code) {
   };
   (ML().custom[code] || []).forEach(c => out.push({ key: "c|" + c.id, base: { ...c }, tag: "登録済み", kind: "c", customId: c.id }));
   const own = d.offices[code] || [];
+  own.filter(o => o[3] === "s").forEach(o => out.push({ key: code + "|" + o[0], base: { zip: o[1], addr: o[2], name: o[0].replace(/\s+/g, "　"), dept: o[4], tel: o[5] }, tag: "法務局", kind: "s" }));
   const par = m.par ? (d.offices[m.par] || []) : [];
   par.filter(o => o[3] === "m").forEach(o => push(o, "郵送センター", m.par));
   own.filter(o => o[3] === "m").forEach(o => push(o, "郵送センター", code));
@@ -8302,6 +8792,7 @@ function mlSearch(q) {
 /* ラベル1枚分のHTML（mm指定・印刷とプレビュー共通） */
 function mlLabelHTML(a, { ret = false, from = false } = {}) {
   const zip = String(a.zip || "").replace(/^〒/, "").trim();
+  if (ret && !a.name) a = { ...a, name: a.person, person: "" };   // 自宅あてなど、事務所名がないときは氏名を大きく出す
   const name = String(a.name || "");
   const dept = String(a.dept || "");
   const nameCls = name.length > 22 ? " xs" : name.length > 16 ? " sm" : "";
@@ -8335,7 +8826,7 @@ function mlKinds(q) {
 function mlPagesHTML(items) {
   const cells = [];
   items.forEach(q => {
-    mlKinds(q).forEach(k => cells.push(k === "to" ? mlLabelHTML(q.to) : mlLabelHTML(mlReturnInfo(), { [k]: true })));
+    mlKinds(q).forEach(k => cells.push(k === "to" ? mlLabelHTML(q.to) : mlLabelHTML(mlReturnInfo(k === "ret" ? q.retTo : "office"), { [k]: true })));
   });
   const pages = [];
   for (let i = 0; i < cells.length; i += 8) {
@@ -8364,27 +8855,47 @@ async function mlPrint(items, { title = "郵送ラベル" } = {}) {
 }
 function mlLogToCases(items) {
   const byCase = {};
-  items.forEach(q => { if (q.caseId) (byCase[q.caseId] = byCase[q.caseId] || []).push(q.to.name); });
+  items.forEach(q => { if (q.caseId) (byCase[q.caseId] = byCase[q.caseId] || []).push(`${q.to.name}宛${arr(q.items).length ? `（${itemsText(q.items)}）` : ""}`); });
   const ids = Object.keys(byCase).filter(id => caseById(id));
   if (!ids.length) return;
   ids.forEach(id => {
     const c = state.data.cases.find(x => x.id === id);
-    const line = `[${stampNow()}] 郵送請求のラベルを印刷：${byCase[id].join("、")}宛`;
+    const line = `[${stampNow()}] 郵送請求のラベルを印刷：${byCase[id].join("、")}`;
     const cur = c.memoSections.process.replace(/\s+$/, "");
     c.memoSections.process = cur ? `${cur}\n${line}` : line;
     c.memo = composeMemo(c.memoSections);
     c.updatedAt = nowISO();
   });
   persist();
-  toast(ids.length === 1 ? `案件「${caseById(ids[0]).title}」の経過に記録しました` : `${ids.length}件の案件の経過に記録しました`);
+}
+/* 印刷のあと：本当に印刷できたかを聞いてから、戻り待ちと案件の経過に記録する */
+async function mlAfterPrint(items, { fromQueue = false } = {}) {
+  const to = items.filter(q => q.toUse !== false);
+  const track = to.filter(q => q.track !== false);
+  const done = [track.length ? `${track.length}件を「戻り待ち」に入れます` : "", to.some(q => q.caseId) ? "案件の経過に記録します" : "", fromQueue ? "印刷リストを空にします" : ""].filter(Boolean);
+  if (!done.length) return;
+  const ok = await askConfirm({ title: "ラベルは印刷できましたか？", message: `「印刷できた」を押すと、\n・${done.join("\n・")}`, ok: "印刷できた", cancel: "まだ（記録しない）" });
+  if (!ok) return;
+  const n = addMailReqsFrom(items).length;
+  mlLogToCases(items);
+  if (fromQueue) { const ids = new Set(items.map(q => q.id)); ML().queue = ML().queue.filter(q => !ids.has(q.id)); persist(); }
+  renderAll();
+  toast(n ? `戻り待ちに${n}件入れました。${ML().waitDays}日たっても「届いた」にしていないものは、ホームでお知らせします` : "記録しました");
 }
 
 Views.mailLabel = {
   mount(el) {
-    const ui = this.ui || (this.ui = { q: "", code: "", key: "", form: null, caseId: "" });
-    el.innerHTML = `<div class="ml-wrap" id="mlWrap">
+    const ui = this.ui || (this.ui = { q: "", code: "", key: "", form: null, caseId: "", who: "", tab: "make" });
+    el.innerHTML = `<div class="ml-tabbar"><div class="seg" role="tablist">
+        <button type="button" role="tab" data-ml-tab="make">${icon("parcel")}ラベルを作る</button>
+        <button type="button" role="tab" data-ml-tab="wait">${icon("clock")}戻り待ち<span id="mlWaitN"></span></button></div></div>
+    <div id="mlWait" hidden></div>
+    <div class="ml-wrap" id="mlWrap">
       <div class="ml-main">
         <section class="card pad">
+          <div class="field" style="margin-bottom:14px"><label class="label" for="mlCase">案件（選ぶと、委任状や顧客の本籍・住所から役場の候補が出ます）</label>
+            <select class="select" id="mlCase">${openCaseOptions(ui.caseId)}</select>
+            <div id="mlSuggest"></div></div>
           <div class="sec-head"><h2 class="sec-title">${icon("search")}請求先の市区町村</h2></div>
           <input class="input" id="mlQ" type="search" placeholder="市区町村名で検索（例：安芸区、府中町、ふちゅう）" autocomplete="off" value="${esc(ui.q)}">
           <div class="ml-results" id="mlResults"></div>
@@ -8402,6 +8913,9 @@ Views.mailLabel = {
         <section class="card pad" id="mlRet"></section>
       </div>
     </div>`;
+    $(".ml-tabbar", el).addEventListener("click", e => { const b = e.target.closest("[data-ml-tab]"); if (b) { this.ui.tab = b.dataset.mlTab; this.renderTabs(); } });
+    $("#mlWait", el).addEventListener("click", e => { const b = e.target.closest("[data-ml-filter]"); if (b) { this.ui.filter = b.dataset.mlFilter; this.renderWait(); } });
+    $("#mlWait", el).addEventListener("change", e => { if (e.target.id === "mlWaitDays") { ML().waitDays = clamp(toIntOrNull(e.target.value) || 14, 1, 90); e.target.value = ML().waitDays; persist(); toast(`これから印刷する分は、${ML().waitDays}日後に確認日を入れます`); } });
     const wrap = $("#mlWrap", el);
     wrap.addEventListener("input", e => this.onInput(e));
     wrap.addEventListener("change", e => this.onChange(e));
@@ -8414,10 +8928,59 @@ Views.mailLabel = {
     });
     this.renderResults();
     this.renderRecent();
+    this.renderSuggest();
     if (ui.code) this.renderOffice();
+  },
+  renderTabs() {
+    const wait = this.ui.tab === "wait";
+    $$("[data-ml-tab]").forEach(b => { const on = b.dataset.mlTab === (wait ? "wait" : "make"); b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
+    $("#mlWrap").hidden = wait; $("#mlWait").hidden = !wait;
+    const n = waitingReqs().length;
+    $("#mlWaitN").innerHTML = n ? ` ${n}件` : "";
+    if (wait) this.renderWait();
+  },
+  renderWait() {
+    const box = $("#mlWait");
+    if (!box) return;
+    const f = this.ui.filter || "waiting";
+    const all = state.data.mailReqs;
+    const list = f === "waiting" ? waitingReqs() : all.filter(r => (f === "done" ? r.status !== "waiting" : true)).sort((a, b) => String(b.doneDate || b.sentDate).localeCompare(String(a.doneDate || a.sentDate)));
+    box.innerHTML = `<section class="card pad">
+      <div class="sec-head"><h2 class="sec-title">${icon("mail")}郵送請求の記録</h2><button type="button" class="btn small" data-action="mail-new">${icon("plus")}手で追加</button></div>
+      <div class="chips" style="margin-bottom:10px">${[["waiting", `戻り待ち ${waitingReqs().length}`], ["done", "届いた・取りやめ"], ["all", "すべて"]].map(([k, l]) => `<button type="button" class="chip${f === k ? " active" : ""}" data-ml-filter="${k}">${l}</button>`).join("")}</div>
+      ${list.length ? `<div class="rows">${list.slice(0, 200).map(r => mailReqRow(r)).join("")}</div>` : `<div class="empty small-empty">${f === "waiting" ? "戻りを待っている郵送請求はありません。ラベルを印刷すると、ここに自動で入ります。" : "まだ記録はありません。"}</div>`}
+      <div class="ml-waitset"><label>発送から <input class="input" type="number" min="1" max="90" id="mlWaitDays" value="${ML().waitDays}"> 日たっても届かないときに知らせる</label></div>
+    </section>`;
+  },
+  /* 案件の委任状・顧客から、請求先の候補を出す */
+  suggestions() {
+    const c = caseById(this.ui.caseId);
+    if (!c) return null;
+    const sent = new Set(mailReqsOfCase(c.id).flatMap(r => r.items.map(i => `${i.kind}|${i.who}`)));
+    const jobs = poasOfCase(c.id).flatMap(r => mailJobsOfPoa(r.doc));
+    const queued = new Set(ML().queue.filter(q => q.caseId === c.id).flatMap(q => arr(q.items).map(i => `${i.kind}|${i.who}`)));
+    const key = j => `${j.kind}|${j.who}`;
+    const left = jobs.filter(j => !sent.has(key(j)) && !queued.has(key(j)));
+    const { groups, failed } = groupMailJobs(left);
+    const cl = clientById(c.clientId);
+    const base = [];
+    if (cl) [["address", cl.type === "法人" ? "所在地" : "住所"], ["honseki", "本籍"]].forEach(([k, l]) => { const r = mlFindMuni(cl[k]); if (r.muni && !groups.some(g => g.code === r.muni.c)) base.push({ code: r.muni.c, items: [], label: `${cl.name}の${l}` }); });
+    return { groups: [...groups, ...base], failed, sentN: jobs.filter(j => sent.has(key(j))).length, queuedN: jobs.filter(j => !sent.has(key(j)) && queued.has(key(j))).length };
+  },
+  renderSuggest() {
+    const box = $("#mlSuggest");
+    if (!box) return;
+    const sg = this.suggestions();
+    if (!sg) { box.innerHTML = ""; return; }
+    box.innerHTML = `${sg.groups.length ? `<div class="ml-sugs">${sg.groups.map((g, i) => `<button type="button" class="ml-sug${g.code === this.ui.code && (g.desk || "") === deskOf(this.ui.items) ? " active" : ""}" data-ml-sug="${i}"><b>${esc(muniLabel(g.code))}</b><span>${esc(itemsText(g.items) || g.label || "")}</span>${arr(g.notes).map(n => `<span class="warn">${esc(n)}</span>`).join("")}</button>`).join("")}</div>` : ""}
+      ${sg.failed.map(f => `<p class="hint warn">${esc(certLabelOf(f))}（${esc(f.who)}）：${esc(f.why)}</p>`).join("")}
+      ${sg.queuedN || sg.sentN ? `<p class="hint">委任状のうち、${[sg.queuedN ? `印刷リストに入っている${sg.queuedN}件` : "", sg.sentN ? `発送済みの${sg.sentN}件` : ""].filter(Boolean).join("と")}は、候補から外しています。</p>` : ""}
+      ${!sg.groups.length && !sg.failed.length && !sg.sentN && !sg.queuedN ? `<p class="hint">この案件には、請求先が分かる委任状や顧客の住所がまだありません。下から市区町村を探してください。</p>` : ""}`;
   },
   update(el) {
     if (!$("#mlWrap", el)) return;
+    this.renderTabs();
+    this.renderSuggest();
     this.renderQueue();
     this.renderRet();
     this.renderPreview();
@@ -8444,26 +9007,29 @@ Views.mailLabel = {
     const rec = ML().recent.map(c => d.byCode[c]).filter(Boolean);
     box.innerHTML = rec.length ? `<div class="ml-recent-row"><span class="hint">最近：</span><div class="chips">${rec.map(m => `<button type="button" class="chip${m.c === this.ui.code ? " active" : ""}" data-ml-muni="${esc(m.c)}">${esc(m.n)}</button>`).join("")}</div></div>` : "";
   },
-  pick(code) {
+  pick(code, items = []) {
     const m = mlData().byCode[code];
     if (!m) return;
     this.ui.code = code;
+    this.ui.editId = "";
+    this.ui.items = items.map(normalizeReqItem);
+    if (items.length) { this.ui.who = items[items.length - 1].who || ""; ML().enclose = encFor(items); if (this.ui.form) this.ui.form.enclose = ML().enclose; }
     const L = ML();
     L.recent = [code, ...L.recent.filter(c => c !== code)].slice(0, 10);
     persist();
     const offs = mlOffices(code);
-    const last = L.lastOffice[code];
+    const last = L.lastOffice[code + deskOf(this.ui.items)];
     const sel = offs.find(o => o.key === last) || offs[0];
     this.ui.key = sel ? sel.key : "new";
     this.loadForm(sel);
     this.renderResults();
     this.renderRecent();
+    this.renderSuggest();
     this.renderOffice();
   },
   loadForm(off) {
     const m = mlData().byCode[this.ui.code];
-    const saved = off ? ML().saved[off.key] : null;
-    const b = off ? { ...off.base, ...(saved || {}) } : { zip: "", addr: m ? m.p : "", name: m ? (/[町村]$/.test(m.n) ? m.n + "役場" : m.n + "役所") : "", dept: ML_DEFAULT_DEPT, tel: "" };
+    const b = off ? mlOfficeAddr(off, deskOf(this.ui.items)) : { zip: "", addr: m ? m.p : "", name: m ? (/[町村]$/.test(m.n) ? m.n + "役場" : m.n + "役所") : "", dept: deskOf(this.ui.items) ? ML_TAX_DEPT : ML_DEFAULT_DEPT, tel: "" };
     this.ui.form = { ...b, enclose: (this.ui.form && this.ui.form.enclose) || ML().enclose, remember: true };
   },
   renderOffice() {
@@ -8472,11 +9038,11 @@ Views.mailLabel = {
     const m = mlData().byCode[this.ui.code];
     if (!m) { card.hidden = true; fcard.hidden = true; return; }
     const offs = mlOffices(m.c);
-    const q = encodeURIComponent(`${m.p}${m.n} 住民票 戸籍 郵送請求 宛先`);
+    const q = encodeURIComponent(m.sp ? `${m.n} 登記されていないことの証明書 郵送` : `${m.p}${m.n} ${deskOf(this.ui.items) ? "納税証明書" : "住民票 戸籍"} 郵送請求 宛先`);
     const isWard = Boolean(m.par);
     card.hidden = false;
     card.innerHTML = `
-      <div class="sec-head"><h2 class="sec-title">${icon("building")}${esc(m.p)} ${esc(m.n)} の窓口</h2>
+      <div class="sec-head"><h2 class="sec-title">${icon("building")}${esc(m.sp ? m.n : `${m.p} ${m.n}`)} の窓口</h2>
         <a class="btn small ghost" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${icon("external")}<span class="txt">公式サイトで確認</span></a></div>
       ${offs.length ? `<div class="ml-offs">${offs.map(o => {
         const s = ML().saved[o.key];
@@ -8490,7 +9056,7 @@ Views.mailLabel = {
       }).join("")}
         <label class="ml-off${this.ui.key === "new" ? " active" : ""}"><input type="radio" name="mlOff" value="new"${this.ui.key === "new" ? " checked" : ""}><span class="ml-off-main"><span class="ml-off-name">ほかの窓口を入力する</span><span class="ml-off-addr">支所・出張所や、公式サイトで案内している宛先</span></span></label>
       </div>` : `<div class="ml-nodata">${icon("alert")}<div>この市区町村は、日本郵便のデータに役場の住所が入っていません。公式サイトで郵送請求の宛先を確認して、下に入力してください。<b>一度入れれば、次からは自動で出ます。</b></div></div>`}
-      <p class="hint ml-note">${isWard ? "政令市は、郵送請求を「郵送センター」にまとめている市と、区役所で受け付ける市があります。" : ""}戸籍と住民票で送り先が違う市区町村もあります。迷ったら「公式サイトで確認」から確かめてください。</p>`;
+      <p class="hint ml-note">${isWard ? "政令市は、郵送請求を「郵送センター」にまとめている市と、区役所で受け付ける市があります。" : ""}${m.sp ? "登記されていないことの証明書を郵送で請求できるのは、全国でここだけです。" : deskOf(this.ui.items) ? "納税証明書は税の担当課あてです。役場と住所が違う市区町村もあるので、「公式サイトで確認」から確かめてください。" : "戸籍と住民票で送り先が違う市区町村もあります。迷ったら「公式サイトで確認」から確かめてください。"}</p>`;
     this.renderForm();
   },
   renderForm() {
@@ -8498,11 +9064,16 @@ Views.mailLabel = {
     const f = this.ui.form;
     if (!fcard || !f) return;
     fcard.hidden = false;
-    const open = state.data.cases.filter(c => !c.archived && !c.completed)
-      .sort((x, y) => String(y.updatedAt).localeCompare(String(x.updatedAt))).slice(0, 80);
     const isNew = this.ui.key === "new";
+    const its = this.ui.items || (this.ui.items = []);
+    const people = uniq([...poasOfCase(this.ui.caseId).flatMap(r => arr(r.doc.persons).map(p => (p.kind === "corp" ? p.corp : p.name))), (clientById((caseById(this.ui.caseId) || {}).clientId) || {}).name].filter(x => String(x || "").trim()));
+    const R = ML().ret, home = mlReturnInfo("home");
     fcard.innerHTML = `
       <div class="sec-head"><h2 class="sec-title">${icon("edit")}ラベルの内容</h2></div>
+      <div class="field ml-items"><span class="label">請求するもの（戻り待ちの管理に使います。ラベルには出ません）</span>
+        ${its.length ? `<div class="ml-itemlist">${its.map((i, n) => `<span class="ml-itemchip">${esc(itemText(i))}<button type="button" data-ml-itemdel="${n}" aria-label="外す" title="外す">${icon("x")}</button></span>`).join("")}</div>` : ""}
+        <div class="ml-itemadd"><input class="input" id="mlWho" list="mlWhoList" placeholder="だれの分（例：山田太郎）" autocomplete="off" value="${esc(this.ui.who || "")}">${datalistHTML("mlWhoList", people)}
+        <div class="quick">${CERT_KINDS.filter(k => !["tokijiko", "inkan"].includes(k.key)).map(k => `<button type="button" data-ml-additem="${k.key}">＋${esc(k.short)}</button>`).join("")}<button type="button" data-ml-additem="">＋その他</button></div></div></div>
       <div class="form-grid">
         <div class="field"><label class="label" for="mlZip">郵便番号</label><input class="input" id="mlZip" data-ml-f="zip" inputmode="numeric" placeholder="730-8586" value="${esc(f.zip)}"></div>
         <div class="field"><label class="label" for="mlTel">電話番号</label><input class="input" id="mlTel" data-ml-f="tel" inputmode="tel" placeholder="082-000-0000" value="${esc(f.tel)}"></div>
@@ -8512,22 +9083,25 @@ Views.mailLabel = {
           <div class="quick">${ML_DEPTS.map(x => `<button type="button" data-ml-set="dept" data-v="${esc(x)}">${esc(x)}</button>`).join("")}<button type="button" data-ml-set="dept" data-v="">なし</button></div></div>
         <div class="field full"><label class="label" for="mlEnc">在中の表示</label><input class="input" id="mlEnc" data-ml-f="enclose" value="${esc(f.enclose)}">
           <div class="quick">${ML_ENCLOSE.map(x => `<button type="button" data-ml-set="enclose" data-v="${esc(x)}">${esc(x.replace(/請求書在中$/, ""))}</button>`).join("")}<button type="button" data-ml-set="enclose" data-v="">なし</button></div></div>
-        <div class="field full"><label class="label" for="mlCase">案件（印刷したら経過に記録）</label>
-          <select class="select" id="mlCase"><option value="">（案件にひも付けない）</option>${open.map(c => `<option value="${esc(c.id)}"${c.id === this.ui.caseId ? " selected" : ""}>${esc(c.title || "（無題）")}${caseClientName(c) ? `（${esc(caseClientName(c))}）` : ""}</option>`).join("")}</select></div>
       </div>
       <div class="ml-checks">
         <span class="ml-check-head">印刷するラベル</span>
         <label class="ml-check"><input type="checkbox" id="mlToUse"${ML().useTo ? " checked" : ""}> 宛先（役場あて）</label>
         <label class="ml-check"><input type="checkbox" id="mlFromUse"${ML().useFrom ? " checked" : ""}> 送り主（ご依頼主欄・事務所）</label>
-        <label class="ml-check"><input type="checkbox" id="mlRetUse"${ML().ret.use ? " checked" : ""}> 返信用（事務所あて）</label>
+        <label class="ml-check"><input type="checkbox" id="mlRetUse"${ML().ret.use ? " checked" : ""}> 返信用</label>
       </div>
+      ${R.use ? `<div class="ml-retto"><span class="ml-check-head">返信用の送り先</span>
+        <label class="ml-check"><input type="radio" name="mlRetTo" value="office"${R.place !== "home" ? " checked" : ""}> 事務所</label>
+        <label class="ml-check"><input type="radio" name="mlRetTo" value="home"${R.place === "home" ? " checked" : ""}> 自宅</label>
+        ${R.place === "home" && (!home.addr || !home.zip) ? `<p class="hint warn">自宅の${[home.zip ? "" : "郵便番号", home.addr ? "" : "住所"].filter(Boolean).join("と")}が未入力です。<button type="button" class="linkish" data-ml-openret>自宅の宛名を入力</button></p>` : ""}</div>` : ""}
       <div class="ml-checks">
+        <label class="ml-check"><input type="checkbox" id="mlTrack"${ML().track ? " checked" : ""}> 印刷したら「戻り待ち」に入れる</label>
         <label class="ml-check"><input type="checkbox" id="mlRemember"${f.remember ? " checked" : ""}> ${isNew ? "この窓口を登録して次から出す" : "直した内容をこの窓口に記憶する"}</label>
       </div>
       ${f.tel ? "" : `<p class="hint warn">レターパックの宛名欄には電話番号の欄があります。分かれば入れてください。</p>`}
       <div class="ml-actions">
         <button type="button" class="btn" data-ml-act="print-now">${icon("print")}すぐ印刷</button>
-        <button type="button" class="btn primary" data-ml-act="add">${icon("plus")}印刷リストに追加</button>
+        <button type="button" class="btn primary" data-ml-act="add">${this.ui.editId && ML().queue.some(q => q.id === this.ui.editId) ? `${icon("check")}リストの内容を直す` : `${icon("plus")}印刷リストに追加`}</button>
       </div>`;
     this.renderPreview();
   },
@@ -8538,7 +9112,7 @@ Views.mailLabel = {
     const L = ML();
     const kinds = mlKinds({ toUse: L.useTo, from: L.useFrom, ret: L.ret.use });
     box.innerHTML = f
-      ? (kinds.length ? kinds.map(k => `<div class="ml-paper">${k === "to" ? mlLabelHTML(f) : mlLabelHTML(mlReturnInfo(), { [k]: true })}</div>`).join("") : `<div class="empty small-empty">印刷するラベルが選ばれていません。</div>`)
+      ? (kinds.length ? kinds.map(k => `<div class="ml-paper">${k === "to" ? mlLabelHTML(f) : mlLabelHTML(mlReturnInfo(k === "ret" ? L.ret.place : "office"), { [k]: true })}</div>`).join("") : `<div class="empty small-empty">印刷するラベルが選ばれていません。</div>`)
       : `<div class="empty small-empty">市区町村を選ぶと、ここにラベルが出ます。</div>`;
   },
   renderQueue() {
@@ -8546,14 +9120,17 @@ Views.mailLabel = {
     if (!box) return;
     const qs = ML().queue;
     const sheets = Math.ceil(qs.reduce((n, q) => n + mlKinds(q).length, 0) / 8);
-    const kindLabel = q => mlKinds(q).map(k => ({ to: "宛先", from: "送り主", ret: "返信用" })[k]).join("・");
+    const kindLabel = q => mlKinds(q).map(k => ({ to: "宛先", from: "送り主", ret: q.retTo === "home" ? "返信用（自宅）" : "返信用" })[k]).join("・");
     box.innerHTML = `
       <div class="sec-head"><h2 class="sec-title">${icon("list")}印刷リスト <span class="count">${qs.length}件</span></h2>${qs.length ? `<span class="hint">A4 ${sheets}枚</span>` : ""}</div>
-      ${qs.length ? `<div class="rows ml-qrows">${qs.map(q => `<div class="row ml-qrow">
+      ${qs.length ? `<div class="rows ml-qrows">${qs.map(q => `<div class="row ml-qrow${this.ui.editId === q.id ? " editing" : ""}">
           <div class="row-main"><div class="row-title">${q.toUse === false ? "事務所のラベルだけ" : `${esc(q.to.name)}${q.to.dept ? `　<span class="muted">${esc(q.to.dept)}</span>` : ""}`}</div>
-          <div class="row-meta">${q.toUse === false ? `${esc(mlReturnInfo().name)}　${esc(mlReturnInfo().addr)}` : `〒${esc(q.to.zip)}　${esc(q.to.addr)}`}　［${esc(kindLabel(q))}］${q.caseId && caseById(q.caseId) ? `　｜案件：${esc(caseById(q.caseId).title)}` : ""}</div></div>
+          <div class="row-meta">${q.toUse === false ? `${esc(mlReturnInfo().name)}　${esc(mlReturnInfo().addr)}` : `〒${esc(q.to.zip)}　${esc(q.to.addr)}`}　［${esc(kindLabel(q))}］${arr(q.items).length ? `<br>${esc(itemsText(q.items))}` : ""}${q.caseId && caseById(q.caseId) ? `　｜案件：${esc(caseById(q.caseId).title)}` : ""}</div></div>
+          <button type="button" class="icon-btn" data-ml-qedit="${esc(q.id)}" title="内容を直す" aria-label="内容を直す">${icon("edit")}</button>
           <button type="button" class="icon-btn" data-ml-qdel="${esc(q.id)}" title="リストから外す" aria-label="リストから外す">${icon("x")}</button>
         </div>`).join("")}</div>
+        ${qs.some(q => q.ret) ? `<div class="ml-qret"><span>返信用の送り先（リスト全部）</span>${[["office", "事務所"], ["home", "自宅"]].map(([k, l]) => `<button type="button" class="chip${qs.filter(q => q.ret).every(q => (q.retTo === "home" ? "home" : "office") === k) ? " active" : ""}" data-ml-qret="${k}">${l}</button>`).join("")}</div>` : ""}
+        ${qs.some(q => q.ret && q.retTo === "home") && !mlReturnInfo("home").addr ? `<p class="hint warn">自宅の住所が未入力です。<button type="button" class="linkish" data-ml-openret>自宅の宛名を入力</button></p>` : ""}
         <div class="ml-actions">
           <button type="button" class="btn ghost danger" data-ml-act="clear">リストを空にする</button>
           <button type="button" class="btn primary" data-ml-act="print-queue">${icon("print")}まとめて印刷</button>
@@ -8564,12 +9141,14 @@ Views.mailLabel = {
   renderRet() {
     const box = $("#mlRet");
     if (!box) return;
-    const r = mlReturnInfo();
+    if (box.contains(document.activeElement) && document.activeElement.matches("input")) return;   // 入力中は描き直さない
+    const r = mlReturnInfo(), h = mlReturnInfo("home");
     const R = ML().ret;
     box.innerHTML = `
       <details class="ml-ret"${this.ui.retOpen ? " open" : ""}>
-        <summary class="sec-title">${icon("user")}返信用ラベル（事務所あて）の内容</summary>
-        <p class="hint">空欄の項目は「設定・データ」の事務所情報を使います。</p>
+        <summary class="sec-title">${icon("user")}返信用・送り主の宛名（事務所／自宅）</summary>
+        <div class="field-label" style="margin-top:4px">事務所</div>
+        <p class="hint">空欄の項目は「設定・データ」の事務所情報を使います。送り主のラベルもこの内容です。</p>
         <div class="form-grid">
           <div class="field"><label class="label">郵便番号</label><input class="input" data-ml-r="zip" placeholder="${esc(r.zip)}" value="${esc(R.zip)}"></div>
           <div class="field"><label class="label">電話番号</label><input class="input" data-ml-r="tel" placeholder="${esc(r.tel)}" value="${esc(R.tel)}"></div>
@@ -8578,6 +9157,15 @@ Views.mailLabel = {
           <div class="field"><label class="label">氏名</label><input class="input" data-ml-r="person" placeholder="${esc(r.person)}" value="${esc(R.person)}"></div>
           <div class="field"><label class="label">敬称</label><select class="select" data-ml-r="honor">${["行", "宛", "様"].map(x => `<option${R.honor === x ? " selected" : ""}>${x}</option>`).join("")}</select></div>
         </div>
+        <div class="field-label" style="margin-top:16px">自宅</div>
+        <p class="hint">この内容はこのブラウザの中だけに保存されます。空欄の住所は、委任状の設定の受任者欄に「自宅」の行があればそこから使います。</p>
+        <div class="form-grid">
+          <div class="field"><label class="label">郵便番号</label><input class="input" data-ml-h="zip" placeholder="${esc(h.zip || "730-0000")}" value="${esc(R.home.zip)}"></div>
+          <div class="field"><label class="label">電話番号</label><input class="input" data-ml-h="tel" placeholder="${esc(h.tel)}" value="${esc(R.home.tel)}"></div>
+          <div class="field full"><label class="label">住所</label><input class="input" data-ml-h="addr" placeholder="${esc(h.addr || "自宅の住所")}" value="${esc(R.home.addr)}"></div>
+          <div class="field"><label class="label">氏名</label><input class="input" data-ml-h="person" placeholder="${esc(h.person)}" value="${esc(R.home.person)}"></div>
+          <div class="field"><label class="label">敬称</label><select class="select" data-ml-h="honor">${["行", "宛", "様"].map(x => `<option${R.home.honor === x ? " selected" : ""}>${x}</option>`).join("")}</select></div>
+        </div>
       </details>`;
   },
   readForm() {
@@ -8585,6 +9173,8 @@ Views.mailLabel = {
     $$("[data-ml-f]", this.wrap()).forEach(i => { f[i.dataset.mlF] = i.value; });
     const rem = $("#mlRemember");
     f.remember = rem ? rem.checked : true;
+    const who = $("#mlWho");
+    if (who) this.ui.who = who.value.trim();
     return f;
   },
   onInput(e) {
@@ -8592,6 +9182,8 @@ Views.mailLabel = {
     if (t.id === "mlQ") { this.ui.q = t.value; this.renderResults(); return; }
     if (t.dataset.mlF && this.ui.form) { this.ui.form[t.dataset.mlF] = t.value; this.renderPreview(); return; }
     if (t.dataset.mlR) { ML().ret[t.dataset.mlR] = t.value.trim(); this.saveSoon(); this.renderPreview(); }
+    if (t.dataset.mlH) { ML().ret.home[t.dataset.mlH] = t.value.trim(); this.saveSoon(); this.renderPreview(); }
+    if (t.id === "mlWho") this.ui.who = t.value.trim();
   },
   saveSoon: debounce(() => persist(), 600),
   onChange(e) {
@@ -8605,8 +9197,11 @@ Views.mailLabel = {
       this.renderOffice();
       return;
     }
-    if (t.id === "mlCase") { this.ui.caseId = t.value; return; }
-    if (t.id === "mlRetUse") { ML().ret.use = t.checked; persist(); this.renderPreview(); return; }
+    if (t.id === "mlCase") { this.ui.caseId = t.value; this.renderSuggest(); if (this.ui.form) { this.readForm(); this.renderForm(); } return; }
+    if (t.id === "mlRetUse") { ML().ret.use = t.checked; persist(); this.readForm(); this.renderForm(); return; }
+    if (t.name === "mlRetTo") { ML().ret.place = t.value; persist(); this.readForm(); this.renderForm(); return; }
+    if (t.id === "mlTrack") { ML().track = t.checked; persist(); return; }
+    if (t.dataset.mlH) { ML().ret.home[t.dataset.mlH] = t.value.trim(); persist(); if (this.ui.form) { this.readForm(); this.renderForm(); } return; }
     if (t.id === "mlToUse") { ML().useTo = t.checked; persist(); this.renderPreview(); return; }
     if (t.id === "mlFromUse") { ML().useFrom = t.checked; persist(); this.renderPreview(); return; }
     if (t.id === "mlRemember" && this.ui.form) { this.ui.form.remember = t.checked; return; }
@@ -8615,6 +9210,13 @@ Views.mailLabel = {
   onClick(e) {
     const muni = e.target.closest("[data-ml-muni]");
     if (muni) { this.pick(muni.dataset.mlMuni); return; }
+    const sug = e.target.closest("[data-ml-sug]");
+    if (sug) { const g = this.suggestions().groups[+sug.dataset.mlSug]; if (g) { this.pick(g.code, g.items); $("#mlOfficeCard").scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
+    const addI = e.target.closest("[data-ml-additem]");
+    if (addI && this.ui.form) { this.addItem(addI.dataset.mlAdditem); return; }
+    const delI = e.target.closest("[data-ml-itemdel]");
+    if (delI) { this.readForm(); this.ui.items.splice(+delI.dataset.mlItemdel, 1); this.syncEnclose(); this.renderForm(); return; }
+    if (e.target.closest("[data-ml-openret]")) { this.ui.retOpen = true; const d = $(".ml-ret"); d.open = true; d.scrollIntoView({ block: "center", behavior: "smooth" }); const i = $("[data-ml-h='zip']"); if (i) i.focus({ preventScroll: true }); return; }
     const set = e.target.closest("[data-ml-set]");
     if (set && this.ui.form) {
       this.readForm();
@@ -8635,7 +9237,11 @@ Views.mailLabel = {
       return;
     }
     const qdel = e.target.closest("[data-ml-qdel]");
-    if (qdel) { ML().queue = ML().queue.filter(q => q.id !== qdel.dataset.mlQdel); persist(); this.renderQueue(); return; }
+    if (qdel) { ML().queue = ML().queue.filter(q => q.id !== qdel.dataset.mlQdel); persist(); this.renderQueue(); this.renderSuggest(); return; }
+    const qret = e.target.closest("[data-ml-qret]");
+    if (qret) { const to = qret.dataset.mlQret; ML().queue.forEach(q => { q.retTo = to; }); ML().ret.place = to; persist(); this.renderQueue(); if (this.ui.form) { this.readForm(); this.renderForm(); } return; }
+    const qed = e.target.closest("[data-ml-qedit]");
+    if (qed) { this.editQueue(qed.dataset.mlQedit); return; }
     const sum = e.target.closest(".ml-ret summary");
     if (sum) { this.ui.retOpen = !sum.parentElement.open; return; }
     const act = e.target.closest("[data-ml-act]");
@@ -8648,6 +9254,40 @@ Views.mailLabel = {
       ML().queue = []; persist(); this.renderQueue();
       toast("印刷リストを空にしました", { action: "元に戻す", onAction: () => { ML().queue = before; persist(); this.renderQueue(); } });
     } else if (a === "print-queue") this.printQueue();
+  },
+  /* 印刷リストの1件をもう一度フォームに出して直す */
+  editQueue(id) {
+    const L = ML(), q = L.queue.find(x => x.id === id);
+    if (!q) return;
+    Object.assign(this.ui, { caseId: q.caseId, items: arr(q.items).map(i => ({ ...i })) });
+    $("#mlCase").innerHTML = openCaseOptions(q.caseId);
+    Object.assign(L, { useTo: q.toUse !== false, useFrom: q.from === true, track: q.track !== false });
+    L.ret.use = q.ret; L.ret.place = q.retTo === "home" ? "home" : "office";
+    if (mlData().byCode[q.code]) {
+      this.pick(q.code, q.items);
+      const off = mlOffices(q.code).find(o => o.base.name === q.to.name) || mlOffices(q.code).find(o => o.key === this.ui.key);
+      this.ui.key = off ? off.key : "new";
+    } else this.ui.code = "";
+    this.ui.form = { ...q.to, remember: true };
+    this.ui.editId = id;
+    this.renderOffice(); this.renderQueue();
+    $("#mlFormCard").scrollIntoView({ block: "start", behavior: "smooth" });
+  },
+  /* 請求するものを足す（在中の表示も、選んだものに合わせる） */
+  async addItem(kind) {
+    this.readForm();
+    let label = "";
+    if (!kind) { label = await askPrompt({ title: "請求するもの", label: "証明書の名前", placeholder: "例：改葬許可申請書", ok: "追加" }); if (!label || !String(label).trim()) return; label = String(label).trim(); }
+    const who = this.ui.who || "";
+    if (!this.ui.items.some(i => i.kind === kind && i.who === who && (kind || i.label === label))) this.ui.items.push(normalizeReqItem({ kind, label, who }));
+    this.syncEnclose();
+    this.renderForm();
+  },
+  syncEnclose() {
+    const f = this.ui.form, its = this.ui.items;
+    if (!f || !its.length || !its.every(i => i.kind)) return;
+    const std = uniq([...ML_ENCLOSE, ...CERT_KINDS.map(k => k.enc)]);
+    if (std.includes(f.enclose)) f.enclose = encFor(its);
   },
   /* 入力内容を確定（記憶・登録）してリストに入れる／すぐ印刷する */
   addCurrent(printNow) {
@@ -8663,40 +9303,44 @@ Views.mailLabel = {
     const code = this.ui.code;
     if (f.remember && to.name && to.addr) {
       const rec = { zip: to.zip, addr: to.addr, name: to.name, dept: to.dept, tel: to.tel };
+      const desk = deskOf(this.ui.items);
       if (this.ui.key === "new") {
         const id = uidC("mo");
         (L.custom[code] = L.custom[code] || []).push({ id, ...rec });
         this.ui.key = "c|" + id;
-      } else if (this.ui.key.startsWith("c|")) {
+      } else if (this.ui.key.startsWith("c|") && !desk) {
         const c = (L.custom[code] || []).find(x => "c|" + x.id === this.ui.key);
         if (c) Object.assign(c, rec);
       } else {
         const off = mlOffices(code).find(o => o.key === this.ui.key);
-        const b = off ? off.base : {};
+        const b = off ? { ...off.base, ...(desk ? { dept: ML_TAX_DEPT } : {}) } : {};
         const same = ["zip", "addr", "name", "dept", "tel"].every(k => String(b[k] || "") === rec[k]);
-        if (same) delete L.saved[this.ui.key]; else L.saved[this.ui.key] = rec;
+        if (same) delete L.saved[this.ui.key + desk]; else L.saved[this.ui.key + desk] = rec;
       }
     }
-    if (this.ui.key !== "new") L.lastOffice[code] = this.ui.key;
-    const item = { id: uidC("ml"), code, caseId: this.ui.caseId || "", ret: L.ret.use, toUse: L.useTo, from: L.useFrom, to, at: nowISO() };
+    if (this.ui.key !== "new") L.lastOffice[code + deskOf(this.ui.items)] = this.ui.key;
+    const item = { id: uidC("ml"), code, caseId: this.ui.caseId || "", ret: L.ret.use, retTo: L.ret.place, toUse: L.useTo, from: L.useFrom, track: L.track, items: (this.ui.items || []).map(i => ({ ...i })), to, at: nowISO() };
     if (printNow) {
       persist();
       this.renderOffice();
-      mlPrint([item], { title: `郵送ラベル_${to.name}` }).then(ok => { if (ok) mlLogToCases([item]); });
+      mlPrint([item], { title: `郵送ラベル_${to.name}` }).then(ok => { if (ok) mlAfterPrint([item]); });
       return;
     }
-    L.queue.push(item);
+    const at = this.ui.editId ? L.queue.findIndex(q => q.id === this.ui.editId) : -1;
+    if (at >= 0) L.queue[at] = { ...item, id: this.ui.editId }; else L.queue.push(item);
+    this.ui.editId = "";
     persist();
     this.renderOffice();
     this.renderQueue();
-    toast(`印刷リストに追加しました（${L.queue.length}件）`);
+    this.renderSuggest();
+    toast(at >= 0 ? "印刷リストの内容を直しました" : `印刷リストに追加しました（${L.queue.length}件）`);
   },
   /* Ctrl+P で直接印刷したとき：印刷リスト（空なら入力中の1件）を印刷する */
   preparePrint() {
     let items = ML().queue.slice();
     if (!items.length && this.ui && this.ui.form && this.ui.form.name) {
       const f = this.ui.form;
-      items = [{ to: { zip: f.zip, addr: f.addr, name: f.name, dept: f.dept, tel: f.tel, enclose: f.enclose }, ret: ML().ret.use, toUse: ML().useTo, from: ML().useFrom }];
+      items = [{ to: { zip: f.zip, addr: f.addr, name: f.name, dept: f.dept, tel: f.tel, enclose: f.enclose }, ret: ML().ret.use, retTo: ML().ret.place, toUse: ML().useTo, from: ML().useFrom }];
     }
     $("#printRoot").innerHTML = mlPagesHTML(items);
     setPrintMode("a4");
@@ -8704,14 +9348,7 @@ Views.mailLabel = {
   async printQueue() {
     const items = ML().queue.slice();
     const ok = await mlPrint(items, { title: `郵送ラベル_${items.length}件` });
-    if (!ok) return;
-    mlLogToCases(items);
-    setTimeout(() => {
-      toast("印刷が終わったら、リストを空にできます", { action: "リストを空にする", onAction: () => {
-        const ids = new Set(items.map(q => q.id));
-        ML().queue = ML().queue.filter(q => !ids.has(q.id)); persist(); this.renderQueue();
-      }, timeout: 12000 });
-    }, 700);
+    if (ok) mlAfterPrint(items, { fromQueue: true });
   }
 };
 
@@ -8739,6 +9376,7 @@ Views.home = {
           <section class="card pad" id="homeRecent"></section>
         </div>
         <div class="stack">
+          <section class="card pad" id="homeMail" hidden></section>
           <section class="card pad" id="homeReview"></section>
           <section class="card pad" id="homeLicenses"></section>
           <section class="card pad" id="homeMoney"></section>
@@ -8754,6 +9392,8 @@ Views.home = {
     $("#heroSub", el).innerHTML = heroSubHTML(k);
     $("#homeMetrics", el).innerHTML = metricsHTML(k);
     $("#homeDue", el).innerHTML = homeDueHTML();
+    const mh = homeMailHTML();
+    $("#homeMail", el).innerHTML = mh; $("#homeMail", el).hidden = !mh;
     $("#homeReview", el).innerHTML = homeReviewHTML();
     $("#homeLicenses", el).innerHTML = homeLicensesHTML();
     $("#homeMoney", el).innerHTML = homeMoneyHTML();
@@ -8791,9 +9431,15 @@ function bannersHTML() {
     out.push(`<div class="banner">${icon("alert")}<div class="grow">自動保存ファイルに書き込めませんでした。保存先を指定し直してください。</div><button type="button" class="btn small primary" data-action="autosave-choose">保存先を指定</button></div>`);
   } else if (needsBackupReminder()) {
     const age = backupAgeDays();
-    out.push(`<div class="banner">${icon("alert")}<div class="grow">${age === null ? "まだバックアップが保存されていません。" : `最後のバックアップから${age}日たちました。`}データはこのブラウザの中だけにあります。念のためバックアップを保存してください。</div>
-      <button type="button" class="btn small primary" data-action="export-json">${icon("download")}今すぐバックアップ</button>
-      ${autosave.supported ? `<button type="button" class="btn small" data-action="autosave-choose">${icon("save")}自動保存を設定</button>` : ""}</div>`);
+    out.push(autosave.supported ? `<section class="card pad backup-card">
+      <div class="bk-ic">${icon("save")}</div>
+      <div class="grow"><h2>${age === null ? "バックアップがまだありません" : `最後のバックアップから${age}日たちました`}</h2>
+        <p>案件や顧客のデータは、このパソコンのブラウザの中だけにあります。パソコンの故障や閲覧データの削除で消えないように、自動保存を始めてください。</p>
+        <ol><li>「自動保存を始める」を押す</li><li>保存先に、GoogleドライブかOneDriveの同期フォルダを選んで「保存」を押す</li></ol>
+        <p class="hint">一度決めれば、あとは変更のたびに自動で書き出します。</p></div>
+      <div class="backup-btns"><button type="button" class="btn primary" data-action="autosave-choose">${icon("save")}自動保存を始める</button><button type="button" class="btn small ghost" data-action="export-json">${icon("download")}今回だけファイルに保存</button></div>
+    </section>` : `<div class="banner">${icon("alert")}<div class="grow">${age === null ? "まだバックアップが保存されていません。" : `最後のバックアップから${age}日たちました。`}データはこのブラウザの中だけにあります。念のためバックアップを保存してください。
+      <button type="button" class="btn small primary" data-action="export-json">${icon("download")}今すぐバックアップ</button></div></div>`);
   }
   if (state.data.cases.some(c => c.demo) || state.data.clients.some(c => c.demo)) {
     out.push(`<div class="banner info">${icon("sparkle")}<div class="grow">サンプルデータを表示しています。操作を試したら削除できます（ご自身で登録したデータは消えません）。</div><button type="button" class="btn small" data-action="remove-demo">${icon("trash")}サンプルを削除</button></div>`);
@@ -9757,6 +10403,7 @@ function caseDrawerHTML(c) {
           <button type="button" class="btn small" data-action="doc-new-for-case" data-id="${esc(c.id)}">${icon("invoice")}見積書を作成</button>
           <button type="button" class="btn small" data-action="poa-new-for-case" data-id="${esc(c.id)}">${icon("seal")}委任状を作成</button>
           <button type="button" class="btn small" data-action="letter-new-for-case" data-id="${esc(c.id)}">${icon("mail")}送付状を作成</button>
+          ${linkedPoas.length > 1 ? `<button type="button" class="btn small" data-action="print-poas" data-id="${esc(c.id)}">${icon("print")}委任状${linkedPoas.length}枚を印刷</button>` : ""}
           <button type="button" class="btn small ghost" data-action="link-docs-to-case" data-id="${esc(c.id)}">${icon("link")}作成済みの書類をひも付け</button>
         </div>`}
       </section>`;
@@ -9820,6 +10467,8 @@ function caseDrawerHTML(c) {
       ${memoBlocks ? `<section class="dsec"><h3>${icon("note")}メモ</h3><div class="memo-grid">${memoBlocks}</div></section>` : ""}
 
       ${docsHTML}
+
+      ${caseCertsHTML(c)}
 
       <section class="dsec"><h3>${icon("yen")}報酬・請求</h3>${moneyHTML}</section>
     </div>
@@ -11063,6 +11712,8 @@ function paletteCommands() {
     { label: "新規案件を登録", keys: "しんき あんけん 新規 追加 登録 new", ic: "plus", run: () => openCaseForm(), hint: "N" },
     { label: "見積書・請求書を作成", keys: "みつもり せいきゅう りょうしゅう 見積書 請求書 領収書 帳票 新規", ic: "invoice", run: () => Docs.newDoc({}) },
     { label: "委任状を作成", keys: "いにんじょう 委任状 新規", ic: "seal", run: () => Poa.newDocFor({}) },
+    { label: "証明書の委任状をまとめて作成", keys: "まとめて 一括 いにんじょう 委任状 住民票 身分証明書 証明書 役員", ic: "seal", run: () => Poa.openBulkCerts({}) },
+    { label: "郵送請求の戻り待ちを見る", keys: "ゆうそう 郵送 戻り待ち 未着 届いた 証明書", ic: "mail", run: () => openMailLabel({ tab: "wait" }) },
     { label: "顧客を登録", keys: "こきゃく 顧客 追加 登録", ic: "users", run: () => openClientForm(), hint: "C" },
     { label: "許認可を台帳に登録", keys: "きょにんか 許可 台帳 更新 登録", ic: "license", run: () => openLicenseForm() },
     { label: "期限を計算", keys: "きげん 期限 計算 日数 開庁日", ic: "clock", run: () => openDateCalc() },
@@ -11811,6 +12462,7 @@ async function deleteCase(id) {
     data.poas.forEach(r => { if (r.caseId === id) { r.caseId = ""; if (r.doc) r.doc.caseId = ""; } });
     data.letters.forEach(h => { if (h.s.caseId === id) h.s.caseId = ""; });
     if (data.letterApp.state && data.letterApp.state.caseId === id) data.letterApp.state.caseId = "";
+    data.mailReqs.forEach(r => { if (r.caseId === id) r.caseId = ""; });
     return true;
   }, { undo: `「${c.title}」を削除しました` });
   // 見積・請求、委任状で開いている書類のひも付けも合わせる
@@ -11825,7 +12477,7 @@ function duplicateCase(id) {
     const copy = normalizeCase({
       ...JSON.parse(JSON.stringify(c)),
       id: uid(), caseNo: "", demo: false, title: `${c.title}（コピー）`, status: S().defaultStatus, completed: false, completedAt: "", archived: false,
-      appliedDate: "", expectedDate: "", billing: "none", invoiceDate: "", paidDate: "", repeatSpawned: false,
+      appliedDate: "", expectedDate: "", billing: "none", invoiceDate: "", paidDate: "", repeatSpawned: false, certs: [],
       memoSections: { ...c.memoSections, process: "" },
       checklist: c.checklist.map(x => ({ text: x.text, done: false })),
       createdAt: nowISO(), updatedAt: nowISO()
@@ -12298,6 +12950,16 @@ const ACTIONS = {
   "doc-new-for-case": el => { const c = caseById(el.dataset.id); if (c) Docs.newDoc({ caseId: c.id, clientId: c.clientId }); },
   "doc-new-for-client": el => Docs.newDoc({ clientId: el.dataset.id }),
   "poa-new-for-case": el => { const c = caseById(el.dataset.id); if (c) Poa.newDocFor({ caseId: c.id, clientId: c.clientId }); },
+  "mail-got": el => openMailGot(el.dataset.id),
+  "mail-edit": el => openMailReqForm(el.dataset.id),
+  "mail-new": () => openMailReqForm(),
+  "mail-later": el => commit(data => { const r = data.mailReqs.find(x => x.id === el.dataset.id); if (!r) return false; r.checkDate = addDays(todayYMD(), 7); r.updatedAt = nowISO(); return true; }, { undo: "確認日を1週間のばしました" }),
+  "mail-list": () => openMailLabel({ tab: "wait" }),
+  "mail-label-for-case": el => openMailLabel({ caseId: el.dataset.id }),
+  "bulk-certs-for-case": el => Poa.openBulkCerts({ caseId: el.dataset.id }),
+  "print-poas": el => Poa.printRecs(poasOfCase(el.dataset.id).map(r => r.id)),
+  "cert-new": el => openCertForm(el.dataset.id),
+  "cert-edit": el => openCertForm(el.dataset.id, el.dataset.cert),
   "poa-new-for-client": el => Poa.newDocFor({ clientId: el.dataset.id }),
   "doc-pay": el => Docs.openPaymentDialog(el.dataset.id),
   "doc-invoice": el => Docs.markInvoiced(el.dataset.id),
@@ -15589,16 +16251,16 @@ function optLeft() {
   const have = new Set(doc.items.map(i => i.label.trim()));
   return ((t && t.items) || []).filter(x => x[4] === 'opt' && !have.has(x[0]));
 }
-function addOptItem(label) {
-  const t = getTpl(doc.tpl); if (!t) return -1;
+function addOptItem(label, d = doc) {
+  const t = getTpl(d.tpl); if (!t) return -1;
   const at = t.items.findIndex(x => x[4] === 'opt' && x[0] === label); if (at < 0) return -1;
   const [l, value = '', ph = '', helper = ''] = t.items[at];
   // テンプレートの並び順に合わせて入れる
   const after = t.items.slice(0, at).map(x => x[0]);
   let pos = 0;
-  doc.items.forEach((i, n) => { if (after.includes(i.label.trim())) pos = n + 1; });
-  if (!pos) { const next = t.items.slice(at + 1).map(x => x[0]); const n = doc.items.findIndex(i => next.includes(i.label.trim())); pos = n >= 0 ? n : doc.items.length; }
-  doc.items.splice(pos, 0, { id: uid('i'), label: l, value, ph, helper, opt: true });
+  d.items.forEach((i, n) => { if (after.includes(i.label.trim())) pos = n + 1; });
+  if (!pos) { const next = t.items.slice(at + 1).map(x => x[0]); const n = d.items.findIndex(i => next.includes(i.label.trim())); pos = n >= 0 ? n : d.items.length; }
+  d.items.splice(pos, 0, { id: uid('i'), label: l, value, ph, helper, opt: true });
   return pos;
 }
 
@@ -15974,6 +16636,7 @@ function renderPreviewNow() {
   applyZoom();
   $('#pageInfo').textContent = `${models.length}枚`;
   updateChecks();
+  renderMailBox();
 }
 function fitSheet(sheet) {
   const inner = sheet.querySelector('.pa-inner');
@@ -16780,6 +17443,234 @@ async function doPrint() {
 }
 
 /* =========================================================
+   証明書の委任状をまとめて作る（人 × 証明書）
+   ========================================================= */
+const bulkTemplates = () => allTemplates().filter(t => isCertTpl(t) && !/^kakeizu/.test(t.key));
+/* その案件に出てくる人（作成済みの委任状の委任者・個人の顧客・法人の代表者） */
+function peopleOfCase(cs, extra = []) {
+  const out = [];
+  const add = p => {
+    const name = String(p.name || '').trim(); if (!name) return;
+    const cur = out.find(x => clientNameKey(x.name) === clientNameKey(name));
+    const f = { name, zip: p.zip || '', address: p.address || '', honseki: p.honseki || '', hittousha: p.hittousha || '', birth: p.birth || '', tel: p.tel || '', clientId: p.clientId || '' };
+    if (!cur) out.push({ ...f, on: true });
+    else Object.keys(f).forEach(k => { if (!String(cur[k] || '').trim() && f[k]) cur[k] = f[k]; });
+  };
+  extra.filter(p => p.kind !== 'corp').forEach(add);
+  if (cs) {
+    poasOfCase(cs.id).forEach(r => (r.doc.persons || []).filter(p => p.kind !== 'corp').forEach(add));
+    const cl = clientById(cs.clientId);
+    if (cl && !isCorpClient(cl)) add({ ...cl, tel: cl.phone, clientId: cl.id });
+    else if (cl) add({ name: cl.repName || cl.person });
+  }
+  /* 顧客に登録がある人は、空いている欄を顧客から補う */
+  out.forEach(p => { const k = clientNameKey(p.name); const c = clientById(p.clientId) || state.data.clients.find(x => !isCorpClient(x) && clientNameKey(x.name) === k); if (c && !isCorpClient(c)) { ['zip', 'address', 'honseki', 'hittousha', 'birth'].forEach(f => { if (!p[f] && c[f]) p[f] = c[f]; }); p.clientId = c.id; } });
+  return out;
+}
+const blankBulkPerson = () => ({ on: true, name: '', zip: '', address: '', honseki: '', hittousha: '', birth: '', tel: '', clientId: '' });
+function openBulkCerts({ caseId = '', persons = [] } = {}) {
+  const tpls = bulkTemplates();
+  const ps = settings.personShow;
+  const last = Array.isArray(meta.bulkCerts) ? meta.bulkCerts.filter(k => tpls.some(t => t.key === k)) : null;
+  const st = {
+    caseId, people: peopleOfCase(caseId ? caseById(caseId) : null, persons), keys: last && last.length ? last : ['juminhyo', 'mibun', 'tokisarete_inai'],
+    num: '', use: '', dateBlank: false, labels: true, again: false,
+    show: Object.fromEntries([...SHOW_ORDER, 'agentBirth'].map(k => [k, !!ps[k]])),
+  };
+  if (!st.people.length) st.people.push(blankBulkPerson());
+  const m = openModal({
+    title: '証明書の委任状をまとめて作成', size: 'wide tall',
+    body: `<div class="bk">
+      <div class="bk-sec"><label class="f">案件</label><select id="bkCase">${openCaseOptions(caseId)}</select><div class="hint">選ぶと、その案件の委任者と顧客が下に入り、作った委任状も案件にひも付きます。</div></div>
+      <div class="bk-sec"><div class="f-label">だれの分</div><div id="bkPeople"></div>
+        <div class="prow" style="flex-wrap:wrap"><button class="btn sm dashed" type="button" data-b="add">${icon('plus', 'sm')}人を追加</button><button class="btn sm" type="button" data-b="client">${icon('book', 'sm')}顧客から追加</button></div></div>
+      <div class="bk-sec"><div class="f-label">どの証明書</div><div class="bk-certs">${tpls.map(t => `<label class="check"><input type="checkbox" data-cert="${esc(t.key)}"${st.keys.includes(t.key) ? ' checked' : ''}> ${esc(t.label.replace(/の取得$/, ''))}</label>`).join('')}</div></div>
+      <div class="bk-sec"><div class="f-label">共通の設定</div>
+        <div class="bk-common"><div><label class="f">通数<span class="mini">（空欄なら入れません）</span></label><input type="text" data-c="num" placeholder="例：各１通"></div><div><label class="f">使用目的<span class="mini">（空欄なら入れません）</span></label><input type="text" data-c="use" placeholder="例：古物商許可申請の添付書類として"></div></div>
+        <div class="f-label">委任者の欄に印字する項目</div><div class="show-chips" id="bkShow"></div>
+        <div class="prow" style="flex-wrap:wrap;gap:8px 18px"><label class="switch"><input type="checkbox" data-c="dateBlank"> 日付を空欄にする</label><label class="switch"><input type="checkbox" data-c="labels" checked> 役場ごとの郵送ラベルも印刷リストに入れる</label></div></div>
+      <div class="bk-sum" id="bkSum"></div>
+    </div>`,
+    footer: '<button class="btn" type="button" data-close>キャンセル</button><button class="btn primary" type="button" data-b="make">作成する</button>',
+  });
+  const muniLine = p => ['address', 'honseki'].map(f => { const r = mlFindMuni(p[f]); return r.empty ? '' : `${f === 'address' ? '住所地' : '本籍地'}：${r.muni ? esc(muniLabel(r.muni.c)) + (r.sure ? '' : '（同じ名前の市町村あり）') : '<b class="warn">市区町村が分かりません</b>'}`; }).filter(Boolean).join('　');
+  const drawPeople = () => {
+    $('#bkPeople', m.el).innerHTML = st.people.map((p, i) => `<div class="bk-person${p.on ? '' : ' off'}" data-i="${i}">
+      <input type="checkbox" data-f="on"${p.on ? ' checked' : ''} aria-label="この人の分を作る">
+      <div class="bk-fields">
+        <div><label class="f">氏名</label><input type="text" data-f="name" value="${esc(p.name)}" autocomplete="off"></div>
+        <div class="w2"><label class="f">住所</label><input type="text" data-f="address" value="${esc(p.address)}" autocomplete="off"></div>
+        <div class="w2"><label class="f">本籍 <button type="button" class="btn xs" data-b="same">住所と同じ</button></label><input type="text" data-f="honseki" value="${esc(p.honseki)}" autocomplete="off"></div>
+        ${st.show.hittousha ? `<div><label class="f">筆頭者</label><input type="text" data-f="hittousha" value="${esc(p.hittousha)}" autocomplete="off"></div>` : ''}
+        ${st.show.birth ? `<div><label class="f">生年月日</label><input type="text" data-f="birth" value="${esc(p.birth)}" placeholder="例：昭和55年1月1日" autocomplete="off"></div>` : ''}
+        <div class="hint wf" data-muni>${muniLine(p)}</div>
+      </div>
+      <button type="button" class="icon-btn del" data-b="del" title="この人を外す" aria-label="この人を外す">${icon('trash', 'sm')}</button></div>`).join('');
+  };
+  const drawShow = () => { $('#bkShow', m.el).innerHTML = `<span class="chip on">住所</span>${[...SHOW_ORDER, 'agentBirth'].map(k => `<button type="button" class="chip ${st.show[k] ? 'on' : ''}" data-show="${k}" aria-pressed="${st.show[k]}">${st.show[k] ? '' : '＋ '}${SHOW_LABEL[k]}</button>`).join('')}`; };
+  const targets = () => st.people.filter(p => p.on && p.name.trim());
+  const existing = (p, k) => !!st.caseId && cases.some(r => r.caseId === st.caseId && r.doc.tpl === k && (r.doc.persons || []).some(x => clientNameKey(x.name || '') === clientNameKey(p.name)));
+  const plan = () => { const all = targets().flatMap(p => st.keys.map(k => ({ p, k }))); return { all, dup: all.filter(x => existing(x.p, x.k)) }; };
+  const drawSum = () => {
+    const { all, dup } = plan();
+    const n = st.again ? all.length : all.length - dup.length;
+    const lacks = [];
+    targets().forEach(p => {
+      if (!p.address.trim()) lacks.push(`${p.name}：住所`);
+      if (!p.honseki.trim() && (st.show.honseki || st.keys.includes('mibun'))) lacks.push(`${p.name}：本籍`);
+    });
+    $('#bkSum', m.el).innerHTML = `<b>${targets().length}人 × ${st.keys.length}種類 ＝ ${n}枚</b>を作ります。${dup.length ? `<div><label class="check"><input type="checkbox" data-c="again"${st.again ? ' checked' : ''}> この案件で作成済みの${dup.length}枚も、もう一度作る</label></div>` : ''}${lacks.length ? `<div class="warn">未入力：${esc(lacks.join('、'))}（空欄のまま作れます）</div>` : ''}`;
+    $('[data-b="make"]', m.el).disabled = !n;
+    $('[data-b="make"]', m.el).textContent = n ? `${n}枚を作成する` : '作成する';
+  };
+  drawPeople(); drawShow(); drawSum();
+  m.el.addEventListener('input', e => {
+    const t = e.target;
+    const row = t.closest('.bk-person');
+    if (row && t.dataset.f) {
+      const p = st.people[+row.dataset.i];
+      p[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value;
+      if (t.dataset.f === 'on') row.classList.toggle('off', !p.on);
+      if (t.dataset.f === 'address' || t.dataset.f === 'honseki') $('[data-muni]', row).innerHTML = muniLine(p);
+      drawSum();
+    } else if (t.dataset.c) { st[t.dataset.c] = t.type === 'checkbox' ? t.checked : t.value; if (t.dataset.c === 'again') drawSum(); }
+    else if (t.dataset.cert) { st.keys = $$('[data-cert]', m.el).filter(x => x.checked).map(x => x.dataset.cert); drawSum(); }
+  });
+  m.el.addEventListener('change', e => {
+    const t = e.target;
+    if (t.id === 'bkCase') {
+      st.caseId = t.value;
+      const typed = st.people.filter(p => p.name.trim() && !p.auto);
+      st.people = peopleOfCase(st.caseId ? caseById(st.caseId) : null, typed.map(p => ({ ...p, kind: 'individual' })));
+      if (!st.people.length) st.people.push(blankBulkPerson());
+      drawPeople(); drawSum(); return;
+    }
+    const row = t.closest('.bk-person');
+    if (row && t.dataset.f === 'birth') { const p = st.people[+row.dataset.i]; p.birth = normalizeBirth(p.birth); t.value = p.birth; }
+    if (row && t.dataset.f === 'name') {   // 登録済みの顧客なら空欄を補う
+      const p = st.people[+row.dataset.i];
+      const c = state.data.clients.find(x => !isCorpClient(x) && clientNameKey(x.name) === clientNameKey(p.name));
+      if (c && p.name.trim()) { let hit = false; ['zip', 'address', 'honseki', 'hittousha', 'birth'].forEach(f => { if (!p[f] && c[f]) { p[f] = c[f]; hit = true; } }); p.clientId = c.id; if (hit) { drawPeople(); drawSum(); toast(`顧客「${c.name}」の登録内容を入れました`); } }
+    }
+  });
+  m.el.addEventListener('click', e => {
+    const sh = e.target.closest('[data-show]'); if (sh) { st.show[sh.dataset.show] = !st.show[sh.dataset.show]; drawShow(); drawPeople(); drawSum(); return; }
+    const b = e.target.closest('[data-b]'); if (!b) return;
+    const row = b.closest('.bk-person'); const i = row ? +row.dataset.i : -1;
+    if (b.dataset.b === 'add') { st.people.push(blankBulkPerson()); drawPeople(); drawSum(); const ins = $$('#bkPeople [data-f="name"]', m.el); ins[ins.length - 1].focus(); }
+    else if (b.dataset.b === 'del') { st.people.splice(i, 1); if (!st.people.length) st.people.push(blankBulkPerson()); drawPeople(); drawSum(); }
+    else if (b.dataset.b === 'same') { st.people[i].honseki = st.people[i].address; drawPeople(); drawSum(); }
+    else if (b.dataset.b === 'client') pickBulkClient(c => { const p = peopleOfCase(null, [{ ...c, kind: 'individual', tel: c.phone, clientId: c.id }])[0]; const blank = st.people.findIndex(x => !x.name.trim()); if (blank >= 0) st.people[blank] = p; else if (!st.people.some(x => clientNameKey(x.name) === clientNameKey(p.name))) st.people.push(p); drawPeople(); drawSum(); });
+    else if (b.dataset.b === 'make') { const res = makeBulk(st, plan()); m.close(); showBulkResult(res, st); }
+  });
+  return m;
+}
+function pickBulkClient(onPick) {
+  const list = state.data.clients.filter(c => !c.archived && !isCorpClient(c));
+  const m = openModal({ title: '顧客から追加', body: `<input type="search" id="bcQ" placeholder="氏名・住所で検索" autocomplete="off"><div class="list" id="bcRows" style="margin-top:8px"></div>`, footer: '<button class="btn" type="button" data-close>閉じる</button>' });
+  const draw = () => { const q = $('#bcQ', m.el).value.trim(); const hit = list.filter(c => !q || `${c.name}${c.kana}${c.address}`.includes(q)).slice(0, 60); $('#bcRows', m.el).innerHTML = hit.map(c => `<div class="list-row"><div style="min-width:0"><div class="t">${esc(c.name)}</div><div class="m">${esc(c.address || '住所未登録')}</div></div><div class="acts"><button class="btn sm primary" type="button" data-id="${esc(c.id)}">追加</button></div></div>`).join('') || '<div class="empty">個人の顧客が見つかりません</div>'; };
+  $('#bcQ', m.el).addEventListener('input', draw); draw();
+  m.el.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; const c = clientById(b.dataset.id); m.close(); if (c) onPick(c); });
+}
+function setDocItem(d, label, value) {
+  const cur = d.items.find(i => i.label.trim() === label);
+  if (cur) { cur.value = value; return; }
+  const at = addOptItem(label, d);
+  if (at >= 0) d.items[at].value = value; else d.items.push({ id: uid('i'), label, value, ph: '', helper: '' });
+}
+function makeBulk(st, { all, dup }) {
+  const list = st.again ? all : all.filter(x => !dup.includes(x));
+  const t = Date.now();
+  const ids = [];
+  const link = new Map();
+  list.forEach(({ p, k }, n) => {
+    const d = newDoc(k);
+    const role = (d.persons[0] || {}).role || '本人';
+    const person = { ...blankPerson(role), name: p.name.trim(), zip: p.zip, address: p.address.trim(), honseki: p.honseki.trim(), hittousha: p.hittousha.trim(), birth: normalizeBirth(p.birth || ''), tel: p.tel, clientId: link.get(p) || p.clientId || '', selfSign: !st.show.name };
+    if (settings.autoClient && !link.has(p)) { upsertClientFromPerson(person, { onlyNew: true, defer: true }); link.set(p, person.clientId); }
+    d.persons = [person];
+    Object.entries(SHOW_KEYS).forEach(([key, f]) => { d[f] = !!st.show[key]; });
+    d.showPicked = true;
+    if (st.num.trim()) setDocItem(d, '通数', st.num.trim());
+    if (st.use.trim()) setDocItem(d, '使用目的', st.use.trim());
+    d.dateBlank = !!st.dateBlank;
+    d.caseId = st.caseId && caseById(st.caseId) ? st.caseId : '';
+    d.id = uid('c'); d.name = autoCaseName(d); d.createdAt = t + n; d.updatedAt = t + n;
+    cases.unshift({ id: d.id, name: d.name, doc: clone(d), caseId: d.caseId, createdAt: d.createdAt, updatedAt: d.updatedAt, outputs: [] });
+    ids.push(d.id);
+  });
+  cases.sort((a, b) => b.updatedAt - a.updatedAt);
+  meta.bulkCerts = st.keys.slice();
+  let mail = null;
+  if (st.labels) mail = queueMailJobs(ids.flatMap(id => mailJobsOfPoa(cases.find(r => r.id === id).doc)), st.caseId);
+  persistCases(); refreshLists(); if (inited) renderHeader();
+  if (state.mounted !== 'poa') coreRenderAll();
+  return { ids, mail };
+}
+function showBulkResult({ ids, mail }, st) {
+  const recs = ids.map(id => cases.find(r => r.id === id)).filter(Boolean);
+  const m = openModal({
+    title: `委任状を${recs.length}枚作成しました`, size: 'wide',
+    body: `<div class="list">${recs.map(r => `<div class="list-row"><div style="min-width:0"><div class="t">${esc(r.name)}</div></div><div class="acts"><button class="btn sm" type="button" data-open="${esc(r.id)}">開く</button></div></div>`).join('')}</div>
+      ${mail ? `<div class="f-label">郵送ラベル</div>${mail.added.length ? `<div class="list">${mail.added.map(({ q, notes }) => `<div class="list-row"><div style="min-width:0"><div class="t">${esc(q.to.name)}</div><div class="m">${esc(itemsText(q.items))}</div>${notes.map(n => `<div class="m warn">${esc(n)}</div>`).join('')}</div></div>`).join('')}</div><div class="hint">役場ごとに1通にまとめ、印刷リストに入れました。証明書の種類によって送り先が違う市区町村もあるので、宛先を確かめてから印刷してください。</div>` : ''}
+      ${mail.failed.length ? `<div class="bk-sum warn">ラベルを作れなかったもの：${mail.failed.map(f => `${esc(certLabelOf(f))}（${esc(f.who)}）…${esc(f.why)}`).join('／')}</div>` : ''}` : ''}`,
+    footer: `<button class="btn" type="button" data-close>閉じる</button>${mail && mail.added.length ? `<button class="btn" type="button" data-r="label">${icon('parcel', 'sm')}ラベルの印刷へ</button>` : ''}<button class="btn" type="button" data-r="word">${icon('word', 'sm')}Word（1つのファイル）</button><button class="btn primary" type="button" data-r="print">${icon('print', 'sm')}${recs.length}枚をまとめて印刷</button>`,
+  });
+  m.el.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]'); if (o) { m.close(); openRec(o.dataset.open); return; }
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    if (b.dataset.r === 'print') printRecs(ids);
+    else if (b.dataset.r === 'word') wordRecs(ids);
+    else if (b.dataset.r === 'label') { m.close(); openMailLabel({ caseId: st.caseId }); }
+  });
+}
+/* 保存済みの委任状をまとめて印刷・Word出力 */
+const recsOf = ids => ids.map(id => cases.find(r => r.id === id)).filter(Boolean);
+const modelsOf = recs => recs.flatMap(r => buildModels(normalizeDoc(clone(r.doc))));
+function markOutputs(recs, type) { recs.forEach(r => { r.outputs = [...(r.outputs || []), { t: Date.now(), type }].slice(-20); }); persistCases(); }
+async function printRecs(ids) {
+  if (!inited) init();
+  const recs = recsOf(ids); if (!recs.length) return;
+  await ensureDocFonts();
+  try { await document.fonts.ready; } catch (e) { /* noop */ }
+  markOutputs(recs, 'print');
+  const root = document.getElementById('printRoot');
+  root.innerHTML = modelsOf(recs).map(m => `<div class="poa-sheet ${m.footer ? 'has-foot' : ''}${frameOn() ? ' framed' : ''}">${frameLayer()}${sheetHTML(m)}</div>`).join('');
+  setPrintMode('a4');
+  $$('.poa-sheet', root).forEach(fitSheet);
+  titleChanged = true;
+  document.title = safeFileName(`委任状_${recs.length}枚_${ymd()}`);
+  setTimeout(() => {
+    state.printingByApp = true;
+    try { window.print(); } catch (e) { toast('印刷できませんでした', { type: 'err' }); } finally { state.printingByApp = false; }
+    setTimeout(afterPrint, 500);
+  }, 60);
+}
+async function wordRecs(ids) {
+  if (!inited) init();
+  const recs = recsOf(ids); if (!recs.length) return;
+  let framePng = null;
+  if (frameOn() && nkFrameIsImage(settings.frame)) { try { framePng = await nkFramePng(settings.frame, frameHex()); } catch (e) { console.warn(e); } }
+  const { blob } = buildDocx(modelsOf(recs), { framePng });
+  markOutputs(recs, 'word');
+  downloadBlob(blob, `${safeFileName(`委任状_${recs.length}枚_${ymd()}`)}.docx`);
+  toast(`${recs.length}枚を1つのWordファイルに書き出しました`, { type: 'ok' });
+}
+/* 今の委任状の請求先 → 郵送ラベル */
+function renderMailBox() {
+  const box = $('#mailBox'); if (!box) return;
+  const kind = certKindOf(certKindOfPoa(doc));
+  box.hidden = !(kind && (kind.addr || kind.fixed));
+  if (box.hidden) return;
+  const { groups, failed } = groupMailJobs(mailJobsOfPoa(doc));
+  const by = kind.addr === 'honseki' ? '本籍' : '住所';
+  box.innerHTML = `<div class="f-label" style="margin:0">郵送で請求するとき</div>
+    ${groups.map((g, i) => `<div class="mail-line"><div><b>${esc(muniLabel(g.code))}</b><div class="hint">${esc(itemsText(g.items))}</div>${g.notes.map(n => `<div class="hint warn">${esc(n)}</div>`).join('')}</div><button type="button" class="btn sm" data-act="make-label" data-idx="${i}">${icon('parcel', 'sm')}郵送ラベルを作る</button></div>`).join('')}
+    ${failed.map(f => `<div class="hint warn">${esc(f.who)}：${esc(f.why)}</div>`).join('')}
+    ${!groups.length && !failed.length ? `<div class="hint">委任者の氏名${kind.fixed ? '' : `と${by}`}を入れると、請求先の役場を調べて郵送ラベルを作れます。</div>` : ''}`;
+}
+
+/* =========================================================
    Word（.docx）出力 ― 外部ライブラリなしで生成
    ========================================================= */
 const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -17123,6 +18014,7 @@ function openHelp() {
       <li>委任者の欄には、最初は住所・本籍・氏名が入ります。筆頭者・生年月日・電話番号・郵便番号は「③ 委任者」の上のボタンか「④ 日付・出力」で選びます。最初から入れる項目は「設定 → 文書の体裁」で変えられます。</li>
       <li>氏名を手書きしてもらうときは「印字する項目」の氏名をオフ、日付を手書きしてもらうときは「日付を空欄にする」をオン。</li>
       <li>「チェック」バッジで未入力や業際（他士業の独占業務）に関わる語句、フォントにない文字を確認できます。</li>
+      <li>住民票・身分証明書などを何人分も取るときは「まとめて作成」で、人と証明書を選んで一度に作れます。役場ごとの郵送ラベルも同時に用意できます。</li>
       <li>よく使う内容は「マイテンプレートに保存」しておくと次から一瞬で呼び出せます。</li>
       <li>「証明書の取得」テンプレート（住民票の写し・身分証明書）では、通数・使用目的・請求先などは最初は入っていません。必要なものだけ「この手続きで足せる項目」から足してください。受任者の生年月日は「設定 → 受任者」に一度登録しておくと、印字をオンにしたときに入ります。</li>
       <li>PDFに保存するときは、印刷画面の送信先で「PDFに保存」を選んでください。ファイル名は自動で「委任状_氏名_手続_日付」になります。</li></ul>
@@ -17169,6 +18061,13 @@ async function handleAct(act, el) {
     case 'person-up': case 'person-down': if (move(doc.persons, idx, act === 'person-up' ? -1 : 1)) { renderPersons(); touch(); } return undefined;
     case 'person-dup': { const p = clone(doc.persons[idx]); p.id = uid('p'); p.name = ''; p.clientId = ''; doc.persons.splice(idx + 1, 0, p); renderPersons(); touch(); focusPath(`persons.${idx + 1}.name`); toast('住所などを引き継いで委任者を追加しました（氏名は空欄）'); return undefined; }
     case 'person-del': { pushUndo('委任者の削除'); const [p] = doc.persons.splice(idx, 1); renderPersons(); renderLink(); touch(); toast(`委任者「${personLabel(p) || idx + 1}」を削除しました`, { action: undoAction() }); return undefined; }
+    case 'bulk-certs': return openBulkCerts({ caseId: doc.caseId || '', persons: doc.persons });
+    case 'make-label': {
+      const g = groupMailJobs(mailJobsOfPoa(doc)).groups[idx]; if (!g) return undefined;
+      if (settings.autoSaveOnOutput && isDirty()) saveCurrent({ quiet: true });
+      openMailLabel({ caseId: doc.caseId || '', code: g.code, items: g.items });
+      return undefined;
+    }
     case 'add-opt': { const pos = addOptItem(el.dataset.label); if (pos < 0) return undefined; renderItems(); touch(); if (!doc.items[pos].value.trim()) focusPath(`items.${pos}.value`); else toast(`記に「${el.dataset.label}」を追加しました`); return undefined; }
     case 'toggle-show': { const k = el.dataset.key; setShow(k, !isShownItem(doc, k)); renderPersons(); touch(); const c = $(`#showChips [data-key="${k}"]`); if (c) c.focus({ preventScroll: true }); return undefined; }
     case 'show-want': { ((getTpl(doc.tpl) || {}).want || []).forEach(k => setShow(k, true)); renderPersons(); touch(); return undefined; }
@@ -17303,7 +18202,8 @@ function tplOf(key) { return getTpl(key); }
 
 return {
   init, rebind, view, handleKey, preparePrint, afterPrint, hidePopoverIfOpen, forgetCurrent, flushDraft,
-  newDocFor, openRec, openSettings, openBulkInput, openClients,
+  newDocFor, openRec, openSettings, openBulkInput, openClients, printRecs, wordRecs,
+  openBulkCerts: (...a) => { if (!inited) init(); return openBulkCerts(...a); },
   tplOf, normSettings, normalizeBirth, convertV7, convertImportedFile, personLabel,
   get doc() { return doc; }, get checks() { return lastChecks; }, get fit() { return lastFit; },
   buildModels: () => buildModels(), buildDocx: () => buildDocx(buildModels()), saveCurrent, toZen, formatDocDate, useTemplate, templates: () => allTemplates().map(t => t.key)
