@@ -506,3 +506,8 @@ tbody > tr > td > .nx-ng:not(#nx-z) { color: #1d2c45 !important; }
 .nx-precheck li { margin: 0 0 8px; color: var(--sumi); }
 .nx-precheck__note { margin: 24px 0 16px; font-size: 0.875rem; color: var(--nezumi); }
 @media (min-width: 720px) { .nx-precheck { padding: 40px 40px; } .nx-precheck__cols { grid-template-columns: 1fr 1fr; gap: 32px; } }
+
+/* 旅館業のお知らせ。要点の枠と幅と左端をそろえる */
+.nx-notice { max-width: 840px; margin: 0 auto 8px; box-sizing: border-box; }
+.nx-notice .nx-precheck__note { margin-bottom: 0; color: var(--sumi); }
+.nx-notice a { color: var(--ai); text-decoration: underline; text-underline-offset: 3px; }
