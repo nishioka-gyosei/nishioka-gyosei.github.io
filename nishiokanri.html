@@ -812,7 +812,7 @@ details.fold > .fold-body { padding: 4px 14px 14px; }
   .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-grid, .money-grid { grid-template-columns: minmax(0, 1fr); }
   .home-grid > .stack { display: contents; }
-  #homeDue { order: 1; } #homeReview { order: 2; } #homeLicenses { order: 3; } #homeMoney { order: 4; } #homeRecent { order: 5; }
+  #homeEst, #homeMail { order: 1; } #homeDue { order: 1; } #homeReview { order: 2; } #homeLicenses { order: 3; } #homeMoney { order: 4; } #homeRecent { order: 5; }
   .cal-layout { grid-template-columns: minmax(0, 1fr) 290px; }
   .welcome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .money-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1017,6 +1017,92 @@ details.fold > .fold-body { padding: 4px 14px 14px; }
 .pa .bk-fields .f .btn.xs { margin: -5px 0 -5px 4px; }
 .got-list + .hint { margin-top: 8px; }
 .pa .list + .hint { margin-top: 8px; }
+
+/* 相談のきっかけ・立替金・交付請求書 */
+.count + .count { margin-left: 4px; }
+.sf-list { display: flex; flex-direction: column; gap: 8px; }
+.sf-row { display: grid; grid-template-columns: minmax(0, 1fr) 210px 160px; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.sf-t { min-width: 0; display: flex; flex-direction: column; font-size: 13.5px; }
+.sf-t span { font-size: 12px; font-weight: 600; color: var(--muted); }
+.fact .select { width: 100%; height: 34px; min-height: 34px; padding-top: 0; padding-bottom: 0; margin-top: 3px; }
+.cost-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.cost-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.cost-line { display: grid; grid-template-columns: minmax(0, 1fr) 52px 76px 104px; gap: 8px; align-items: center; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: var(--card); color: var(--ink); text-align: left; font-size: 13px; }
+.cost-list > :last-child, .cost-list > .cost-group:last-child:not([open]) > summary { border-bottom: 0; }
+.cost-group summary { cursor: pointer; list-style: none; }
+.cost-group summary::-webkit-details-marker { display: none; }
+.cost-group summary .cl-n::before { content: "▸"; margin-right: 6px; color: var(--muted); }
+.cost-group[open] summary .cl-n::before { content: "▾"; }
+.cost-group .cost-line:not(summary) { width: 100%; padding-left: 30px; background: var(--panel); }
+.cost-line:hover { background: var(--panel); }
+.cost-line .cl-n { font-weight: 700; }
+.cost-line .cl-d, .cost-line .cl-s { font-size: 12px; font-weight: 600; color: var(--muted); }
+.cost-line .cl-s { text-align: right; }
+.cl-a { text-align: right; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cost-line.done .cl-n, .cost-line.done .cl-a { color: var(--muted); }
+.bill-list { display: flex; flex-direction: column; }
+.bill-list .check-item { display: flex; align-items: center; gap: 8px; }
+.bill-list .check-text { flex: 1 1 auto; }
+.bill-sum { margin: 12px 0 6px; font-size: 14px; }
+.pk-common { padding-bottom: 2px; }
+.pk-common + .pk-common { margin-top: 10px; }
+.pk-env { margin-bottom: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.pk-head { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; margin-bottom: 8px; font-size: 15px; }
+.pk-head span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.pk-person { padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.pk-name { font-weight: 800; margin-bottom: 6px; }
+.pk-fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 8px; margin-bottom: 8px; }
+.pk-fields .w2 { grid-column: span 2; }
+.pk-item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.pk-item .textarea { min-height: 38px; font-size: 13px; line-height: 1.5; }
+.pk-det { color: var(--ink); font-size: 13.5px; }
+.pk-item label { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pk-item .input { width: 68px; height: 36px; text-align: right; }
+.pk-post { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.pk-post .input + .input, .pk-post .select + .input { margin-top: 6px; }
+.pk-post [hidden] { display: none; }
+.pk-sum { font-size: 13px; line-height: 1.8; }
+.pk-sum .warn, .hint .warn { color: var(--amber); font-weight: 700; }
+.pk-env .hint { margin-top: 6px; }
+.pk-total { padding: 12px 14px; margin-bottom: 10px; border-radius: 12px; background: var(--blue-soft); }
+.pk-buy { display: grid; grid-template-columns: 170px minmax(0, 1fr) 90px; gap: 8px; padding: 3px 0; font-size: 13px; }
+.pk-buy span:last-child { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pk-buy.total { margin-top: 4px; padding-top: 7px; border-top: 1px solid var(--line-strong); font-weight: 800; }
+@media (max-width: 760px) {
+  .sf-row { grid-template-columns: 1fr 1fr; } .sf-t { grid-column: 1 / -1; }
+  .cost-line { grid-template-columns: minmax(0, 1fr) auto; } .cost-line .cl-d { display: none; } .cost-line .cl-s { grid-column: 1 / -1; text-align: left; }
+  .pk-env { padding: 10px; } .pk-fields { grid-template-columns: 1fr 1fr; } .pk-item { grid-template-columns: 1fr 1fr; } .pk-item .textarea, .pk-det { grid-column: 1 / -1; }
+  .pk-post { grid-template-columns: 1fr; } .pk-buy { grid-template-columns: minmax(0, 1fr) 80px; } .pk-buy span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; color: var(--muted); font-size: 12px; } .pk-buy.total span:nth-child(2) { display: none; }
+}
+/* 交付請求書・封入チェック表（印刷用。紙は白・文字は黒） */
+.ap-page { width: 210mm; height: 297mm; box-sizing: border-box; padding: 17mm 21mm 14mm; background: #fff; color: #111; font-family: "NKDocR", "NKDoc", "Noto Serif JP", "Noto Serif CJK JP", "Yu Mincho", YuMincho, serif; font-size: 10.5pt; line-height: 1.6; overflow: hidden; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ap-page:last-child { break-after: auto; page-break-after: auto; }
+.ap-page h1 { margin: 5mm 0 4mm; font-size: 1.75em; font-weight: 700; letter-spacing: .3em; text-indent: .3em; text-align: center; color: #111; }
+.ap-page h2 { margin: 4.4mm 0 1.4mm; font-size: 1.05em; font-weight: 700; color: #111; }
+.ap-page p { margin: 0; }
+.ap-date { text-align: right; }
+.ap-to { font-size: 1.2em; }
+.ap-lead { margin-bottom: 1mm; }
+.ap-page table { width: 100%; border-collapse: collapse; }
+.ap-page th, .ap-page td { border: .2mm solid #444; padding: 1.3mm 2.6mm; text-align: left; vertical-align: middle; font-weight: 400; color: #111; background: none; }
+.ap-page th { width: 30mm; }
+.ap-page .ap-items th { width: auto; text-align: center; }
+.ap-page .ap-items .n { width: 16mm; text-align: center; } .ap-page .y { width: 22mm; text-align: right; white-space: nowrap; } .ap-page .r { text-align: right; }
+.ap-page .ap-sign { display: flex; justify-content: space-between; align-items: center; border-width: 0 .2mm 0 0; }
+.ap-page .ap-sign i { font-style: normal; font-size: .8em; color: #999; border: .2mm solid #bbb; border-radius: 50%; width: 9mm; height: 9mm; display: grid; place-items: center; }
+.ap-page .ap-enc { padding-left: 1em; }
+.ap-page .ap-note { margin-top: 5mm; font-size: .92em; }
+.ap-check h1 { margin-top: 0; }
+.ap-check .ck th, .ap-check .ck td { vertical-align: top; }
+.ap-check .no { width: 7mm; text-align: center; } .ap-check .ck .to { width: 38mm; }
+.ap-check .ck th { text-align: center; width: auto; }
+.ap-check .ck th.no { width: 7mm; } .ap-check .ck th.to { width: 38mm; } .ap-check .ck th.y { width: 20mm; }
+.ap-check ul { list-style: none; margin: 1mm 0 0; padding: 0; font-size: .95em; }
+.ap-check li { padding-left: 1.6em; text-indent: -1.6em; }
+.ap-check .buy th { width: 44mm; } .ap-check .sum th, .ap-check .sum td { font-weight: 700; }
+.ml-packbox { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.ml-packbox .btn { width: 100%; }
+.ml-packbox .hint { margin-top: 8px; }
 
 /* ラベル本体（印刷と見本で共通。紙は白・文字は黒） */
 .ml-label { position: relative; width: 95mm; height: 66mm; box-sizing: border-box; padding: 6.5mm 7mm 5.5mm 7.5mm; display: flex; flex-direction: column; color: #111; background: #fff; font-family: "NKDocR", "NKDoc", "Noto Serif JP", "Noto Serif CJK JP", "Yu Mincho", YuMincho, serif; font-weight: 400; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -6774,6 +6860,8 @@ function normalizeCase(item = {}, settings = null) {
     billing: BILLING_LABEL[item.billing] ? item.billing : "none",
     invoiceDate: validYMD(item.invoiceDate),
     paidDate: validYMD(item.paidDate),
+    source: String(item.source || ""),
+    contactBy: String(item.contactBy || ""),
     repeat,
     repeatEvery: Math.max(1, toIntOrNull(item.repeatEvery) || 1),
     repeatSpawned: Boolean(item.repeatSpawned),
@@ -6783,6 +6871,7 @@ function normalizeCase(item = {}, settings = null) {
     memoSections,
     checklist: normalizeChecklist(item.checklist),
     certs: arr(item.certs).filter(x => x && typeof x === "object").map(normalizeCert),
+    costs: arr(item.costs).filter(x => x && typeof x === "object").map(normalizeCost),
     completed,
     completedAt: item.completedAt || (completed ? (item.updatedAt || "") : ""),
     archived: Boolean(item.archived),
@@ -6850,6 +6939,9 @@ function normalizeSettings(s) {
     backupReminderDays: rem === null ? 7 : clamp(rem, 0, 365),
     soonDays: soon === null ? 7 : clamp(soon, 1, 60),
     defaultStatus: nonDone.includes(src.defaultStatus) ? src.defaultStatus : (nonDone.includes("作成中") ? "作成中" : nonDone[0]),
+    sources: (() => { const x = uniq((Array.isArray(src.sources) ? src.sources : []).map(v => String(v).trim()).filter(Boolean)); return x.length ? x : [...DEFAULT_SOURCES]; })(),
+    estFollowDays: clamp(toIntOrNull(src.estFollowDays) || 7, 1, 60),
+    review: { url: "", on: true, refer: true, ...(src.review && typeof src.review === "object" ? src.review : {}) },
     dupIgnore: Array.isArray(src.dupIgnore) ? src.dupIgnore.filter(x => typeof x === "string") : [],
     docs: Docs.normSettings(src.docs),
     poa: Poa.normSettings(src.poa),
@@ -8365,7 +8457,8 @@ function muniLabel(code) { const m = mlData().byCode[code]; return m ? (m.sp ? m
 /* ---------- 郵送請求の記録（戻り待ち） ---------- */
 function normalizeReqItem(i) {
   const x = i && typeof i === "object" ? i : {};
-  return { id: String(x.id || uidC("ri")), kind: String(x.kind || ""), label: String(x.label || (certKindOf(x.kind) || {}).label || ""), who: String(x.who || ""), got: Boolean(x.got) };
+  return { id: String(x.id || uidC("ri")), kind: String(x.kind || ""), label: String(x.label || (certKindOf(x.kind) || {}).label || ""), who: String(x.who || ""), got: Boolean(x.got),
+    n: toIntOrNull(x.n) > 0 ? clamp(toIntOrNull(x.n), 1, 99) : 0, fee: x.fee == null || x.fee === "" ? null : parseAmount(x.fee), detail: String(x.detail || "") };
 }
 function normalizeMailReq(r) {
   const x = r && typeof r === "object" ? r : {};
@@ -8377,6 +8470,7 @@ function normalizeMailReq(r) {
     sentDate: validYMD(x.sentDate), checkDate: validYMD(x.checkDate), doneDate: validYMD(x.doneDate),
     status: ["waiting", "done", "cancel"].includes(x.status) ? x.status : "waiting",
     trackNo: String(x.trackNo || ""), memo: String(x.memo || ""),
+    ret: x.ret !== false, retTo: x.retTo === "home" ? "home" : "office", pack: normPack(x.pack),
     createdAt: x.createdAt || nowISO(), updatedAt: x.updatedAt || x.createdAt || nowISO()
   };
 }
@@ -8400,8 +8494,9 @@ function addMailReqsFrom(queue) {
     const key = JSON.stringify([q.to.name, q.caseId || "", arr(q.items).map(i => [i.kind, i.who])]);
     const dup = state.data.mailReqs.some(r => (r.srcId && r.srcId === q.id) || (r.status === "waiting" && r.sentDate === sent && JSON.stringify([r.to.name, r.caseId, r.items.map(i => [i.kind, i.who])]) === key));
     if (dup) return;
-    const r = normalizeMailReq({ srcId: q.id, code: q.code, to: q.to, items: arr(q.items).map(i => ({ ...i, id: "" })), caseId: q.caseId, sentDate: sent, checkDate: addDays(sent, ML().waitDays) });
+    const r = normalizeMailReq({ srcId: q.id, code: q.code, to: q.to, items: arr(q.items).map(i => ({ ...i, id: "" })), caseId: q.caseId, sentDate: sent, checkDate: addDays(sent, ML().waitDays), ret: q.ret, retTo: q.retTo, pack: q.pack });
     state.data.mailReqs.unshift(r);
+    syncReqCosts(r);
     made.push(r.id);
   });
   if (made.length) persist();
@@ -8415,7 +8510,7 @@ function mailReqRow(r, { compact = false } = {}) {
     <div class="row-main">
       <div class="row-title">${esc(r.to.name || "（宛先未記入）")}</div>
       <div class="row-meta"><span>${esc(r.status === "waiting" && r.items.some(i => i.got) ? `残り：${itemsText(r.items.filter(i => !i.got))}` : itemsText(r.items) || "請求したものは未記入")}</span></div>
-      <div class="row-meta"><span>発送 ${fmtDate(r.sentDate, { empty: "未記録" })}</span>${r.status === "waiting" && r.checkDate ? `<span>確認日 ${fmtDate(r.checkDate)}</span>` : ""}${c && !compact ? `<button type="button" class="linkish" data-open-case="${esc(c.id)}">${esc(c.title || "（無題）")}</button>` : ""}${track ? `<a class="linkish" href="https://trackings.post.japanpost.jp/services/srv/search/direct?locale=ja&amp;reqCodeNo1=${encodeURIComponent(track)}" target="_blank" rel="noopener">追跡 ${esc(r.trackNo)}</a>` : ""}${r.memo && !compact ? `<span>${esc(r.memo.slice(0, 40))}</span>` : ""}</div>
+      <div class="row-meta"><span>発送 ${fmtDate(r.sentDate, { empty: "未記録" })}</span>${r.status === "waiting" && r.checkDate ? `<span>確認日 ${fmtDate(r.checkDate)}</span>` : ""}${r.items.length ? `<button type="button" class="linkish" data-action="mail-pack" data-id="${esc(r.id)}">${reqCostSum(r) ? `立替金 ${fmtYen(reqCostSum(r))}` : "交付請求書・立替金"}</button>` : ""}${c && !compact ? `<button type="button" class="linkish" data-open-case="${esc(c.id)}">${esc(c.title || "（無題）")}</button>` : ""}${track ? `<a class="linkish" href="https://trackings.post.japanpost.jp/services/srv/search/direct?locale=ja&amp;reqCodeNo1=${encodeURIComponent(track)}" target="_blank" rel="noopener">追跡 ${esc(r.trackNo)}</a>` : ""}${r.memo && !compact ? `<span>${esc(r.memo.slice(0, 40))}</span>` : ""}</div>
     </div>
     <div class="row-side"><span class="badge ${info.cls}">${esc(info.label)}</span>
       <div class="mail-acts">${r.status === "waiting" ? `<button type="button" class="btn tiny success" data-action="mail-got" data-id="${esc(r.id)}">${icon("check")}届いた</button>${info.state === "late" ? `<button type="button" class="btn tiny" data-action="mail-later" data-id="${esc(r.id)}" title="役場に確認したときなど、確認日を1週間のばします">1週間待つ</button>` : ""}` : ""}<button type="button" class="btn tiny" data-action="mail-edit" data-id="${esc(r.id)}">編集</button></div></div>
@@ -8483,6 +8578,7 @@ function openMailGot(id) {
   const others = c ? mailReqsOfCase(c.id).filter(x => x.id !== r.id && x.status === "waiting").flatMap(x => x.items.filter(i => !i.got).map(i => i.kind)) : [];
   const checks = c ? c.checklist.filter(x => !x.done).map(x => ({ x, on: items.some(i => { const k = certKindOf(i.kind); return k && k.re.test(x.text) && !others.includes(i.kind); }) })).sort((a, b) => Number(b.on) - Number(a.on)) : [];
   const hitN = checks.filter(x => x.on).length;
+  const change = c ? c.costs.find(k => k.reqId === r.id && k.tag === "extra" && !k.billed) : null;
   const row = x => `<label class="check-item"><input type="checkbox" data-got-check value="${esc(x.x.id)}"${x.on ? " checked" : ""}><span class="check-text">${esc(x.x.text)}</span></label>`;
   openModal({
     title: "届いた証明書を記録",
@@ -8493,6 +8589,7 @@ function openMailGot(id) {
         <label class="ml-check"><input type="checkbox" data-got-on checked> ${esc(itemText(i))}</label>
         ${c ? `<div class="got-date"><label>発行日 <input class="input" type="date" data-got-issue></label><label>有効期間 <select class="select" data-got-months>${certMonthOptions((certKindOf(i.kind) || { months: 3 }).months)}</select></label></div>` : ""}</div>`).join("")}</div>
       <p class="hint">${c ? "発行日を入れておくと、期限が切れる前にホームと案件の画面でお知らせします（空欄でもかまいません）。" : "案件にひも付けると、発行日と期限も記録できます。"}</p>` : ""}
+      ${change ? `<div class="got-checks"><label class="field" style="max-width:320px"><span class="label">返ってきた小為替・おつり（多めに入れた ${fmtYen(costAmt(change))} のうち）</span><input class="input" name="change" inputmode="numeric" placeholder="例：300"></label><p class="hint">入れると、案件の立替金から引きます。</p></div>` : ""}
       ${checks.length ? `<div class="got-checks"><div class="field-label">チェックリストに印を付ける（${esc(c.title)}）</div>${checks.filter(x => x.on).map(row).join("") || `<p class="hint">名前が合う項目は見つかりませんでした。必要なら下から選んでください。</p>`}
         ${checks.length > hitN ? `<details><summary class="linkish">ほかの項目も表示（${checks.length - hitN}件）</summary>${checks.filter(x => !x.on).map(row).join("")}</details>` : ""}</div>` : ""}
     </form>`,
@@ -8515,10 +8612,16 @@ function openMailGot(id) {
         if (items.length && !got.length) { toast("届いたものを1つ以上選んでください", { type: "error" }); return; }
         const ticks = $$("[data-got-check]:checked", form).map(el => el.value);
         const all = got.length === items.length;
+        const back = change ? parseAmount(form.elements.change.value) : null;
+        if (back != null && back > costAmt(change)) { toast(`おつりは${fmtYen(costAmt(change))}までの金額で入れてください`, { type: "error" }); form.elements.change.focus(); return; }
         mo.close();
         commit(data => {
           const x = data.mailReqs.find(y => y.id === id);
           if (!x) return false;
+          if (back != null) {
+            const cs0 = data.cases.find(y => y.id === x.caseId), left = costAmt(change) - back;
+            if (cs0) cs0.costs = left > 0 ? cs0.costs.map(k => (k.id === change.id ? { ...k, name: "証明書の手数料（追加分）", tag: "", qty: 1, unitPrice: left } : k)) : cs0.costs.filter(k => k.id !== change.id);
+          }
           x.items.forEach(i => { if (got.some(g => g.id === i.id)) i.got = true; });
           if (all) { x.status = "done"; x.doneDate = day; }
           x.updatedAt = nowISO();
@@ -8645,16 +8748,585 @@ function queueMailJobs(jobs, caseId) {
     /* 同じ案件・同じ役場の分がもう印刷リストにあれば、1通にまとめる */
     const same = L.queue.find(x => x.code === g.code && deskOf(x.items) === g.desk && (x.caseId || "") === (caseId || "") && x.toUse !== false);
     if (same) {
-      g.items.forEach(i => { if (!arr(same.items).some(y => y.kind === i.kind && y.who === i.who)) (same.items = arr(same.items)).push({ ...i }); });
+      g.items.forEach(i => { if (!arr(same.items).some(y => y.kind === i.kind && y.who === i.who)) (same.items = arr(same.items)).push(normalizeReqItem(i)); });
+      if (same.pack) same.pack.ok = false;
       same.to.enclose = encFor(same.items);
       added.push({ q: same, notes: g.notes }); return;
     }
-    const q = { id: uidC("ml"), code: g.code, caseId, ret: L.ret.use, retTo: L.ret.place, toUse: true, from: L.useFrom, track: true, items: g.items.map(i => ({ ...i })), to: { zip: to.zip, addr: to.addr, name: to.name, dept: to.dept || "", tel: to.tel || "", enclose: encFor(g.items) }, at: nowISO() };
+    const q = { id: uidC("ml"), code: g.code, caseId, ret: L.ret.use, retTo: L.ret.place, toUse: true, from: L.useFrom, track: true, items: g.items.map(normalizeReqItem), to: { zip: to.zip, addr: to.addr, name: to.name, dept: to.dept || "", tel: to.tel || "", enclose: encFor(g.items) }, at: nowISO() };
     L.queue.push(q);
     added.push({ q, notes: g.notes });
   });
   if (added.length) persist();
   return { added, failed };
+}
+
+/* ---------- 返事待ちの見積 ---------- */
+const EST_OLD_DAYS = 120;   // これより前の見積は、ホームには出さず件数だけ知らせる
+const estFollowDays = () => clamp(toIntOrNull(S().estFollowDays) || 7, 1, 60);
+function waitingEstimates() {
+  const applied = S().statuses.indexOf("申請済み");
+  return state.data.invoices.map(d => {
+    if (d.status !== "estimate" || !validYMD(d.docDate)) return null;
+    const c = d.caseId ? caseById(d.caseId) : null;
+    if (c && (c.archived || c.completed || c.appliedDate || (applied >= 0 && statusOrder(c.status) >= applied))) return null;
+    const total = Docs.calcTotals(d).grand;
+    if (total <= 0) return null;
+    const days = diffDays(d.docDate, state.today);
+    const next = validYMD(d.followAt) || addDays(d.docDate, estFollowDays());
+    return { d, c, total, days, next, due: next <= state.today, old: days > EST_OLD_DAYS, expired: Boolean(d.validUntil && d.validUntil < state.today) };
+  }).filter(Boolean).sort((a, b) => String(b.d.docDate).localeCompare(String(a.d.docDate)));
+}
+function homeEstHTML() {
+  const all = waitingEstimates();
+  const due = all.filter(e => e.due && !e.old);
+  if (!due.length) return "";
+  const later = all.filter(e => !e.due).length, old = all.filter(e => e.old).length;
+  const row = e => {
+    const last = arr(e.d.followLog).slice(-1)[0];
+    return `<div class="row mail-row soon"><div class="row-main">
+        <div class="row-title">${esc(e.d.custName || "（宛名なし）")}　${esc(e.d.subject || (e.d.fees[0] && e.d.fees[0].name) || "（件名なし）")}</div>
+        <div class="row-meta"><span>${fmtYen(e.total)}</span><span>見積日 ${fmtDate(e.d.docDate, { wd: false })}</span>${e.d.validUntil ? `<span${e.expired ? ' class="overdue-text"' : ""}>${e.expired ? "有効期限切れ" : `有効期限 ${fmtDate(e.d.validUntil, { wd: false })}`}</span>` : ""}${last ? `<span>前回の確認 ${fmtDate(last, { wd: false })}（${e.d.followLog.length}回）</span>` : ""}<button type="button" class="linkish" data-open-invoice="${esc(e.d.id)}">見積を開く</button></div>
+      </div>
+      <div class="row-side"><span class="badge amber">見積から${e.days}日</span>
+        <div class="mail-acts"><button type="button" class="btn tiny primary" data-action="est-follow" data-id="${esc(e.d.id)}">${icon("chat")}確認の文面</button><button type="button" class="btn tiny success" data-action="est-order" data-id="${esc(e.d.id)}">受注</button><button type="button" class="btn tiny" data-action="est-later" data-id="${esc(e.d.id)}" title="1週間後にもう一度お知らせします">1週間待つ</button><button type="button" class="btn tiny" data-action="est-lost" data-id="${esc(e.d.id)}">見送り</button></div></div>
+    </div>`;
+  };
+  return `<div class="sec-head"><h2 class="sec-title">${icon("invoice")}返事待ちの見積<span class="count">${due.length}件</span></h2><button type="button" class="btn small ghost" data-action="est-list">見積の一覧${icon("chevRight")}</button></div>
+    <div class="rows compact">${due.slice(0, 6).map(row).join("")}</div>
+    ${due.length > 6 || later || old ? `<p class="hint" style="margin-top:8px">${[due.length > 6 ? `ほかに${due.length - 6}件` : "", later ? `まだ日が浅い見積が${later}件` : "", old ? `${EST_OLD_DAYS}日より前の見積が${old}件` : ""].filter(Boolean).join("、")}あります。</p>` : ""}`;
+}
+
+/* ---------- 相談のきっかけ・連絡方法 ---------- */
+const PREV_SOURCE = "以前のお客様";
+const DEFAULT_SOURCES = ["ホームページ・検索", "Googleマップ", "AIの回答（ChatGPTなど）", "Threads・SNS", "YEG", "知人・友人", "他士業の紹介", "お客様の紹介", PREV_SOURCE, "その他"];
+const CONTACT_WAYS = ["LINE", "電話", "メール・フォーム", "来所・対面", "その他"];
+const sourceOptions = cur => `<option value="">（未入力）</option>${uniq([...S().sources, cur].filter(Boolean)).map(x => `<option value="${esc(x)}"${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("")}`;
+const contactOptions = cur => `<option value="">（未入力）</option>${uniq([...CONTACT_WAYS, cur].filter(Boolean)).map(x => `<option value="${esc(x)}"${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("")}`;
+/* 受任したか：帳票があれば帳票の状態、なければ案件の進み具合で見る */
+function isAccepted(c) {
+  const docs = invoicesOfCase(c.id);
+  if (docs.some(d => ["ordered", "invoiced", "paid"].includes(d.status))) return true;
+  if (["invoiced", "paid"].includes(c.billing) || c.appliedDate) return true;
+  if (docs.length && docs.every(d => d.status === "lost")) return false;
+  const first = S().statuses[0];
+  if (docs.some(d => d.status === "estimate")) return c.completed || statusOrder(c.status) >= Math.max(0, S().statuses.indexOf("申請済み"));
+  return c.completed || c.status !== first;
+}
+function sourceStats(y, by) {
+  const list = state.data.cases.filter(c => String(isoToYMD(c.createdAt)).startsWith(`${y}-`));
+  const fee = new Map();
+  billingItems().forEach(i => { if (i.case && ["invoiced", "paid"].includes(i.billing)) fee.set(i.case.id, (fee.get(i.case.id) || 0) + i.fee); });
+  const g = new Map();
+  list.forEach(c => {
+    const k = (by === "contact" ? c.contactBy : c.source) || "";
+    const x = g.get(k) || { n: 0, ok: 0, fee: 0 };
+    x.n++; if (isAccepted(c)) x.ok++; x.fee += fee.get(c.id) || 0;
+    g.set(k, x);
+  });
+  const rows = [...g.entries()].sort((a, b) => (a[0] === "") - (b[0] === "") || b[1].ok - a[1].ok || b[1].n - a[1].n);
+  return { rows, list, blank: list.filter(c => !(by === "contact" ? c.contactBy : c.source)) };
+}
+function moneySourceHTML(y) {
+  const by = state.sourceBy === "contact" ? "contact" : "source";
+  const { rows, list, blank } = sourceStats(y, by);
+  const T = rows.reduce((a, [, v]) => ({ n: a.n + v.n, ok: a.ok + v.ok, fee: a.fee + v.fee }), { n: 0, ok: 0, fee: 0 });
+  const pct = v => (v.n ? `${Math.round((v.ok / v.n) * 100)}%` : "—");
+  return `<div class="sec-head"><h2 class="sec-title">${icon("users")}どこから来た相談か（${y}年）</h2>
+      <div class="btn-row"><div class="seg" role="group" aria-label="集計の分け方"><button type="button" data-action="source-by" data-by="source" class="${by === "source" ? "active" : ""}">きっかけ</button><button type="button" data-action="source-by" data-by="contact" class="${by === "contact" ? "active" : ""}">連絡方法</button></div></div></div>
+    ${list.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>${by === "source" ? "知ったきっかけ" : "最初の連絡方法"}</th><th class="num">相談</th><th class="num">受任</th><th class="num">受任率</th><th class="num">報酬</th></tr></thead>
+      <tbody>${rows.map(([k, v]) => `<tr><td>${k ? esc(k) : `<span class="muted">未入力</span>`}</td><td class="num">${v.n}</td><td class="num">${v.ok}</td><td class="num">${pct(v)}</td><td class="num">${fmtYen(v.fee, "—")}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><td>合計</td><td class="num">${T.n}</td><td class="num">${T.ok}</td><td class="num">${pct(T)}</td><td class="num">${fmtYen(T.fee)}</td></tr></tfoot></table></div>
+      <p class="hint" style="margin-top:8px">${y}年に登録した案件を数えています。報酬は、そのうち請求済み・入金済みの分です。相談だけで終わった方も、案件に「相談中」で登録しておくと受任率が正しく出ます。</p>
+      ${blank.length ? `<div class="btn-row" style="margin-top:8px"><button type="button" class="btn small" data-action="source-fill">${icon("edit")}未入力の${blank.length}件をまとめて入れる</button></div>` : ""}`
+    : emptyBox(`${y}年に登録した案件はまだありません。`)}`;
+}
+/* 未入力の案件に、きっかけ・連絡方法をまとめて入れる */
+function openSourceFill() {
+  const y = state.moneyYear;
+  const list = state.data.cases.filter(c => String(isoToYMD(c.createdAt)).startsWith(`${y}-`) && (!c.source || !c.contactBy))
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  if (!list.length) { toast("未入力の案件はありません"); return; }
+  openModal({
+    title: `相談のきっかけを入れる（${list.length}件）`, size: "lg",
+    body: `<p class="hint" style="margin-bottom:10px">分かるものだけでかまいません。入れたところだけ保存します。</p>
+      <div class="sf-list">${list.map(c => `<div class="sf-row" data-id="${esc(c.id)}"><div class="sf-t"><b>${esc(c.title || "（無題）")}</b><span>${esc(caseClientName(c) || "顧客未設定")}　${fmtDate(isoToYMD(c.createdAt), { wd: false })}</span>${c.memoSections.referral.trim() ? `<span>メモ：${esc(c.memoSections.referral.trim().slice(0, 60))}</span>` : ""}</div>
+        <select class="select" data-k="source" aria-label="知ったきっかけ">${sourceOptions(c.source)}</select><select class="select" data-k="contactBy" aria-label="最初の連絡方法">${contactOptions(c.contactBy)}</select></div>`).join("")}</div>`,
+    foot: `<button type="button" class="btn" data-action="modal-close">キャンセル</button><button type="button" class="btn primary" data-sf-save>${icon("check")}保存する</button>`,
+    onMount: (m, mo) => {
+      $("[data-sf-save]", m).addEventListener("click", () => {
+        const val = $$(".sf-row", m).map(r => ({ id: r.dataset.id, source: $('[data-k="source"]', r).value, contactBy: $('[data-k="contactBy"]', r).value }));
+        mo.close();
+        let n = 0;
+        commit(data => {
+          val.forEach(v => { const c = data.cases.find(x => x.id === v.id); if (c && (c.source !== v.source || c.contactBy !== v.contactBy)) { c.source = v.source; c.contactBy = v.contactBy; n++; } });
+          return n > 0;
+        }, { undo: () => `${n}件に入れました` });
+      });
+    }
+  });
+}
+
+/* ---------- 完了の連絡に添える、口コミとご紹介のお願い ---------- */
+const reviewUrlOK = u => /^https:\/\/[^\s]+$/.test(String(u || "").trim());
+function askTexts({ review = false, refer = false } = {}) {
+  const r = S().review, out = [];
+  if (review && reviewUrlOK(r.url)) out.push(`もしよろしければ、今回のご感想をGoogleの口コミにお書きいただけますと励みになります。1、2行でもかまいません。\n${r.url.trim()}`);
+  if (refer) out.push("お知り合いの方で、許認可や開業の手続きにお困りの方がいらっしゃいましたら、ご紹介いただけますとうれしいです。ご相談は無料です。");
+  return out;
+}
+/* 同じお客様に、もう口コミをお願いしたか（経過記録から見る） */
+function reviewAskedOn(c) {
+  const same = state.data.cases.filter(x => x.id === c.id || (c.clientId && x.clientId === c.clientId));
+  const hit = same.flatMap(x => x.memoSections.process.split("\n")).filter(l => /口コミのお願いあり/.test(l)).map(l => (/^\[([^\]]+)\]/.exec(l) || [])[1] || "").sort();
+  return hit.length ? (hit[hit.length - 1] || "以前") : "";
+}
+
+/* ---------- 立替金の記録（案件ごと） ---------- */
+function normalizeCost(x = {}) {
+  const q = Number(x.qty), p = parseAmount(x.unitPrice);
+  return { id: String(x.id || uidC("co")), date: validYMD(x.date), name: String(x.name || ""), cat: String(x.cat || "立替金"), qty: Number.isFinite(q) && q > 0 ? q : 1, unit: String(x.unit || ""), unitPrice: p || 0, tag: String(x.tag || ""), reqId: String(x.reqId || ""), billed: Boolean(x.billed), billedTo: String(x.billedTo || "") };
+}
+const costAmt = k => Math.round(k.qty * k.unitPrice);
+const costSum = list => list.reduce((a, k) => a + costAmt(k), 0);
+const unbilledCosts = c => arr(c && c.costs).filter(k => !k.billed && costAmt(k) > 0);
+/* 請求が済んだ（または完了した）のに、請求に入っていない立替金がある案件 */
+function costLeaks() {
+  return state.data.cases.filter(c => (c.completed || ["invoiced", "paid"].includes(c.billing)) && unbilledCosts(c).length).map(c => ({ c, sum: costSum(unbilledCosts(c)) }));
+}
+/* 郵送請求1通ごとにまとめ、押すと内訳が開く */
+function costGroupsHTML(c, list) {
+  const state_ = ks => { const n = ks.filter(k => k.billed).length; return n === ks.length ? `請求に入れた${ks[0].billedTo && ks[0].billedTo !== "case" ? `（${esc(ks[0].billedTo)}）` : ""}` : n ? "一部入れた" : "まだ"; };
+  const line = k => `<button type="button" class="cost-line${k.billed ? " done" : ""}" data-action="cost-edit" data-id="${esc(c.id)}" data-cost="${esc(k.id)}"><span class="cl-n">${esc(k.name)}${k.qty !== 1 ? ` ×${k.qty}` : ""}</span><span class="cl-d">${fmtDate(k.date, { wd: false, empty: "" })}</span><span class="cl-a">${fmtYen(costAmt(k))}</span><span class="cl-s">${state_([k])}</span></button>`;
+  const done = new Set();
+  return list.map(k => {
+    if (!k.reqId) return line(k);
+    if (done.has(k.reqId)) return "";
+    done.add(k.reqId);
+    const ks = list.filter(x => x.reqId === k.reqId), r = mailReqById(k.reqId);
+    return `<details class="cost-group"><summary class="cost-line${ks.every(x => x.billed) ? " done" : ""}"><span class="cl-n">郵送請求：${esc(r ? r.to.name : "（記録なし）")}</span><span class="cl-d">${fmtDate(k.date, { wd: false, empty: "" })}</span><span class="cl-a">${fmtYen(costSum(ks))}</span><span class="cl-s">${state_(ks)}</span></summary>${ks.map(line).join("")}</details>`;
+  }).join("");
+}
+function caseCostsHTML(c) {
+  const list = arr(c.costs).slice().sort((a, b) => Number(a.billed) - Number(b.billed) || String(b.date).localeCompare(String(a.date)));
+  const un = unbilledCosts(c);
+  return `<div class="cost-box">
+    <div class="field-label">立替金の記録${un.length ? `<span class="badge amber" style="margin-left:6px">請求に入れていない分 ${fmtYen(costSum(un))}</span>` : ""}</div>
+    ${list.length ? `<div class="cost-list">${costGroupsHTML(c, list)}</div>` : `<p class="hint">小為替・レターパック・証紙など、立て替えた分を残しておけます。郵送ラベルを印刷したときは自動で入ります。</p>`}
+    ${c.archived ? "" : `<div class="btn-row" style="margin-top:8px">${un.length ? `<button type="button" class="btn small primary" data-action="cost-bill" data-id="${esc(c.id)}">${icon("invoice")}見積・請求書に入れる</button>` : ""}<button type="button" class="btn small ghost" data-action="cost-new" data-id="${esc(c.id)}">${icon("plus")}立替金を記録</button></div>`}
+  </div>`;
+}
+function openCostForm(caseId, costId = "") {
+  const c = caseById(caseId);
+  if (!c) return;
+  const cur = costId ? c.costs.find(k => k.id === costId) : null;
+  const k0 = cur || normalizeCost({ date: todayYMD() });
+  const master = state.data.docsMaster.exp;
+  openModal({
+    title: cur ? "立替金の記録" : "立替金を記録", size: "sm",
+    body: `<form id="costForm" novalidate autocomplete="off"><div class="form-grid">
+      <label class="field full"><span class="label">内容</span><input class="input" name="name" list="costNames" value="${esc(k0.name)}" placeholder="例：レターパックライト">${datalistHTML("costNames", master.map(x => x.name))}</label>
+      <label class="field"><span class="label">単価（円）</span><input class="input" name="unitPrice" inputmode="numeric" value="${k0.unitPrice || ""}"></label>
+      <label class="field"><span class="label">数量</span><input class="input" name="qty" type="number" min="1" step="1" value="${k0.qty}"></label>
+      <label class="field"><span class="label">支払った日</span><input class="input" type="date" name="date" value="${esc(k0.date)}"></label>
+      <div class="field"><span class="label">合計</span><div class="sum-box" id="costSumBox"></div></div>
+      <label class="ml-check field full"><input type="checkbox" name="billed"${k0.billed ? " checked" : ""}> もう見積・請求書に入れた</label>
+    </div></form>`,
+    foot: `${cur ? `<button type="button" class="btn danger" data-cost-del>${icon("trash")}削除</button><span style="flex:1"></span>` : ""}<button type="button" class="btn" data-action="modal-close">キャンセル</button><button type="submit" form="costForm" class="btn primary">${icon("check")}${cur ? "更新する" : "記録する"}</button>`,
+    onMount: (m, mo) => {
+      const form = $("#costForm", m), f = form.elements;
+      const hit = () => master.find(x => x.name === f.name.value.trim());
+      const read = () => normalizeCost({ ...k0, name: f.name.value.trim(), unitPrice: f.unitPrice.value, qty: f.qty.value, date: f.date.value, billed: f.billed.checked, billedTo: f.billed.checked ? k0.billedTo : "", cat: (hit() || k0).cat, unit: (hit() || k0).unit });
+      const sum = () => { $("#costSumBox", form).textContent = fmtYen(costAmt(read())); };
+      f.name.addEventListener("change", () => { const x = hit(); if (x && x.price && !parseAmount(f.unitPrice.value)) f.unitPrice.value = x.price; sum(); });
+      form.addEventListener("input", sum); sum();
+      m.addEventListener("click", e => { if (e.target.closest("[data-cost-del]")) { mo.close(); commit(data => { const x = data.cases.find(y => y.id === caseId); x.costs = x.costs.filter(y => y.id !== k0.id); x.updatedAt = nowISO(); return true; }, { undo: "立替金の記録を削除しました" }); } });
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const k = read();
+        if (!k.name) { toast("内容を入れてください", { type: "error" }); f.name.focus(); return; }
+        if (!k.unitPrice) { toast("金額を入れてください", { type: "error" }); f.unitPrice.focus(); return; }
+        mo.close();
+        commit(data => { const x = data.cases.find(y => y.id === caseId); if (cur) x.costs = x.costs.map(y => (y.id === k.id ? k : y)); else x.costs.push(k); x.updatedAt = nowISO(); return true; }, { message: "立替金を記録しました" });
+      });
+    }
+  });
+}
+/* 同じ名前・同じ単価の行は、数量をまとめる */
+function mergeCostLines(list) {
+  const out = [];
+  list.forEach(k => { const s = out.find(x => x.name === k.name && x.unitPrice === k.unitPrice); if (s) s.qty += k.qty; else out.push({ cat: k.cat, name: k.name, qty: k.qty, unit: k.unit, unitPrice: k.unitPrice, taxable: false }); });
+  return out;
+}
+/* 立替金を、見積・請求書の立替金の欄に入れる */
+function openBillCosts(caseId) {
+  const c = caseById(caseId);
+  if (!c) return;
+  const un = unbilledCosts(c);
+  if (!un.length) { toast("請求に入れていない立替金はありません"); return; }
+  const rows = [];
+  un.forEach(k => { const g = rows.find(x => x[0].name === k.name && x[0].unitPrice === k.unitPrice && x[0].tag === k.tag); if (g) g.push(k); else rows.push([k]); });
+  const rank = { ordered: 0, estimate: 1, invoiced: 2 };
+  const docs = invoicesOfCase(c.id).filter(d => rank[d.status] !== undefined).sort((a, b) => rank[a.status] - rank[b.status] || (b.updatedAt || 0) - (a.updatedAt || 0));
+  const any = invoicesOfCase(c.id).some(d => d.status !== "lost");
+  openModal({
+    title: "立替金を見積・請求書に入れる",
+    body: `<div id="billForm"><div class="field"><span class="label">入れるもの</span><div class="bill-list">${rows.map((g, n) => `<label class="check-item"><input type="checkbox" data-bill value="${n}"${g[0].tag === "extra" ? "" : " checked"}><span class="check-text">${esc(g[0].name)}${g.reduce((a, k) => a + k.qty, 0) !== 1 ? ` ×${g.reduce((a, k) => a + k.qty, 0)}` : ""}${g[0].tag === "extra" ? `<span class="hint">　おつりが分かってから入れてください</span>` : ""}</span><span class="cl-a">${fmtYen(costSum(g))}</span></label>`).join("")}</div></div>
+      <label class="field" style="margin-top:12px"><span class="label">入れる先</span><select class="select" id="billTo">${docs.map(d => `<option value="${esc(d.id)}">${esc(`No.${d.docNo || "-"}　${Docs.statusLabel(d.status)}　${d.subject || "（件名なし）"}　${fmtYen(Docs.calcTotals(d).grand)}`)}</option>`).join("")}<option value="__new">新しい見積・請求書を作る</option>${any ? "" : `<option value="__case">帳票は作らず、案件の実費に足す</option>`}</select></label>
+      <div id="billNote"></div></div>`,
+    foot: `<button type="button" class="btn" data-action="modal-close">キャンセル</button><button type="button" class="btn primary" data-bill-ok>${icon("check")}入れる</button>`,
+    onMount: (m, mo) => {
+      const pick = () => { return $$("[data-bill]:checked", m).flatMap(x => rows[+x.value]); };
+      const note = () => {
+        const d = docs.find(x => x.id === $("#billTo", m).value), sel = pick();
+        const now = d ? d.exps.filter(x => x.name || x.unitPrice) : [];
+        const same = now.filter(x => sel.some(k => k.name === x.name));
+        $("#billNote", m).innerHTML = `<p class="bill-sum">合計 <b>${fmtYen(costSum(sel))}</b>${d ? `　→　入れたあとの金額 <b>${fmtYen(Docs.calcTotals(d).grand + costSum(sel))}</b>` : ""}</p>
+          ${now.length ? `<p class="hint">今入っている立替金：${now.map(x => `${esc(x.name || "（名前なし）")} ${fmtYen(x.qty * x.unitPrice)}`).join("、")}</p>` : ""}
+          ${same.length ? `<p class="hint warn">同じ名前の立替金がもう入っています。二重にならないか確かめてください。</p>` : ""}
+          ${d && d.status === "invoiced" ? `<p class="hint warn">この請求書は発行済みです。金額が変わるので、お客様への出し直しが必要です。</p>` : ""}`;
+        $("[data-bill-ok]", m).disabled = !sel.length;
+      };
+      m.addEventListener("change", note); note();
+      $("[data-bill-ok]", m).addEventListener("click", () => {
+        const sel = pick(), to = $("#billTo", m).value, lines = mergeCostLines(sel);
+        const mark = label => { const x = state.data.cases.find(y => y.id === caseId); if (!x) return; x.costs.forEach(k => { if (sel.some(s => s.id === k.id)) { k.billed = true; k.billedTo = label; } }); x.updatedAt = nowISO(); };
+        if (to === "__case") {
+          mo.close();
+          commit(() => { const x = state.data.cases.find(y => y.id === caseId); x.expense = (x.expense || 0) + costSum(sel); mark("case"); return true; }, { undo: `立替金${fmtYen(costSum(sel))}を案件の実費に足しました` });
+          return;
+        }
+        const res = to === "__new" ? Docs.newWithExps({ caseId, clientId: c.clientId, subject: c.title }, lines) : Docs.addExps(to, lines);
+        if (!res) return;
+        mark(res.docNo || "帳票"); persist(); mo.close(); renderAll();
+        toast(`立替金${fmtYen(costSum(sel))}を No.${res.docNo || "-"} に入れました`, { action: "帳票を開く", onAction: () => Docs.openDoc(res.id) });
+      });
+    }
+  });
+}
+/* 請求書を出すときに、立替金の入れ忘れを知らせる */
+async function invoiceWithCosts(id) {
+  const d = state.data.invoices.find(x => x.id === id);
+  const c = d && d.caseId ? caseById(d.caseId) : null;
+  const un = c ? unbilledCosts(c) : [];
+  if (un.length) {
+    const go = await askConfirm({ title: "まだ請求に入れていない立替金があります", message: `${mergeCostLines(un).map(k => `・${k.name}${k.qty !== 1 ? ` ×${k.qty}` : ""}　${fmtYen(costAmt(k))}`).join("\n")}\n\n合計 ${fmtYen(costSum(un))}。先に入れますか？`, ok: "先に入れる", extra: "入れずに発行する", cancel: "やめる" });
+    if (!go) return;
+    if (go !== "extra") { openBillCosts(c.id); return; }
+  }
+  Docs.markInvoiced(id);
+}
+function costNotice(caseId) {
+  const c = caseById(caseId), un = unbilledCosts(c);
+  if (un.length) setTimeout(() => toast(`まだ請求に入れていない立替金が${fmtYen(costSum(un))}あります`, { action: "入れる", onAction: () => openBillCosts(caseId), timeout: 12000 }), 900);
+}
+
+/* ---------- 郵送請求の中身（交付請求書・小為替・立替金） ---------- */
+/* 定額小為替の金種。手数料の額は目安で、役場ごとに直した額を覚える */
+const KAWASE = [1000, 750, 500, 450, 400, 350, 300, 250, 200, 150, 100, 50];
+const CERT_FEE = { juminhyo: 300, mibun: 300, tokinai: 300, koseki: 450, fuhyo: 300, nozei_shi: 300, hyoka: 300 };
+const INSHI_KINDS = ["tokinai", "tokijiko", "nozei_koku"];   // 小為替ではなく収入印紙で納めるもの
+const POST_KINDS = { lpl: "レターパックライト", lpp: "レターパックプラス", other: "切手など", none: "なし" };
+const KOKEN_FORM_URL = "https://www.moj.go.jp/ONLINE/GUARDIAN/7-1.html";
+const strOf = v => String(v == null ? "" : v);
+function normPack(x) {
+  if (!x || typeof x !== "object") return null;
+  const persons = {};
+  Object.entries(x.persons && typeof x.persons === "object" ? x.persons : {}).forEach(([k, p]) => { if (p && typeof p === "object") persons[k] = { address: strOf(p.address), honseki: strOf(p.honseki), hittousha: strOf(p.hittousha), birth: strOf(p.birth) }; });
+  return { ok: Boolean(x.ok), date: validYMD(x.date), purpose: strOf(x.purpose), dest: strOf(x.dest), extra: Math.max(0, parseAmount(x.extra) || 0),
+    out: POST_KINDS[x.out] ? x.out : "lpl", ret: POST_KINDS[x.ret] ? x.ret : "lpl", outYen: Math.max(0, parseAmount(x.outYen) || 0), retYen: Math.max(0, parseAmount(x.retYen) || 0), persons };
+}
+function normPost(x) {
+  const p = x && typeof x === "object" ? x : {};
+  const yen = (v, d) => { const n = parseAmount(v); return n == null || n < 0 ? d : n; };
+  return { kfee: yen(p.kfee, 200), lpl: yen(p.lpl, 430), lpp: yen(p.lpp, 600), out: POST_KINDS[p.out] ? p.out : "lpl", ret: POST_KINDS[p.ret] ? p.ret : "lpl" };
+}
+/* 金額ぴったりになる小為替の、いちばん枚数の少ない組み合わせ */
+function kawaseFor(total) {
+  const t = Math.ceil(Math.max(0, total) / 50);
+  if (!t) return { list: [], n: 0, sum: 0 };
+  const big = Math.max(0, Math.floor((t - 80) / 20)), rest = t - big * 20;   // 大きい額は、まず1,000円で埋める
+  const best = Array(rest + 1).fill(Infinity), use = Array(rest + 1).fill(0);
+  best[0] = 0;
+  for (let i = 1; i <= rest; i++) KAWASE.forEach(k => { const u = k / 50; if (u <= i && best[i - u] + 1 < best[i]) { best[i] = best[i - u] + 1; use[i] = u; } });
+  const cnt = new Map(big ? [[1000, big]] : []);
+  for (let i = rest; i > 0; i -= use[i]) cnt.set(use[i] * 50, (cnt.get(use[i] * 50) || 0) + 1);
+  const list = [...cnt.entries()].sort((a, b) => b[0] - a[0]);
+  return { list, n: list.reduce((a, [, n]) => a + n, 0), sum: t * 50 };
+}
+const kawaseText = k => k.list.map(([y, n]) => `${y.toLocaleString("ja-JP")}円×${n}枚`).join("、");
+const feeKey = (code, kind) => `${code}|${kind}`;
+const feeOf = (i, code) => (i.fee != null ? i.fee : (ML().fees[feeKey(code, i.kind)] ?? CERT_FEE[i.kind] ?? null));
+/* その人・その証明書の委任状（案件にひも付いたもの） */
+function poaForItem(i, caseId) {
+  const same = (a, b) => clientNameKey(a) === clientNameKey(b);
+  return poasOfCase(caseId).find(r => certKindOfPoa(r.doc) === i.kind && arr(r.doc.persons).some(p => same(p.kind === "corp" ? p.corp : p.name, i.who))) || null;
+}
+const poaItemVal = (rec, re) => { const it = rec && arr(rec.doc.items).find(x => re.test(x.label || "") && String(x.value || "").trim()); return it ? String(it.value).trim() : ""; };
+/* 請求する内容の書き方：委任状の「記」の文面をそのまま使う */
+function detailOfItem(i, caseId) {
+  const rec = poaForItem(i, caseId);
+  if (!rec) return certLabelOf(i);
+  const skip = /通数|使用目的|請求先|提出先|連絡先/;
+  const rows = arr(rec.doc.items).filter(x => String(x.value || "").trim() && !skip.test(x.label || ""));
+  const text = rows.map(x => (/^(請求する証明書|証明の種類)$/.test(String(x.label || "").trim()) ? String(x.value).trim() : `${String(x.label || "").trim()}：${String(x.value).trim()}`)).join("\n");
+  return text || certLabelOf(i);
+}
+const copiesOf = rec => { const m = /(\d+)\s*通/.exec(poaItemVal(rec, /通数/).normalize("NFKC")); return m ? clamp(+m[1], 1, 99) : 1; };
+function personInfoOf(who, caseId) {
+  const out = { address: "", honseki: "", hittousha: "", birth: "", corp: false, rep: "" };
+  const fill = o => ["address", "honseki", "hittousha", "birth", "rep"].forEach(k => { if (!out[k] && o[k]) out[k] = String(o[k]).trim(); });
+  const key = clientNameKey(who);
+  poasOfCase(caseId).forEach(r => arr(r.doc.persons).forEach(p => { if (clientNameKey(p.kind === "corp" ? p.corp : p.name) === key) { if (p.kind === "corp") out.corp = true; fill({ address: p.address, honseki: p.honseki, hittousha: p.hittousha, birth: p.birth, rep: p.kind === "corp" ? [p.title, p.name].filter(Boolean).join("　") : "" }); } }));
+  const cl = state.data.clients.find(c => clientNameKey(c.name) === key);
+  if (cl) { if (cl.type === "法人") out.corp = true; fill({ address: cl.address, honseki: cl.honseki, hittousha: cl.hittousha, birth: cl.birth, rep: [cl.repTitle, cl.repName].filter(Boolean).join("　") }); }
+  return out;
+}
+/* 1通分（印刷リストの1件／戻り待ちの1件）の中身を、足りないところを補って作る */
+function packView(q) {
+  const P = ML().post, pk = normPack(q.pack) || {};
+  const c = caseById(q.caseId);
+  const m = mlData().byCode[q.code];
+  const sp = Boolean(m && m.sp);
+  const items = arr(q.items).filter(i => i.kind || i.label).map(i => {
+    const rec = poaForItem(i, q.caseId);
+    return { ...i, n: i.n || copiesOf(rec), fee: feeOf(i, q.code), detail: i.detail || detailOfItem(i, q.caseId), pay: INSHI_KINDS.includes(i.kind) ? "inshi" : "kawase", hasPoa: Boolean(rec), rec };
+  });
+  const recs = items.map(i => i.rec).filter(Boolean);
+  const purpose = pk.purpose || recs.map(r => poaItemVal(r, /使用目的/)).find(Boolean) || (c ? `${c.title}の添付書類として提出するため` : "");
+  const dest = pk.dest || recs.map(r => poaItemVal(r, /提出先/)).find(Boolean) || (c ? c.office : "");
+  const whos = uniq(items.map(i => i.who || ""));
+  const persons = whos.map(who => { const b = personInfoOf(who, q.caseId), s = (pk.persons || {})[who]; return { who, corp: b.corp, rep: b.rep, ...(s || { address: b.address, honseki: b.honseki, hittousha: b.hittousha, birth: b.birth }) }; });
+  const v = { q, sp, muni: m, items, persons, purpose, dest, date: pk.date || todayYMD(), extra: pk.extra || 0, ok: Boolean(pk.ok), out: pk.out || P.out, ret: q.ret === false ? "none" : (pk.ret || P.ret), outYen: pk.outYen || 0, retYen: pk.retYen || 0 };
+  return packCalc(v);
+}
+function packCalc(v) {
+  const P = ML().post;
+  const yen = (k, other) => (k === "lpl" ? P.lpl : k === "lpp" ? P.lpp : k === "other" ? other : 0);
+  const sum = pay => v.items.filter(i => i.pay === pay).reduce((a, i) => a + i.n * (i.fee || 0), 0);
+  v.kTotal = sum("kawase") + (v.sp ? 0 : v.extra);
+  v.inshi = sum("inshi");
+  v.kawase = kawaseFor(v.kTotal);
+  v.kfee = v.kawase.n * P.kfee;
+  v.outCost = yen(v.out, v.outYen); v.retCost = yen(v.ret, v.retYen);
+  v.total = v.kawase.sum + v.kfee + v.inshi + v.outCost + v.retCost;
+  v.noFee = v.items.filter(i => i.fee == null);
+  return v;
+}
+/* 案件に残す立替金の明細 */
+function packCosts(v, reqId, date) {
+  const P = ML().post, out = [];
+  const add = (name, cat, qty, unit, unitPrice, tag) => { if (qty > 0 && unitPrice > 0) out.push(normalizeCost({ date, name, cat, qty, unit, unitPrice, tag, reqId })); };
+  const g = new Map();
+  v.items.forEach(i => { const k = `${certLabelOf(i)}|${i.fee || 0}`; g.set(k, (g.get(k) || 0) + i.n); });
+  g.forEach((n, k) => { const at = k.lastIndexOf("|"); add(k.slice(0, at), "登記簿等公文書取得", n, "通", +k.slice(at + 1), "cert"); });
+  const diff = v.kawase.sum - (v.kTotal - v.extra);   // 多めに入れた分（50円単位への切り上げも含む）
+  if (!v.sp && diff > 0) add("定額小為替（多めに同封した分）", "登記簿等公文書取得", 1, "式", diff, "extra");
+  add("定額小為替の発行手数料", "手数料", v.kawase.n, "枚", P.kfee, "kfee");
+  const post = [[v.out, v.outCost], [v.ret, v.retCost]].filter(([k, y]) => k !== "none" && y > 0);
+  const pg = new Map();
+  post.forEach(([k, y]) => { const key = `${k === "other" ? "郵便料金（切手など）" : POST_KINDS[k]}|${y}`; pg.set(key, (pg.get(key) || 0) + 1); });
+  pg.forEach((n, k) => { const [name, y] = k.split("|"); add(name, "郵送料", n, "通", +y, "post"); });
+  return out;
+}
+/* 郵送請求の記録から、案件の立替金を作り直す（請求済みの行は触らない） */
+function syncReqCosts(r) {
+  const c = state.data.cases.find(x => x.id === r.caseId);
+  if (!c || !r.pack || !r.pack.ok) return 0;
+  if (c.costs.some(k => k.reqId === r.id && k.billed)) return -1;
+  const lines = packCosts(packView(r), r.id, r.sentDate || todayYMD());
+  c.costs = [...c.costs.filter(k => k.reqId !== r.id), ...lines];
+  c.updatedAt = nowISO();
+  return costSum(lines);
+}
+const reqCostSum = r => { const c = caseById(r.caseId); return c ? costSum(arr(c.costs).filter(k => k.reqId === r.id)) : 0; };
+
+/* 中身の確認画面：list は印刷リストの行、または戻り待ちの記録 */
+function openPack(list, { from = "queue" } = {}) {
+  const envs = list.filter(q => q && q.toUse !== false && arr(q.items).length).map(packView);
+  if (!envs.length) { toast("請求するものが入っている宛先がありません。ラベルの「請求するもの」を選んでください", { type: "error" }); return; }
+  const groups = [];
+  envs.forEach(v => { const id = v.q.caseId || ""; let g = groups.find(x => x.id === id); if (!g) { g = { id, purpose: v.purpose, dest: v.dest }; groups.push(g); } v.g = g; if (!g.purpose) g.purpose = v.purpose; if (!g.dest) g.dest = v.dest; });
+  const needHonseki = its => its.some(i => ["mibun", "koseki", "fuhyo", "juminhyo"].includes(i.kind));
+  const postSel = (k, cur) => `<select class="select" data-pk="${k}">${Object.entries(POST_KINDS).map(([a, b]) => `<option value="${a}"${a === cur ? " selected" : ""}>${b}${ML().post[a] ? ` ${ML().post[a]}円` : ""}</option>`).join("")}</select>`;
+  const envHTML = (v, n) => `<section class="pk-env" data-n="${n}">
+      <div class="pk-head"><b>${esc(v.q.to.name)}</b>${v.q.to.dept ? `<span>${esc(v.q.to.dept)}</span>` : ""}</div>
+      ${v.persons.map((p, pn) => { const its = v.items.filter(i => (i.who || "") === p.who); return `<div class="pk-person" data-p="${pn}">
+        <div class="pk-name">${esc(p.who || "（だれの分か未記入）")}</div>
+        ${v.sp ? "" : `<div class="pk-fields">
+          <label class="field w2"><span class="label">${p.corp ? "所在地" : "住所"}</span><input class="input" data-pf="address" value="${esc(p.address)}"></label>
+          ${p.corp ? "" : `${needHonseki(its) ? `<label class="field w2"><span class="label">本籍</span><input class="input" data-pf="honseki" value="${esc(p.honseki)}"></label><label class="field"><span class="label">筆頭者</span><input class="input" data-pf="hittousha" value="${esc(p.hittousha)}"></label>` : ""}<label class="field"><span class="label">生年月日</span><input class="input" data-pf="birth" value="${esc(p.birth)}"></label>`}
+        </div>`}
+        ${its.map(i => `<div class="pk-item" data-i="${esc(i.id)}">${v.sp ? `<div class="pk-det">${esc(certLabelOf(i))}</div>` : `<textarea class="textarea" data-if="detail" rows="${clamp(i.detail.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 40)), 0), 1, 6)}" aria-label="請求する証明書の内容">${esc(i.detail)}</textarea>`}
+          <label>通数<input class="input" type="number" min="1" max="99" data-if="n" value="${i.n}"></label><label>1通<input class="input" inputmode="numeric" data-if="fee" value="${i.fee ?? ""}" placeholder="金額">円</label></div>`).join("")}</div>`; }).join("")}
+      <div class="pk-post">
+        ${v.sp ? "" : `<label class="field"><span class="label">小為替を多めに入れる額（円）</span><input class="input" inputmode="numeric" data-pk="extra" value="${v.extra || ""}" placeholder="0"></label>`}
+        <label class="field"><span class="label">送る封筒</span>${postSel("out", v.out)}<input class="input" inputmode="numeric" data-pk="outYen" value="${v.outYen || ""}" placeholder="金額（円）"${v.out === "other" ? "" : " hidden"}></label>
+        <label class="field"><span class="label">返信用の封筒</span>${postSel("ret", v.ret)}<input class="input" inputmode="numeric" data-pk="retYen" value="${v.retYen || ""}" placeholder="金額（円）"${v.ret === "other" ? "" : " hidden"}></label>
+      </div>
+      <div class="pk-sum" data-sum></div>
+      ${v.sp ? `<p class="hint">申請書は法務局の決まった様式を使うので、ここでは作りません。<a class="linkish" href="${KOKEN_FORM_URL}" target="_blank" rel="noopener">法務省の様式を開く</a></p>` : ""}
+      ${v.q.ret !== false && v.q.retTo === "home" ? `<p class="hint">返信用の送り先は自宅です。役場によっては、本人確認書類や事務所の住所にしか送れないことがあります。</p>` : ""}
+    </section>`;
+  const sheets = envs.filter(v => !v.sp).reduce((a, v) => a + v.persons.length, 0);
+  openModal({
+    title: from === "queue" ? `交付請求書・小為替（${envs.length}通分）` : `交付請求書・立替金（${envs[0].q.to.name}）`, size: "lg",
+    body: `<div id="pkForm">
+      ${groups.map((g, n) => `<div class="pk-common" data-g="${n}">${groups.length > 1 ? `<div class="field-label">${esc(g.id && caseById(g.id) ? caseById(g.id).title : "案件なし")}</div>` : ""}<div class="form-grid"><label class="field"><span class="label">使用目的</span><input class="input" data-gf="purpose" value="${esc(g.purpose)}" placeholder="例：古物商許可申請に添付するため"></label><label class="field"><span class="label">提出先</span><input class="input" data-gf="dest" value="${esc(g.dest)}" placeholder="例：広島中央警察署"></label></div></div>`).join("")}
+      <label class="field" style="max-width:200px;margin:10px 0"><span class="label">請求書の日付</span><input class="input" type="date" id="pkDate" value="${esc(envs[0].date)}"></label>
+      <p class="hint" style="margin-bottom:10px">手数料は目安です。市区町村で違うので、公式サイトで確かめて直してください。直した額は、その役場の額として覚えます。</p>
+      ${envs.map(envHTML).join("")}
+      <div class="pk-total" id="pkTotal"></div>
+      <details class="pk-price"><summary class="linkish">小為替の発行手数料・レターパックの料金を変える</summary><div class="form-grid cols-3" style="margin-top:8px">
+        <label class="field"><span class="label">小為替の発行手数料（1枚）</span><input class="input" inputmode="numeric" data-pp="kfee" value="${ML().post.kfee}"></label><label class="field"><span class="label">レターパックライト</span><input class="input" inputmode="numeric" data-pp="lpl" value="${ML().post.lpl}"></label><label class="field"><span class="label">レターパックプラス</span><input class="input" inputmode="numeric" data-pp="lpp" value="${ML().post.lpp}"></label></div></details>
+      <p class="hint" style="margin-top:10px">交付請求書は、どの役場にも送れる共通の形です。役場に決まった様式があるときは、そちらを使ってください。</p>
+    </div>`,
+    foot: `<button type="button" class="btn" data-action="modal-close">閉じる</button><span class="grow"></span><button type="button" class="btn" data-pk-save>${icon("save")}保存だけする</button><button type="button" class="btn primary" data-pk-print>${icon("print")}${sheets ? `交付請求書${sheets}枚と封入チェック表を印刷` : "封入チェック表を印刷"}</button>`,
+    onMount: (m, mo) => {
+      const form = $("#pkForm", m);
+      const read = () => {
+        const P = ML().post;
+        $$("[data-pp]", form).forEach(x => { const n = parseAmount(x.value); if (n != null) P[x.dataset.pp] = n; });
+        $$("[data-g]", form).forEach(el => { const g = groups[+el.dataset.g]; $$("[data-gf]", el).forEach(x => { g[x.dataset.gf] = x.value.trim(); }); });
+        const date = validYMD($("#pkDate", form).value) || todayYMD();
+        $$(".pk-env", form).forEach(el => {
+          const v = envs[+el.dataset.n];
+          v.date = date; v.purpose = v.g.purpose; v.dest = v.g.dest;
+          $$("[data-pk]", el).forEach(x => { const k = x.dataset.pk; v[k] = k === "out" || k === "ret" ? x.value : Math.max(0, parseAmount(x.value) || 0); });
+          $$(".pk-person", el).forEach(pe => $$("[data-pf]", pe).forEach(x => { v.persons[+pe.dataset.p][x.dataset.pf] = x.value.trim(); }));
+          $$(".pk-item", el).forEach(ie => { const i = v.items.find(x => x.id === ie.dataset.i); $$("[data-if]", ie).forEach(x => { const k = x.dataset.if; i[k] = k === "detail" ? x.value.trim() : k === "n" ? clamp(toIntOrNull(x.value) || 1, 1, 99) : parseAmount(x.value); }); });
+          packCalc(v);
+        });
+      };
+      const draw = () => {
+        $$(".pk-env", form).forEach(el => {
+          const v = envs[+el.dataset.n];
+          $('[data-pk="outYen"]', el).hidden = v.out !== "other"; $('[data-pk="retYen"]', el).hidden = v.ret !== "other";
+          $("[data-sum]", el).innerHTML = `${v.kawase.n ? `<div>定額小為替 <b>${fmtYen(v.kawase.sum)}</b>（${kawaseText(v.kawase)}）　発行手数料 ${fmtYen(v.kfee)}</div>` : ""}${v.inshi ? `<div>収入印紙 <b>${fmtYen(v.inshi)}</b></div>` : ""}<div>この1通にかかるお金 <b>${fmtYen(v.total)}</b></div>${v.noFee.length ? `<div class="warn">手数料が空欄のものがあります：${esc(uniq(v.noFee.map(certLabelOf)).join("、"))}</div>` : ""}${v.kTotal % 50 ? `<div class="warn">小為替は50円単位なので、${v.kawase.sum - v.kTotal}円多く入ります。</div>` : ""}`;
+        });
+        const t = buyList(envs);
+        $("#pkTotal", form).innerHTML = `<div class="field-label">郵便局などで用意するもの（${envs.length}通分）</div>${t.rows.map(([a, b, y]) => `<div class="pk-buy"><span>${esc(a)}</span><span>${esc(b)}</span><span>${fmtYen(y)}</span></div>`).join("")}<div class="pk-buy total"><span>合計</span><span></span><span>${fmtYen(t.sum)}</span></div>`;
+      };
+      const save = () => {
+        read();
+        const L = ML();
+        let sum = 0, locked = false;
+        envs.forEach(v => {
+          const t = from === "queue" ? L.queue.find(x => x.id === v.q.id) : mailReqById(v.q.id);
+          if (!t) return;
+          const persons = {};
+          v.persons.forEach(p => { persons[p.who] = { address: p.address, honseki: p.honseki, hittousha: p.hittousha, birth: p.birth }; });
+          t.pack = normPack({ ok: !v.noFee.length, date: v.date, purpose: v.purpose, dest: v.dest, extra: v.extra, out: v.out, ret: v.ret, outYen: v.outYen, retYen: v.retYen, persons });
+          t.items.forEach(i => { const x = v.items.find(y => y.id === i.id); if (!x) return; i.n = x.n; i.fee = x.fee; i.detail = x.detail === detailOfItem(i, t.caseId) ? "" : x.detail; if (x.fee != null && i.kind) { if (x.fee === (CERT_FEE[i.kind] ?? null)) delete L.fees[feeKey(t.code, i.kind)]; else L.fees[feeKey(t.code, i.kind)] = x.fee; } });
+          if (v.out !== "none") L.post.out = v.out;
+          if (v.ret !== "none") L.post.ret = v.ret;
+          if (from === "req") { const n = syncReqCosts(t); if (n < 0) locked = true; else sum += n; t.updatedAt = nowISO(); }
+        });
+        persist();
+        renderAll();
+        return { sum, locked };
+      };
+      const again = () => { read(); draw(); };
+      form.addEventListener("input", again); form.addEventListener("change", again); again();
+      const grow = t => { t.style.height = "auto"; t.style.height = `${t.scrollHeight + 2}px`; };
+      requestAnimationFrame(() => $$("textarea", form).forEach(grow));
+      form.addEventListener("input", e => { if (e.target.matches("textarea")) grow(e.target); });
+      $("[data-pk-save]", m).addEventListener("click", () => {
+        const { sum, locked } = save(); mo.close();
+        toast(locked ? "保存しました。立替金はもう請求に入れてあるので、金額は変えていません" : from === "req" && sum ? `保存しました。立替金${fmtYen(sum)}を案件に記録しました` : "保存しました");
+      });
+      $("[data-pk-print]", m).addEventListener("click", async () => {
+        save(); mo.close();
+        await printA4(`${envs.filter(v => !v.sp).map(applyPagesHTML).join("")}${packCheckHTML(envs)}`, "交付請求書");
+      });
+    }
+  });
+}
+const inshiText = envs => { const g = new Map(); envs.forEach(v => v.items.forEach(i => { if (i.pay === "inshi" && i.fee) g.set(i.fee, (g.get(i.fee) || 0) + i.n); })); return [...g].map(([y, n]) => `${y.toLocaleString("ja-JP")}円×${n}枚`).join("、"); };
+/* 買いそろえるものの合計 */
+function buyList(envs) {
+  const P = ML().post, rows = [];
+  const k = new Map(); let kn = 0, ks = 0;
+  envs.forEach(v => { v.kawase.list.forEach(([y, n]) => k.set(y, (k.get(y) || 0) + n)); kn += v.kawase.n; ks += v.kawase.sum; });
+  if (kn) { rows.push(["定額小為替", [...k.entries()].sort((a, b) => b[0] - a[0]).map(([y, n]) => `${y.toLocaleString("ja-JP")}円×${n}枚`).join("、"), ks]); rows.push(["小為替の発行手数料", `${P.kfee}円×${kn}枚`, kn * P.kfee]); }
+  const inshi = envs.reduce((a, v) => a + v.inshi, 0);
+  if (inshi) rows.push(["収入印紙", inshiText(envs), inshi]);
+  ["lpl", "lpp"].forEach(t => { const n = envs.reduce((a, v) => a + (v.out === t ? 1 : 0) + (v.ret === t ? 1 : 0), 0); if (n) rows.push([POST_KINDS[t], `${P[t]}円×${n}枚`, n * P[t]]); });
+  const other = envs.reduce((a, v) => a + (v.out === "other" ? v.outYen : 0) + (v.ret === "other" ? v.retYen : 0), 0);
+  if (other) rows.push(["切手など", "", other]);
+  return { rows, sum: rows.reduce((a, r) => a + r[2], 0) };
+}
+/* 宛名：市長・区長・町長・村長 */
+const headOf = v => (v.muni && !v.sp ? `${v.muni.n}長　様` : `${v.q.to.name}　御中`);
+const wDate = ymd => { const d = parseYMD(ymd); if (!d) return ""; const y = d.getFullYear() - 2018; return `令和${y === 1 ? "元" : y}年${d.getMonth() + 1}月${d.getDate()}日`; };
+/* 交付請求書（1人1枚） */
+function applyPagesHTML(v) {
+  const o = S().office || {}, ret = mlReturnInfo(v.q.retTo === "home" ? "home" : "office");
+  const row = (l, x) => `<tr><th>${l}</th><td>${x ? esc(x) : "&nbsp;"}</td></tr>`;
+  return v.persons.map(p => {
+    const its = v.items.filter(i => (i.who || "") === p.who);
+    const hon = its.some(i => ["mibun", "koseki", "fuhyo", "juminhyo"].includes(i.kind));
+    const feeSum = its.reduce((a, i) => a + i.n * (i.fee || 0), 0);
+    const enc = [`委任状　${its.length}通`, "代理人の本人確認書類の写し", v.kawase.n ? `定額小為替　${v.kawase.sum.toLocaleString("ja-JP")}円分${v.persons.length > 1 ? `（${v.persons.length}人分をまとめて同封）` : ""}` : "", v.ret !== "none" ? `返信用封筒${POST_KINDS[v.ret].startsWith("レター") ? `（${POST_KINDS[v.ret]}）` : ""}` : ""].filter(Boolean);
+    return `<div class="ap-page" lang="ja">
+      <div class="ap-date">${wDate(v.date)}</div>
+      <div class="ap-to">${esc(headOf(v))}</div>
+      <h1>証明書交付請求書</h1>
+      <p class="ap-lead">次のとおり、証明書の交付を郵送で請求します。</p>
+      <h2>１　請求者（委任を受けた代理人）</h2>
+      <table>${row("事務所所在地", `${o.postal ? `〒${o.postal}　` : ""}${o.address || ""}`)}${row("事務所名", o.name)}
+        <tr><th>氏名</th><td class="ap-sign"><span>${esc([o.title, o.person].filter(Boolean).join("　"))}</span><i>印</i></td></tr>${row("日中の連絡先", o.phone)}</table>
+      <h2>２　委任者（ご本人）</h2>
+      <table>${p.corp ? `${row("名称", p.who)}${row("所在地", p.address)}${row("代表者", p.rep)}` : `${row("氏名", p.who)}${row("生年月日", p.birth)}${row("住所", p.address)}${hon ? `${row("本籍", p.honseki)}${row("筆頭者", p.hittousha)}` : ""}`}</table>
+      <h2>３　請求する証明書</h2>
+      <table class="ap-items"><tr><th>証明書・記載してほしい内容</th><th class="n">通数</th><th class="y">手数料</th></tr>${its.map(i => `<tr><td>${esc(i.detail).replace(/\n/g, "<br>")}</td><td class="n">${i.n}通</td><td class="y">${i.fee ? `${(i.n * i.fee).toLocaleString("ja-JP")}円` : ""}</td></tr>`).join("")}${its.length > 1 && feeSum ? `<tr><td class="r" colspan="2">合計</td><td class="y">${feeSum.toLocaleString("ja-JP")}円</td></tr>` : ""}</table>
+      <h2>４　使用目的・提出先</h2>
+      <table>${row("使用目的", v.purpose)}${row("提出先", v.dest)}</table>
+      <h2>５　同封したもの</h2>
+      <p class="ap-enc">${enc.map(x => `・${esc(x)}`).join("<br>")}</p>
+      ${v.ret !== "none" ? `<h2>６　証明書の送り先</h2><p class="ap-enc">${ret.zip ? `〒${esc(ret.zip)}　` : ""}${esc(ret.addr)}　${esc([ret.name, ret.person].filter(Boolean).join("　"))}</p>` : ""}
+      <p class="ap-note">ご不明な点や、手数料の過不足がありましたら、お手数ですが上の連絡先までお電話ください。</p>
+    </div>`;
+  }).join("");
+}
+/* 封入チェック表（自分用） */
+function packCheckHTML(envs) {
+  const t = buyList(envs), box = "□　";
+  const env = (v, n) => {
+    const poaN = v.items.length;
+    const li = [
+      v.sp ? `登記されていないことの証明申請書（法務局の様式）　${v.items.length}枚` : `交付請求書　${v.persons.length}枚（印を押す）`,
+      v.sp ? `収入印紙を申請書に貼る　${inshiText([v])}` : "",
+      `委任状（原本）　${poaN}通`, "代理人の本人確認書類の写し",
+      v.kawase.n ? `定額小為替　${v.kawase.sum.toLocaleString("ja-JP")}円（${kawaseText(v.kawase)}）　※何も書かずに入れる` : "",
+      v.ret !== "none" ? `返信用封筒（${POST_KINDS[v.ret]}・${v.q.retTo === "home" ? "自宅" : "事務所"}あて）` : "",
+      v.out !== "none" ? `送る封筒（${POST_KINDS[v.out]}）に宛名ラベルを貼る` : ""
+    ].filter(Boolean);
+    return `<tr><td class="no">${n + 1}</td><td class="to"><b>${esc(v.q.to.name)}</b><br>${esc(v.q.to.dept || "")}</td><td>${esc(itemsText(v.items))}<ul>${li.map(x => `<li>${box}${esc(x)}</li>`).join("")}</ul></td><td class="y">${v.total.toLocaleString("ja-JP")}円</td></tr>`;
+  };
+  const per = 4, pages = [];
+  for (let i = 0; i < envs.length; i += per) pages.push(envs.slice(i, i + per).map((v, n) => env(v, i + n)).join(""));
+  return pages.map((rows, n) => `<div class="ap-page ap-check" lang="ja"><h1>封入チェック表${pages.length > 1 ? `（${n + 1}／${pages.length}）` : ""}</h1><p class="ap-lead">${wDate(envs[0].date)}　事務所の控え（同封しません）</p>
+    <table class="ck"><tr><th class="no"></th><th class="to">宛先</th><th>入れるもの</th><th class="y">費用</th></tr>${rows}</table>
+    ${n === pages.length - 1 ? `<h2>用意するもの</h2><table class="buy">${t.rows.map(([a, b, y]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td><td class="y">${y.toLocaleString("ja-JP")}円</td></tr>`).join("")}<tr class="sum"><th>合計</th><td></td><td class="y">${t.sum.toLocaleString("ja-JP")}円</td></tr></table>` : ""}</div>`).join("");
+}
+/* A4の紙面を印刷する（余白は紙面側で取る） */
+async function printA4(html, title) {
+  await ensureDocFonts();
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch { /* noop */ }
+  $("#printRoot").innerHTML = html;
+  setPrintMode("a4");
+  /* 文字が多くて1枚に入らないときは、少しずつ小さくする */
+  $$("#printRoot .ap-page").forEach(pg => { for (let f = 10.5; f > 8 && pg.scrollHeight > pg.clientHeight + 1; f -= .25) pg.style.fontSize = `${f}pt`; });
+  const prev = document.title;
+  document.title = title;
+  const done = () => { document.title = prev; window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  state.printingByApp = true;
+  try { window.print(); }
+  catch { toast("印刷できませんでした", { type: "error" }); done(); return false; }
+  finally { state.printingByApp = false; }
+  return true;
 }
 
 /* ---------- 郵送ラベル（全国の役場あての郵送請求・レターパック用ラベル） ---------- */
@@ -8702,6 +9374,7 @@ function normMailLabel(x) {
   });
   const queue = (Array.isArray(s.queue) ? s.queue : []).filter(q => q && typeof q === "object" && q.to).map(q => ({
     id: str(q.id) || uidC("ml"), code: str(q.code), caseId: str(q.caseId), ret: q.ret !== false, toUse: q.toUse !== false, from: q.from === true, retTo: q.retTo === "home" ? "home" : "office", track: q.track !== false, items: (Array.isArray(q.items) ? q.items : []).map(normalizeReqItem),
+    pack: normPack(q.pack),
     to: { ...addr(q.to), enclose: str(q.to.enclose) }, at: str(q.at)
   }));
   const r = obj(s.ret);
@@ -8712,6 +9385,8 @@ function normMailLabel(x) {
     enclose: str(s.enclose || ML_ENCLOSE[0]),
     useTo: s.useTo !== false, useFrom: s.useFrom === true, track: s.track !== false,
     waitDays: clamp(toIntOrNull(s.waitDays) || 14, 1, 90),
+    post: normPost(s.post),
+    fees: Object.fromEntries(Object.entries(obj(s.fees)).map(([k, v]) => [k, parseAmount(v)]).filter(([, v]) => v != null)),
     ret: { use: r.use !== false, zip: str(r.zip), addr: str(r.addr), name: str(r.name), person: str(r.person), tel: str(r.tel), honor: str(r.honor || "行"),
       place: r.place === "home" ? "home" : "office",
       home: { zip: str(obj(r.home).zip), addr: str(obj(r.home).addr), name: str(obj(r.home).name), person: str(obj(r.home).person), tel: str(obj(r.home).tel), honor: str(obj(r.home).honor || "行") } }
@@ -8872,7 +9547,7 @@ function mlLogToCases(items) {
 async function mlAfterPrint(items, { fromQueue = false } = {}) {
   const to = items.filter(q => q.toUse !== false);
   const track = to.filter(q => q.track !== false);
-  const done = [track.length ? `${track.length}件を「戻り待ち」に入れます` : "", to.some(q => q.caseId) ? "案件の経過に記録します" : "", fromQueue ? "印刷リストを空にします" : ""].filter(Boolean);
+  const done = [track.length ? `${track.length}件を「戻り待ち」に入れます` : "", to.some(q => q.caseId) ? "案件の経過に記録します" : "", (() => { const x = track.filter(q => q.caseId && caseById(q.caseId) && q.pack && q.pack.ok); return x.length ? `立替金${fmtYen(x.reduce((a, q) => a + costSum(packCosts(packView(q), "", "")), 0))}を案件に記録します` : ""; })(), fromQueue ? "印刷リストを空にします" : ""].filter(Boolean);
   if (!done.length) return;
   const ok = await askConfirm({ title: "ラベルは印刷できましたか？", message: `「印刷できた」を押すと、\n・${done.join("\n・")}`, ok: "印刷できた", cancel: "まだ（記録しない）" });
   if (!ok) return;
@@ -9133,8 +9808,9 @@ Views.mailLabel = {
         ${qs.some(q => q.ret && q.retTo === "home") && !mlReturnInfo("home").addr ? `<p class="hint warn">自宅の住所が未入力です。<button type="button" class="linkish" data-ml-openret>自宅の宛名を入力</button></p>` : ""}
         <div class="ml-actions">
           <button type="button" class="btn ghost danger" data-ml-act="clear">リストを空にする</button>
-          <button type="button" class="btn primary" data-ml-act="print-queue">${icon("print")}まとめて印刷</button>
+          <button type="button" class="btn primary" data-ml-act="print-queue">${icon("print")}ラベルを印刷</button>
         </div>
+        ${qs.some(q => q.toUse !== false && arr(q.items).length) ? `<div class="ml-packbox"><button type="button" class="btn" data-ml-act="pack">${icon("file")}交付請求書・小為替を用意</button><p class="hint">${qs.every(q => q.toUse === false || !arr(q.items).length || (q.pack && q.pack.ok)) ? "用意ずみです。" : ""}役場に出す請求書、小為替の枚数、封入のチェック表をまとめて作ります。先にここを済ませてからラベルを印刷すると、立替金が案件に自動で残ります。</p></div>` : ""}
         <p class="hint">A4普通紙に1枚8面。選んだラベルを、宛先・送り主・返信用の順に左上から並べます。点線で切って、レターパックの「お届け先」欄に貼ってください。印刷の設定は「倍率100％（実際のサイズ）」にしてください。</p>`
       : `<div class="empty small-empty">まだありません。いくつかの役場の分をためて、まとめて印刷できます。</div>`}`;
   },
@@ -9254,6 +9930,7 @@ Views.mailLabel = {
       ML().queue = []; persist(); this.renderQueue();
       toast("印刷リストを空にしました", { action: "元に戻す", onAction: () => { ML().queue = before; persist(); this.renderQueue(); } });
     } else if (a === "print-queue") this.printQueue();
+    else if (a === "pack") openPack(ML().queue, { from: "queue" });
   },
   /* 印刷リストの1件をもう一度フォームに出して直す */
   editQueue(id) {
@@ -9327,6 +10004,7 @@ Views.mailLabel = {
       return;
     }
     const at = this.ui.editId ? L.queue.findIndex(q => q.id === this.ui.editId) : -1;
+    if (at >= 0 && L.queue[at].pack) { const k = x => JSON.stringify(arr(x).map(i => [i.kind, i.label, i.who]).sort()); item.pack = { ...L.queue[at].pack, ok: L.queue[at].pack.ok && k(L.queue[at].items) === k(item.items) }; }
     if (at >= 0) L.queue[at] = { ...item, id: this.ui.editId }; else L.queue.push(item);
     this.ui.editId = "";
     persist();
@@ -9376,6 +10054,7 @@ Views.home = {
           <section class="card pad" id="homeRecent"></section>
         </div>
         <div class="stack">
+          <section class="card pad" id="homeEst" hidden></section>
           <section class="card pad" id="homeMail" hidden></section>
           <section class="card pad" id="homeReview"></section>
           <section class="card pad" id="homeLicenses"></section>
@@ -9392,6 +10071,8 @@ Views.home = {
     $("#heroSub", el).innerHTML = heroSubHTML(k);
     $("#homeMetrics", el).innerHTML = metricsHTML(k);
     $("#homeDue", el).innerHTML = homeDueHTML();
+    const eh = homeEstHTML();
+    $("#homeEst", el).innerHTML = eh; $("#homeEst", el).hidden = !eh;
     const mh = homeMailHTML();
     $("#homeMail", el).innerHTML = mh; $("#homeMail", el).hidden = !mh;
     $("#homeReview", el).innerHTML = homeReviewHTML();
@@ -9571,10 +10252,12 @@ function moneyRow(it, kind) {
 function homeMoneyHTML() {
   const unpaid = unpaidItems();
   const unbilled = unbilledItems();
+  const leaks = costLeaks();
   let html = `<div class="sec-head"><h2 class="sec-title">${icon("yen")}未入金・未請求</h2><button type="button" class="btn small ghost" data-view="money">報酬・売上${icon("chevRight")}</button></div>`;
-  if (!unpaid.length && !unbilled.length) return html + emptyBox("未入金・未請求はありません。請求書を発行するか、案件に報酬額を入れると、請求・入金の管理ができます。");
+  if (!unpaid.length && !unbilled.length && !leaks.length) return html + emptyBox("未入金・未請求はありません。請求書を発行するか、案件に報酬額を入れると、請求・入金の管理ができます。");
   if (unpaid.length) html += `<div class="group-label">未入金<span class="n">${unpaid.length}件・${fmtYen(unpaid.reduce((a, i) => a + i.total, 0))}</span></div><div class="rows compact">${unpaid.slice(0, 5).map(i => moneyRow(i, "unpaid")).join("")}</div>`;
   if (unbilled.length) html += `<div class="group-label">未請求（受注・申請済み以降）<span class="n">${unbilled.length}件・${fmtYen(unbilled.reduce((a, i) => a + i.total, 0))}</span></div><div class="rows compact">${unbilled.slice(0, 3).map(i => moneyRow(i, "unbilled")).join("")}</div>`;
+  if (leaks.length) html += `<div class="group-label amber">請求に入れていない立替金<span class="n">${leaks.length}件・${fmtYen(leaks.reduce((a, x) => a + x.sum, 0))}</span></div><div class="rows compact">${leaks.slice(0, 4).map(({ c, sum }) => `<div class="row cert-row" data-open-case="${esc(c.id)}" tabindex="0"><div class="row-main"><div class="row-title">${esc(c.title || "（無題）")}</div><div class="row-meta"><span>${esc(caseClientName(c) || "顧客未設定")}</span></div></div><div class="row-side"><strong class="num">${fmtYen(sum)}</strong></div></div>`).join("")}</div>`;
   return html;
 }
 function homeRecentHTML() {
@@ -9946,6 +10629,7 @@ Views.money = {
         <section class="card pad" id="moneyUnpaid"></section>
         <section class="card pad" id="moneyUnbilled"></section>
         <section class="card pad" id="moneyTax" style="grid-column:1/-1"></section>
+        <section class="card pad" id="moneySource" style="grid-column:1/-1"></section>
         <section class="card pad" id="moneyByCat"></section>
         <section class="card pad" id="moneyBook"></section>
         <section class="card pad" id="moneyPaid" style="grid-column:1/-1"></section>
@@ -9997,6 +10681,7 @@ Views.money = {
       <tfoot><tr><td>合計</td><td class="num">${T.n}</td><td class="num">${fmtYen(T.feeEx)}</td><td class="num">${fmtYen(T.tax)}</td><td class="num">${fmtYen(T.feeIn)}</td><td class="num">${fmtYen(T.exp)}</td><td class="num">${fmtYen(T.grand)}</td></tr></tfoot></table></div>
       <p class="hint" style="margin-top:8px">${basis === "paid" ? "入金済みのものを入金日で集計しています。" : "請求済み・入金済みのものを請求日で集計しています。"}帳票（見積・請求書）がある案件は帳票の金額を使います。${hasCaseOnly ? "帳票のない案件は、案件の報酬（税込）を税率10%として税抜・消費税に分けています。" : ""}</p>`;
 
+    $("#moneySource", el).innerHTML = moneySourceHTML(y);
     const byCat = new Map();
     for (const it of m.paidList) {
       const cur = byCat.get(it.category) || { n: 0, fee: 0, total: 0 };
@@ -10077,6 +10762,7 @@ Views.settings = {
             ${officeField("phone", "電話", "", "tel")}
             ${officeField("email", "メール", "", "email")}
             <label class="field full"><span class="label">LINE（友だち追加URL）</span><input class="input" type="url" data-setting="office.line" value="${esc(o.line || "")}"></label>
+            <label class="field full"><span class="label">Googleの口コミのリンク</span><input class="input" type="url" data-setting="review.url" value="${esc(s.review.url || "")}" placeholder="完了の連絡文に添えられます"></label>
           </div>
         </section>
         <section class="card pad">
@@ -10087,6 +10773,8 @@ Views.settings = {
             <select class="select" data-setting-select="weekStart"><option value="0">日曜日</option><option value="1">月曜日</option></select></div>
           <div class="setting-row"><div><div class="t">「期限が近い」の範囲</div><div class="d">ホームとバッジに使います</div></div>
             <select class="select" data-setting-select="soonDays">${[3, 5, 7, 10, 14].map(n => `<option value="${n}">${n}日以内</option>`).join("")}</select></div>
+          <div class="setting-row"><div><div class="t">返事待ちの見積のお知らせ</div><div class="d">見積日からこの日数がたつと、ホームに出します</div></div>
+            <select class="select" data-setting-select="estFollowDays">${uniq([3, 5, 7, 10, 14, s.estFollowDays]).sort((a, b) => a - b).map(n => `<option value="${n}"${n === s.estFollowDays ? " selected" : ""}>${n}日後</option>`).join("")}</select></div>
           <div class="setting-row"><div><div class="t">新規案件の初期ステータス</div></div>
             <select class="select" data-setting-select="defaultStatus"></select></div>
           <div class="setting-row"><div><div class="t">バックアップのお知らせ</div><div class="d">最後のバックアップから指定日数たつと表示</div></div>
@@ -10104,11 +10792,12 @@ Views.settings = {
         </section>
         <section class="card pad span-2" id="setTemplates"></section>
         <section class="card pad">
-          <div class="sec-head"><h2 class="sec-title">${icon("list")}業務カテゴリ・ステータス</h2></div>
+          <div class="sec-head"><h2 class="sec-title">${icon("list")}業務カテゴリ・ステータス・きっかけ</h2></div>
           <p class="sec-desc">1行に1つ。並び順がそのまま表示順になります。ステータスの最後は必ず「完了」になります。</p>
           <div class="form-grid">
             <label class="field"><span class="label">業務カテゴリ</span><textarea class="textarea" id="setCategories" rows="10"></textarea></label>
             <label class="field"><span class="label">ステータス（流れの順）</span><textarea class="textarea" id="setStatuses" rows="10"></textarea></label>
+            <label class="field full"><span class="label">相談のきっかけ（案件で選ぶ項目）</span><textarea class="textarea" id="setSources" rows="10">${esc(s.sources.join("\n"))}</textarea></label>
           </div>
           <div class="btn-row" style="margin-top:10px"><button type="button" class="btn primary small" data-action="save-lists">${icon("check")}保存</button><button type="button" class="btn small" data-action="reset-lists">初期値に戻す</button></div>
         </section>
@@ -10436,6 +11125,8 @@ function caseDrawerHTML(c) {
         ${fact("許可・結果の予定日", esc(fmtDate(c.expectedDate, { year: true, empty: c.periodN ? "申請日の入力で自動計算" : "未設定" })), expD !== null && isOpen(c) ? ` <span class="badge ${expD < 0 ? "amber" : "green"}">${expD < 0 ? `${-expD}日経過` : expD === 0 ? "今日" : `あと${expD}日`}</span>` : "")}
         ${fact("提出先", esc(c.office || "未設定"))}
         ${fact("標準処理期間", esc(c.periodN ? `${c.periodN}${PERIOD_UNIT_SHORT[c.periodUnit]}` : "未設定"), c.repeat ? ` <span class="badge">${icon("repeat")}${REPEAT_LABEL[c.repeat]}</span>` : "")}
+        ${fact("相談のきっかけ", `<select class="select" data-change="drawer-source" data-key="source" data-id="${esc(c.id)}" aria-label="相談のきっかけ"${c.archived ? " disabled" : ""}>${sourceOptions(c.source)}</select>`)}
+        ${fact("最初の連絡方法", `<select class="select" data-change="drawer-source" data-key="contactBy" data-id="${esc(c.id)}" aria-label="最初の連絡方法"${c.archived ? " disabled" : ""}>${contactOptions(c.contactBy)}</select>`)}
         ${license ? fact("許認可台帳", `<button type="button" class="linkish" data-open-license="${esc(license.id)}">${esc(license.name)}（有効期限 ${esc(fmtDate(license.expiryDate, { year: true, wd: false }))}）</button>`, "", true) : ""}
       </div>
 
@@ -10470,7 +11161,7 @@ function caseDrawerHTML(c) {
 
       ${caseCertsHTML(c)}
 
-      <section class="dsec"><h3>${icon("yen")}報酬・請求</h3>${moneyHTML}</section>
+      <section class="dsec"><h3>${icon("yen")}報酬・請求</h3>${moneyHTML}${caseCostsHTML(c)}</section>
     </div>
     <div class="drawer-foot">
       ${c.archived ? `
@@ -10656,6 +11347,8 @@ function openCaseForm(id = null, preset = {}) {
           </div>
           <div class="hint hidden" id="newClientHint"></div>
         </div>
+        <label class="field"><span class="label">相談のきっかけ</span><select class="select" name="source">${sourceOptions(c.source)}</select><span class="hint" id="sourceHint">紹介してくれた方の名前は、下のメモの「紹介元」に入れられます</span></label>
+        <label class="field"><span class="label">最初の連絡方法</span><select class="select" name="contactBy">${contactOptions(c.contactBy)}</select></label>
         <label class="field"><span class="label">業務カテゴリ</span><select class="select" name="category">${categoryOptionsHTML(c.category)}</select></label>
         <label class="field"><span class="label">ステータス</span><select class="select" name="status">${statusOptionsHTML(c.status)}</select></label>
         <label class="field"><span class="label">優先度</span><select class="select" name="priority">${PRIORITIES.map(p => `<option value="${p.key}"${c.priority === p.key ? " selected" : ""}>${p.long}</option>`).join("")}</select></label>
@@ -10808,6 +11501,9 @@ function bindCaseForm(modal, editing, preset = {}) {
     $("#newClientBox", form).classList.toggle("hidden", !isNew);
     $("#newClientHint", form).classList.toggle("hidden", !isNew || !$("#newClientHint", form).innerHTML);
     if (isNew) f.newClientName.focus();
+    /* 前にも案件があるお客様なら、きっかけを「以前のお客様」にしておく */
+    const again = !isNew && f.clientId.value && S().sources.includes(PREV_SOURCE) && state.data.cases.some(x => x.clientId === f.clientId.value && (!editing || x.id !== editing.id));
+    if (again && !f.source.value && !editing) { f.source.value = PREV_SOURCE; $("#sourceHint", form).textContent = "前にも案件があるお客様なので「以前のお客様」にしました。違うときは選び直してください"; }
   });
   f.newClientName.addEventListener("input", () => {
     const hint = $("#newClientHint", form);
@@ -10970,6 +11666,8 @@ function saveCaseForm(form, editing) {
     clientId,
     clientName: newClient ? newClient.name : (clientById(clientId)?.name || ""),
     category: f.category.value,
+    source: f.source.value,
+    contactBy: f.contactBy.value,
     priority: f.priority.value,
     dueDate: validYMD(f.dueDate.value),
     office: f.office.value.trim(),
@@ -11088,6 +11786,7 @@ function spawnNextCase(c) {
     repeatEvery: c.repeatEvery,
     templateId: c.templateId,
     licenseId: c.licenseId,
+    source: S().sources.includes(PREV_SOURCE) ? PREV_SOURCE : c.source,
     demo: c.demo,
     memoSections: { referral: c.memoSections.referral, caution: c.memoSections.caution, process: "", special: c.memoSections.special },
     checklist: c.checklist.map(x => ({ text: x.text, done: false })),
@@ -11378,7 +12077,7 @@ const STATUS_PHRASE = {
   "補正対応中": "審査機関からの補正（書類の修正・追加）に対応しております。",
   "請求済み": "手続きが完了し、ご請求書をお送りしております。"
 };
-function buildMessage(kind, c, { items = [], due = "" } = {}) {
+function buildMessage(kind, c, { items = [], due = "", review = false, refer = false } = {}) {
   const o = S().office;
   const to = addresseeOf(c);
   const opener = `いつもお世話になっております。\n${o.name}の${o.sender || o.person || ""}です。`;
@@ -11394,7 +12093,7 @@ function buildMessage(kind, c, { items = [], due = "" } = {}) {
     if (pending.length && ["相談中", "書類待ち"].includes(c.status)) lines.push(`\n引き続き、次の書類のご準備をお願いいたします。\n${pending.map(x => `・${x.text}`).join("\n")}`);
     return `${to}\n\n${opener}\n\n「${c.title}」の進捗をご報告いたします。\n\n${lines.join("\n")}\n\n引き続きどうぞよろしくお願いいたします。\n\n${sig}`;
   }
-  return `${to}\n\n${opener}\n\n「${c.title}」の手続きが完了いたしましたので、ご報告いたします。\n許可証等のお受け渡し方法については、別途ご連絡いたします。\n\nこのたびはご依頼いただき、誠にありがとうございました。\n今後とも、許認可のことなど何かございましたらお気軽にご相談ください。\n\n${sig}`;
+  return `${to}\n\n${opener}\n\n「${c.title}」の手続きが完了いたしましたので、ご報告いたします。\n許可証等のお受け渡し方法については、別途ご連絡いたします。\n\nこのたびはご依頼いただき、誠にありがとうございました。\n今後とも、許認可のことなど何かございましたらお気軽にご相談ください。\n\n${askTexts({ review, refer }).map(t => `${t}\n\n`).join("")}${sig}`;
 }
 const MSG_SUBJECT = { request: "【ご依頼】必要書類のご準備について", progress: "【ご報告】手続きの進捗について", done: "【ご報告】手続き完了のお知らせ" };
 const MSG_LABEL = { request: "書類のご依頼", progress: "進捗のご報告", done: "完了のご報告" };
@@ -11406,6 +12105,7 @@ function openComposer(caseId, kind = null) {
   const pending = c.checklist.filter(x => !x.done);
   if (!kind) kind = c.completed || c.status === "請求済み" ? "done" : (["申請済み", "補正対応中"].includes(c.status) ? "progress" : "request");
   const dueSuggest = addBusinessDays(state.today, 5);
+  const rv = S().review, asked = reviewAskedOn(c);
   const body = `
     <div class="seg" id="msgKinds" role="group" aria-label="文面の種類">
       ${Object.entries(MSG_LABEL).map(([k, v]) => `<button type="button" data-kind="${k}">${v}</button>`).join("")}
@@ -11417,6 +12117,11 @@ function openComposer(caseId, kind = null) {
       </div>
       <label class="field" id="msgDueBox"><span class="label">ご用意いただきたい期日</span><input class="input" type="date" id="msgDue" value="${dueSuggest}"></label>
       <label class="field" style="justify-content:flex-end"><span class="label">送信操作をしたら</span><span class="inline" style="min-height:38px"><input type="checkbox" id="msgLog" checked><span class="small" style="font-weight:700">経過記録に残す</span></span></label>
+      <div class="field full" id="msgAskBox"><span class="label">お願いを添える</span>
+        <label class="ml-check"><input type="checkbox" id="askReview" data-msg-ask${rv.on && !asked ? " checked" : ""}> Googleの口コミのお願い</label>
+        <div id="askUrlBox" style="margin:4px 0 6px 24px"><input class="input" id="askUrl" type="url" value="${esc(rv.url)}" placeholder="口コミのリンクを貼り付け（https://g.page/r/… など）" aria-label="Googleの口コミのリンク"><p class="hint">パソコンでGoogleビジネスプロフィールを開き、「クチコミを読む」→「クチコミを増やす」の共有から、リンクをコピーできます。一度入れれば覚えます。</p></div>
+        <label class="ml-check"><input type="checkbox" id="askRefer" data-msg-ask${rv.refer ? " checked" : ""}> お知り合いのご紹介のお願い</label>
+        <p class="hint">${asked ? `<span class="warn">このお客様には、もう口コミをお願いしています（${esc(asked)}）。</span>` : ""}口コミのお礼に割引や品物を渡すことは、Googleの決まりで禁止されています。</p></div>
       <label class="field full"><span class="label">本文（自由に編集できます）</span><textarea class="textarea" id="msgText" rows="15"></textarea></label>
     </div>`;
   const foot = `
@@ -11434,19 +12139,29 @@ function openComposer(caseId, kind = null) {
       const ta = $("#msgText", m);
       const gen = () => {
         const items = $$("[data-msg-item]", m).filter(x => x.checked).map(x => x.value);
-        ta.value = buildMessage(cur, c, { items, due: $("#msgDue", m).value });
+        ta.value = buildMessage(cur, c, { items, due: $("#msgDue", m).value, review: $("#askReview", m).checked, refer: $("#askRefer", m).checked });
         edited = false;
+        $("#askUrlBox", m).classList.toggle("hidden", !$("#askReview", m).checked || (reviewUrlOK(rv.url) && document.activeElement !== $("#askUrl", m)));
       };
       const setKind = k => {
         cur = k;
         $$("#msgKinds [data-kind]", m).forEach(b => b.classList.toggle("active", b.dataset.kind === k));
         $("#msgItemsBox", m).classList.toggle("hidden", k !== "request");
         $("#msgDueBox", m).classList.toggle("hidden", k !== "request");
+        $("#msgAskBox", m).classList.toggle("hidden", k !== "done");
         gen();
       };
       ta.addEventListener("input", () => { edited = true; });
       m.addEventListener("change", async e => {
-        if (e.target.matches("[data-msg-item], #msgDue")) {
+        if (e.target.id === "askUrl") {
+          const u = e.target.value.trim();
+          if (u && !reviewUrlOK(u)) { toast("https:// で始まるリンクを貼り付けてください", { type: "error" }); return; }
+          rv.url = u; persist();
+          if (!edited) gen();
+          return;
+        }
+        if (e.target.matches("[data-msg-ask]") && !asked) { rv[e.target.id === "askReview" ? "on" : "refer"] = e.target.checked; persist(); }
+        if (e.target.matches("[data-msg-item], #msgDue, [data-msg-ask]")) {
           if (edited && !(await askConfirm({ title: "本文を作り直しますか？", message: "編集した本文は、選択内容に合わせて作り直されます。", ok: "作り直す" }))) return;
           gen();
         }
@@ -11474,7 +12189,8 @@ function openComposer(caseId, kind = null) {
         }
         if ($("#msgLog", m).checked) {
           const via = { copy: "コピー", mail: "メール", line: "LINE" }[how];
-          addLogEntry(c.id, `${MSG_LABEL[cur]}の連絡文を作成（${via}）`, { quiet: true });
+          const withReview = cur === "done" && reviewUrlOK(rv.url) && text.includes(rv.url.trim());
+          addLogEntry(c.id, `${MSG_LABEL[cur]}の連絡文を作成（${via}${withReview ? "・口コミのお願いあり" : ""}）`, { quiet: true });
           $("#msgLog", m).checked = false;
         }
       });
@@ -12477,7 +13193,7 @@ function duplicateCase(id) {
     const copy = normalizeCase({
       ...JSON.parse(JSON.stringify(c)),
       id: uid(), caseNo: "", demo: false, title: `${c.title}（コピー）`, status: S().defaultStatus, completed: false, completedAt: "", archived: false,
-      appliedDate: "", expectedDate: "", billing: "none", invoiceDate: "", paidDate: "", repeatSpawned: false, certs: [],
+      appliedDate: "", expectedDate: "", billing: "none", invoiceDate: "", paidDate: "", repeatSpawned: false, certs: [], costs: [],
       memoSections: { ...c.memoSections, process: "" },
       checklist: c.checklist.map(x => ({ text: x.text, done: false })),
       createdAt: nowISO(), updatedAt: nowISO()
@@ -12600,13 +13316,14 @@ function markPaid(id) {
 
 /* ---------- 書き出し ---------- */
 function exportCasesCSV() {
-  const header = ["受任番号", "案件名", "顧客名", "業務カテゴリ", "ステータス", "優先度", "期限", "申請日", "許可予定日", "提出先", "報酬（税込）", "実費", "請求状況", "請求日", "入金日", "完了", "完了日", "保管", "繰り返し", "紹介元", "注意事項", "業務過程", "特記事項", "チェックリスト", "登録日", "更新日"];
+  const header = ["受任番号", "案件名", "顧客名", "業務カテゴリ", "ステータス", "優先度", "期限", "申請日", "許可予定日", "提出先", "報酬（税込）", "実費", "請求状況", "請求日", "入金日", "完了", "完了日", "保管", "繰り返し", "紹介元", "注意事項", "業務過程", "特記事項", "チェックリスト", "登録日", "更新日", "相談のきっかけ", "最初の連絡方法", "立替金（記録）"];
   const rows = sortCases(state.data.cases).map(c => [
     c.caseNo, c.title, caseClientName(c), c.category, c.status, PRIORITY_LABEL[c.priority], c.dueDate, c.appliedDate, c.expectedDate, c.office,
     c.fee ?? "", c.expense ?? "", BILLING_LABEL[c.billing], c.invoiceDate, c.paidDate, c.completed ? "完了" : "未完了", isoToYMD(c.completedAt),
     c.archived ? "保管" : "", REPEAT_LABEL[c.repeat] === "なし" ? "" : REPEAT_LABEL[c.repeat],
     c.memoSections.referral, c.memoSections.caution, c.memoSections.process, c.memoSections.special,
-    c.checklist.map(x => `${x.done ? "[x]" : "[ ]"} ${x.text}`).join("\n"), isoToYMD(c.createdAt), isoToYMD(c.updatedAt)
+    c.checklist.map(x => `${x.done ? "[x]" : "[ ]"} ${x.text}`).join("\n"), isoToYMD(c.createdAt), isoToYMD(c.updatedAt),
+    c.source, c.contactBy, costSum(c.costs) || ""
   ]);
   downloadText(`nishiokanri-cases-${todayYMD()}.csv`, toCSV([header, ...rows]), "text/csv;charset=utf-8", true);
   toast(`案件CSVを書き出しました（${rows.length}件）`);
@@ -12869,14 +13586,17 @@ async function saveLists() {
   commit(data => {
     data.settings.categories = cats;
     data.settings.statuses = sts;
+    const src = uniq($("#setSources").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean));
+    data.settings.sources = src.length ? src : [...DEFAULT_SOURCES];
     if (!sts.includes(data.settings.defaultStatus)) data.settings.defaultStatus = sts.includes("作成中") ? "作成中" : sts[0];
     return true;
-  }, { remount: true, message: "カテゴリ・ステータスを保存しました" });
+  }, { remount: true, message: "カテゴリ・ステータス・きっかけを保存しました" });
 }
 async function resetLists() {
   if (!(await askConfirm({ title: "初期値に戻す", message: "業務カテゴリとステータスを初期値に戻します（案件のデータは変わりません）。", ok: "戻す" }))) return;
   commit(data => {
     data.settings.categories = [...DEFAULT_CATEGORIES];
+    data.settings.sources = [...DEFAULT_SOURCES];
     data.settings.statuses = [...DEFAULT_STATUSES];
     return true;
   }, { remount: true, message: "初期値に戻しました" });
@@ -12886,6 +13606,7 @@ function updateSetting(key, value) {
     const s = data.settings;
     if (key === "weekStart") s.weekStart = value === "1" ? 1 : 0;
     else if (key === "soonDays") s.soonDays = clamp(toIntOrNull(value) || 7, 1, 60);
+    else if (key === "estFollowDays") s.estFollowDays = clamp(toIntOrNull(value) || 7, 1, 60);
     else if (key === "backupReminderDays") s.backupReminderDays = clamp(toIntOrNull(value) ?? 7, 0, 365);
     else if (key === "theme") s.theme = value;
     else if (key === "defaultStatus") s.defaultStatus = value;
@@ -12962,7 +13683,18 @@ const ACTIONS = {
   "cert-edit": el => openCertForm(el.dataset.id, el.dataset.cert),
   "poa-new-for-client": el => Poa.newDocFor({ clientId: el.dataset.id }),
   "doc-pay": el => Docs.openPaymentDialog(el.dataset.id),
-  "doc-invoice": el => Docs.markInvoiced(el.dataset.id),
+  "doc-invoice": el => invoiceWithCosts(el.dataset.id),
+  "est-follow": el => Docs.followUp(el.dataset.id),
+  "est-later": el => Docs.snoozeEstimate(el.dataset.id, 7),
+  "est-order": el => Docs.setEstimateStatus(el.dataset.id, "ordered"),
+  "est-lost": el => Docs.setEstimateStatus(el.dataset.id, "lost"),
+  "est-list": () => Docs.showEstimates(),
+  "source-by": el => { state.sourceBy = el.dataset.by; renderAll(); },
+  "source-fill": () => openSourceFill(),
+  "cost-new": el => openCostForm(el.dataset.id),
+  "cost-edit": el => openCostForm(el.dataset.id, el.dataset.cost),
+  "cost-bill": el => openBillCosts(el.dataset.id),
+  "mail-pack": el => { const r = mailReqById(el.dataset.id); if (r) openPack([r], { from: "req" }); },
   "doc-remind": el => Docs.openReminder(el.dataset.id),
   "link-docs-to-case": el => openLinkDocsDialog(el.dataset.id),
   "docs-of-client": el => { const c = clientById(el.dataset.id); if (c) Docs.showListFor(c.name); },
@@ -13113,6 +13845,9 @@ function bindGlobalEvents() {
       Views.licenses.update($("#view"));
     } else if (ch === "drawer-status") {
       setStatus(t.dataset.id, t.value);
+    } else if (ch === "drawer-source") {
+      const key = t.dataset.key === "contactBy" ? "contactBy" : "source", v = t.value;
+      commit(data => { const x = data.cases.find(y => y.id === t.dataset.id); if (!x) return false; x[key] = v; x.updatedAt = nowISO(); return true; });
     } else if (ch === "drawer-client") {
       setCaseClient(t.dataset.id, t.value, t);
     } else if (ch === "check-item") {
@@ -13299,12 +14034,16 @@ const DEFAULT_TEMPLATES = {
     subject: '領収書の送付（{件名}）',
     body: '{顧客名} {敬称}\n\nいつもお世話になっております。\n{事務所名}の{差出人}でございます。\n\n{件名}の報酬につきまして、ご入金いただき誠にありがとうございました。\n（ご入金額：{金額}円　ご入金日：{入金日}）\n\n領収書をお送りいたしますので、ご査収くださいますようお願い申し上げます。\n今後ともどうぞよろしくお願い申し上げます。\n\n{署名}'
   },
+  followup: {
+    subject: '{件名}のお見積りについて',
+    body: '{顧客名} {敬称}\n\nいつもお世話になっております。\n{事務所名}の{差出人}でございます。\n\n{見積日}付でお見積書をお送りした「{件名}」の件で、ご連絡いたしました。\nその後、いかがでしょうか。\n\n内容や金額について、分かりにくいところやご希望がございましたら、お気軽にお知らせください。\nまだご検討中の場合や、今回は見送られる場合も、ひとことご返信いただけますと助かります。\n\nお見積りの有効期限は{有効期限}です。\n\nどうぞよろしくお願いいたします。\n\n{署名}'
+  },
   reminder: {
     subject: 'お支払いについてのご確認（{件名}）',
     body: '{顧客名} {敬称}\n\nいつもお世話になっております。\n{事務所名}の{差出人}でございます。\n\n{請求日}付でご請求いたしました{件名}の報酬につきまして、本日時点で当事務所ではご入金を確認できておりません。\n（ご請求金額：{金額}円／お支払期限：{支払期限}）\n\nお忙しいところ恐れ入りますが、ご確認のうえ、下記の口座へお振込みくださいますようお願い申し上げます。\n\n{振込先}\n\n本メールと行き違いでお手続きいただいている場合は、何卒ご容赦ください。\n\n{署名}'
   }
 };
-const TEMPLATE_LABEL = { estimate: '見積書の送付', invoice: '請求書の送付', receipt: '領収書の送付', reminder: 'お支払いのお願い' };
+const TEMPLATE_LABEL = { estimate: '見積書の送付', invoice: '請求書の送付', receipt: '領収書の送付', followup: '見積のお返事の確認', reminder: 'お支払いのお願い' };
 
 const DEFAULT_SNIPPETS = [
   '※行政書士報酬は源泉徴収が不要です。',
@@ -14372,7 +15111,7 @@ function applyStatus(step) {
     if (!val('invoiceDate')) setVal('invoiceDate', today);
     if (!val('dueDate')) { const due = computeDue(val('invoiceDate')); if (due) setVal('dueDate', due); }
     formStatus = 'invoiced'; ui.docType = 'invoice'; saveUi();
-    commitStatus('請求済みにしました。請求書を印刷・PDF保存できます');
+    if (commitStatus('請求済みにしました。請求書を印刷・PDF保存できます') && formCaseId) costNotice(formCaseId);
     return;
   }
   formStatus = step;
@@ -14922,11 +15661,14 @@ function openMailDialog(kindOverride, src) {
     <p class="hint" style="margin:0">メールソフトを開いてもPDFは自動で添付されません。印刷画面で保存したPDFを添付してください。PDFの名前：<strong id="mlFile"></strong></p>`;
   const fill = () => {
     const k = body.querySelector('#mlKind').value; const tpl = templateOf(k);
-    body.querySelector('#mlSubject').value = fillTemplate(tpl.subject, d, t);
-    body.querySelector('#mlBody').value = fillTemplate(tpl.body, d, t);
-    const docType = k === 'estimate' ? 'estimate' : k === 'receipt' ? 'receipt' : 'invoice';
+    const dd = k === 'followup' && d.validUntil && d.validUntil < todayStr() ? Object.assign({}, d, { validUntil: '' }) : d;   // 期限が過ぎた見積では、有効期限の行を出さない
+    body.querySelector('#mlSubject').value = fillTemplate(tpl.subject, dd, t);
+    body.querySelector('#mlBody').value = fillTemplate(tpl.body, dd, t).replace(/\n{3,}/g, '\n\n');
+    const docType = k === 'estimate' || k === 'followup' ? 'estimate' : k === 'receipt' ? 'receipt' : 'invoice';
     body.querySelector('#mlFile').textContent = pdfFileName(d, docType) + '.pdf';
   };
+  let logged = false;
+  const sent = via => { if (logged || !src || !src.id || body.querySelector('#mlKind').value !== 'followup') return; logged = true; recordFollow(src.id, via); };
   openModal({
     title: '送付文の作成（メール・LINE）', body, wide: true,
     actions: [
@@ -14935,9 +15677,10 @@ function openMailDialog(kindOverride, src) {
       { label: 'メールソフトで開く', onClick: b => {
         const to = b.querySelector('#mlTo').value.trim();
         const url = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(b.querySelector('#mlSubject').value)}&body=${encodeURIComponent(b.querySelector('#mlBody').value)}`;
-        window.location.href = url; return false;
+        window.location.href = url; sent('メール'); return false;
       } },
-      { label: '本文をコピー', primary: true, onClick: b => { copyText(b.querySelector('#mlBody').value).then(ok => toast(ok ? '本文をコピーしました。メールやLINEに貼り付けてください' : 'コピーできませんでした', { error: !ok })); return false; } }
+      { label: 'LINEで送る', onClick: b => { window.open(`https://line.me/R/share?text=${encodeURIComponent(b.querySelector('#mlBody').value)}`, '_blank', 'noopener'); sent('LINE'); return false; } },
+      { label: '本文をコピー', primary: true, onClick: b => { copyText(b.querySelector('#mlBody').value).then(ok => { toast(ok ? '本文をコピーしました。メールやLINEに貼り付けてください' : 'コピーできませんでした', { error: !ok }); if (ok) sent('コピー'); }); return false; } }
     ],
     onOpen: b => { b.querySelector('#mlKind').addEventListener('change', fill); fill(); }
   });
@@ -15745,6 +16488,67 @@ function forgetCurrent() {
   storage.remove(LKEY.draft);
   if (formReady) { setForm(blankCase()); markSaved(); }
 }
+/* ===================== 返事待ちの見積・立替金の取り込み ===================== */
+function editingDirty(id) {
+  if (!(formReady && id === currentCaseId && isDirty())) return false;
+  coreToast('この帳票は編集中です。作成画面で保存してから、もう一度お試しください', { type: 'error' }); openDoc(id); return true;
+}
+function followUp(id) {
+  const c = cases.find(x => x.id === id);
+  if (c) openMailDialog('followup', c);
+}
+/* 確認した日を残し、しばらくしてからもう一度知らせる */
+function recordFollow(id, via) {
+  const idx = cases.findIndex(c => c.id === id); if (idx < 0) return;
+  const c = cases[idx], today = todayStr(), n = clamp(toIntOrNull(state.data.settings.estFollowDays) || 7, 1, 60);
+  c.followAt = addDays(today, n);
+  c.followLog = [...(Array.isArray(c.followLog) ? c.followLog : []).filter(x => x !== today), today].slice(-20);
+  persistCases();
+  if (c.caseId && caseById(c.caseId)) addLogEntry(c.caseId, `見積（No.${c.docNo || '-'}）のお返事を確認（${via}）`, { quiet: true });
+  else coreRenderAll();
+}
+function snoozeEstimate(id, days) {
+  const c = cases.find(x => x.id === id); if (!c) return;
+  const before = c.followAt || '';
+  c.followAt = addDays(todayStr(), days);
+  persistCases(); coreRenderAll();
+  coreToast(`「${c.custName || '(無題)'}」の見積は、${days}日後にまたお知らせします`, { action: '元に戻す', onAction: () => { const x = cases.find(y => y.id === id); if (x) { x.followAt = before; persistCases(); coreRenderAll(); } } });
+}
+function setEstimateStatus(id, status) {
+  const idx = cases.findIndex(c => c.id === id); if (idx < 0 || editingDirty(id)) return;
+  const prev = cases[idx];
+  pushVersion(prev);
+  cases[idx] = normCase(Object.assign({}, prev, { status, updatedAt: Date.now() }));
+  persistCases();
+  afterDataChange(cases[idx], prev); afterExternalChange(id); coreRenderAll();
+  coreToast(`「${prev.custName || '(無題)'}」の見積を「${STATUS[status]}」にしました`, { action: '元に戻す', onAction: () => {
+    const i = cases.findIndex(c => c.id === id); if (i < 0) return;
+    const now = cases[i];
+    cases[i] = normCase(Object.assign({}, now, { status: prev.status, updatedAt: Date.now() }));
+    persistCases(); afterDataChange(cases[i], now); afterExternalChange(id); coreRenderAll();
+  } });
+  offerCaseStep(cases[idx]);
+}
+/* 立替金の行を、保存済みの帳票に足す */
+function addExps(id, lines) {
+  const idx = cases.findIndex(c => c.id === id); if (idx < 0 || editingDirty(id)) return null;
+  const prev = cases[idx];
+  pushVersion(prev);
+  const keep = prev.exps.filter(e => e.name || toNum(e.unitPrice));
+  cases[idx] = normCase(Object.assign({}, prev, { exps: [...keep, ...lines.map(e => Object.assign({}, e, { memo: '' }))], updatedAt: Date.now() }));
+  persistCases();
+  afterDataChange(cases[idx], prev); afterExternalChange(id);
+  return cases[idx];
+}
+function newWithExps({ caseId, clientId }, lines) {
+  if (!newDoc({ caseId, clientId })) return null;
+  if (!val('custName').trim()) { coreToast('先に案件の顧客を選んでください', { type: 'error' }); return null; }
+  const tb = tbodyOf('exp'); tb.innerHTML = '';
+  lines.forEach(e => tb.appendChild(makeRow('exp', e)));
+  recalc();
+  return saveNew({ silent: true }) ? currentCase() : null;
+}
+function showEstimates() { enterView(); ui.caseStatus = 'estimate'; ui.casePeriod = ''; saveUi(); setVal('caseSearch', ''); switchTab('list'); renderCases(); }
 function flushDraft() { if (formReady) saveDraft(); }
 function statusLabel(st) { return STATUS[st] || st || ''; }
 function docLabel(type) { return (DOC_META[type] || DOC_META.estimate).label; }
@@ -15752,6 +16556,7 @@ function docLabel(type) { return (DOC_META[type] || DOC_META.estimate).label; }
 return {
   STATUS, DOC_META,
   newDoc, openDoc, openPaymentDialog, markInvoiced, openReminder, showListFor, openSub,
+  followUp, snoozeEstimate, setEstimateStatus, addExps, newWithExps, showEstimates,
   statusLabel, statusBadge: docStatusBadge, docLabel, docTypeForStatus, calcTotals, invDateOf, paidDateOf, isOverdue,
   normInvoice, normMaster, normSettings, migrateOldSettings, exportCasesCsv, exportLinesCsv,
   handleKey, preparePrint, rebind, init, view, forgetCurrent, flushDraft
@@ -17614,7 +18419,7 @@ function showBulkResult({ ids, mail }, st) {
     body: `<div class="list">${recs.map(r => `<div class="list-row"><div style="min-width:0"><div class="t">${esc(r.name)}</div></div><div class="acts"><button class="btn sm" type="button" data-open="${esc(r.id)}">開く</button></div></div>`).join('')}</div>
       ${mail ? `<div class="f-label">郵送ラベル</div>${mail.added.length ? `<div class="list">${mail.added.map(({ q, notes }) => `<div class="list-row"><div style="min-width:0"><div class="t">${esc(q.to.name)}</div><div class="m">${esc(itemsText(q.items))}</div>${notes.map(n => `<div class="m warn">${esc(n)}</div>`).join('')}</div></div>`).join('')}</div><div class="hint">役場ごとに1通にまとめ、印刷リストに入れました。証明書の種類によって送り先が違う市区町村もあるので、宛先を確かめてから印刷してください。</div>` : ''}
       ${mail.failed.length ? `<div class="bk-sum warn">ラベルを作れなかったもの：${mail.failed.map(f => `${esc(certLabelOf(f))}（${esc(f.who)}）…${esc(f.why)}`).join('／')}</div>` : ''}` : ''}`,
-    footer: `<button class="btn" type="button" data-close>閉じる</button>${mail && mail.added.length ? `<button class="btn" type="button" data-r="label">${icon('parcel', 'sm')}ラベルの印刷へ</button>` : ''}<button class="btn" type="button" data-r="word">${icon('word', 'sm')}Word（1つのファイル）</button><button class="btn primary" type="button" data-r="print">${icon('print', 'sm')}${recs.length}枚をまとめて印刷</button>`,
+    footer: `<button class="btn" type="button" data-close>閉じる</button>${mail && mail.added.length ? `<button class="btn" type="button" data-r="label">${icon('parcel', 'sm')}ラベル・交付請求書へ</button>` : ''}<button class="btn" type="button" data-r="word">${icon('word', 'sm')}Word（1つのファイル）</button><button class="btn primary" type="button" data-r="print">${icon('print', 'sm')}${recs.length}枚をまとめて印刷</button>`,
   });
   m.el.addEventListener('click', e => {
     const o = e.target.closest('[data-open]'); if (o) { m.close(); openRec(o.dataset.open); return; }
