@@ -2433,6 +2433,37 @@ a.nx-police-tag { cursor: pointer; }
 .nx-summary__inner:not(#nx-z) { background-color: #f9f3e8 !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
 .nx-summary__links a:not(#nx-z) { background-color: #f9f3e8 !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; }
 .nx-voice-card.nx-voice-card--wide:not(#nx-z) { background-color: #f9f3e8 !important; --line: #e6dac4; --border: #e6dac4; --border-soft: #ede3d1; border-top-color: #e6dac4 !important; border-right-color: #e6dac4 !important; border-bottom-color: #e6dac4 !important; border-left-color: #e6dac4 !important; }
+/* 取り扱い業務：主な手続きを先に、残りは分野ごとに開く */
+.nx-services .nx-group-label { display: block; margin: 0 0 16px; }
+.nx-picks { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.nx-pick { display: flex; flex-direction: column; gap: 8px; min-height: 88px; height: 100%; justify-content: center; padding: 16px; background: #f9f3e8; border: 1px solid #e6dac4; border-radius: 10px; color: var(--ai); text-decoration: none; transition: border-color .15s; }
+.nx-pick__name { font-family: var(--font-serif); font-weight: 800; font-size: 16px; line-height: 1.5; }
+.nx-pick__price { font-size: 14px; line-height: 1.5; color: #4d535c; font-variant-numeric: tabular-nums; }
+.nx-finder { margin: 0 0 40px; }
+.nx-finder a { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 56px; padding: 16px 48px 16px 16px; position: relative; background: #fff; border: 1.5px solid var(--ai); border-radius: 10px; color: var(--ai); text-decoration: none; line-height: 1.5; }
+.nx-finder a::after, .nx-cat__sum::after { position: absolute; right: 16px; top: 50%; font-family: var(--font-sans); font-size: 24px; line-height: 1; color: var(--ai); }
+.nx-finder a::after { content: "›"; margin-top: -14px; }
+.nx-finder__q { font-size: 14px; color: #4d535c; }
+.nx-finder__a { font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+.nx-cats { display: grid; gap: 8px; }
+.nx-cat { background: #f9f3e8; border: 1px solid #e6dac4; border-radius: 10px; }
+.nx-cat__sum { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 16px 48px 16px 16px; cursor: pointer; list-style: none; color: var(--ai); border-radius: 10px; }
+.nx-cat__sum::-webkit-details-marker { display: none; }
+.nx-cat__sum::after { content: "＋"; font-size: 18px; margin-top: -9px; }
+.nx-cat[open] > .nx-cat__sum::after { content: "−"; }
+.nx-cat__txt { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.nx-cat__name { font-family: var(--font-serif); font-weight: 800; font-size: 16px; line-height: 1.5; }
+.nx-cat__eg { font-size: 13px; line-height: 1.75; color: #4d535c; }
+.nx-cat__n { flex: none; font-size: 13px; color: #4d535c; font-variant-numeric: tabular-nums; }
+.nx-cat > .nx-service-grid { padding: 8px 16px 16px; }
+.nx-cat > .nx-service-grid .nx-service-card:not(#nx-z) { background-color: #fff !important; }
+.nx-cat > .nx-quick:not(#nx-z) { margin: 0 !important; border: 0 !important; box-shadow: none; background: none !important; padding: 0 16px 16px; }
+.nx-pick:focus-visible, .nx-finder a:focus-visible, .nx-cat__sum:focus-visible { outline: 3px solid var(--ai); outline-offset: 2px; }
+.nx-svc-links { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.nx-svc-links a { display: inline-flex; align-items: center; min-height: 48px; font-size: 15px; color: var(--ai); text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .nx-pick:hover, .nx-cat__sum:hover { border-color: var(--ai); } .nx-cat:hover { border-color: #cfbf9f; } }
+@media (max-width: 920px) { .nx-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+@media (max-width: 480px) { .nx-finder a { flex-direction: column; align-items: flex-start; } .nx-cat > .nx-service-grid { padding: 0 8px 8px; } .nx-cat > .nx-quick:not(#nx-z) { padding: 0 8px 8px; } }
 </style>
 </head>
 <body id="top">
@@ -2564,32 +2595,33 @@ a.nx-police-tag { cursor: pointer; }
     <div class="reveal"><div class="nx-eyebrow nx-eyebrow--gold">SERVICES</div></div>
     <div class="reveal reveal--delay-1"><h2 class="nx-section-title nx-section-title--navy">取り扱い<wbr>業務</h2></div>
     <div class="reveal reveal--delay-2">
-      <p class="nx-lead nx-lead--mid">警察署・保健所・税務署・県や市の窓口への手続きを代行します。金額は税込で、正式な金額はご依頼の前にお見積もりします。<a href="ryoukin.html">料金一覧を見る →</a> 何の許可が要るか分からない方は、<a href="kyoka-shindan.html">必要な許可が分かる診断</a>へ。4月に開業したい方は<a href="haru-kaigyou.html">4月オープンに間に合う許可のスケジュール</a>をご覧ください。外国の方向けの英語のページ（<a href="english.html" hreflang="en" lang="en">Permits in English</a>）もあります。</p>
+      <p class="nx-lead nx-lead--mid">警察署・保健所・税務署・県や市の窓口への手続きを代行します。金額は税込で、正式な金額はご依頼の前にお見積もりします。</p>
     </div>
 
-    <div class="nx-service-group reveal">
-      <span class="nx-group-label nx-group-label--navy">警察窓口の申請</span>
-      <div class="nx-service-grid">
+    <h3 class="nx-group-label">主な手続き</h3>
+    <ul class="nx-picks">
+        <li><a class="nx-pick" href="shinya-eigyou.html"><span class="nx-pick__name">深夜営業の届出</span><span class="nx-pick__price">77,000円〜</span></a></li>
+        <li><a class="nx-pick" href="fueihou.html"><span class="nx-pick__name">風営法の許可</span><span class="nx-pick__price">198,000円〜</span></a></li>
+        <li><a class="nx-pick" href="inshokuten.html"><span class="nx-pick__name">飲食店営業許可</span><span class="nx-pick__price">55,000円〜</span></a></li>
+        <li><a class="nx-pick" href="kobutu.html"><span class="nx-pick__name">古物商許可</span><span class="nx-pick__price">44,000円〜</span></a></li>
+        <li><a class="nx-pick" href="douroshiyou.html"><span class="nx-pick__name">道路使用許可</span><span class="nx-pick__price">33,000円〜</span></a></li>
+        <li><a class="nx-pick" href="ryokangyo.html"><span class="nx-pick__name">旅館業許可</span><span class="nx-pick__price">お見積もり</span></a></li>
+        <li><a class="nx-pick" href="kensetsu.html"><span class="nx-pick__name">建設業許可</span><span class="nx-pick__price">150,000円〜</span></a></li>
+        <li><a class="nx-pick" href="kaisha-setsuritsu.html"><span class="nx-pick__name">会社設立</span><span class="nx-pick__price">100,000円〜</span></a></li>
+    </ul>
+    <p class="nx-finder"><a href="kyoka-shindan.html"><span class="nx-finder__q">何の許可が要るか分からない</span><span class="nx-finder__a">必要な許可が分かる診断へ</span></a></p>
+
+    <h3 class="nx-group-label">分野から探す</h3>
+    <div class="nx-cats">
+      <details class="nx-cat" id="cat-yoru">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">夜のお店</span><span class="nx-cat__eg">スナック・ガールズバーなど</span></span><span class="nx-cat__n">12件</span></summary>
+        <div class="nx-service-grid nx-service-grid--3">
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🎤</div>
           <h3 class="nx-service-card__title">風俗営業許可<wbr>（風営法）</h3>
           <p class="nx-service-card__desc">キャバクラ・ガールズバー・ホストクラブ等。図面作成から警察署への提出まで一括対応。標準処理期間 約55日。</p>
           <p class="nx-service-card__price">198,000円〜（税込）</p>
           <a href="fueihou.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🍁</div>
-          <h3 class="nx-service-card__title">風営法 <wbr>無料相談センター</h3>
-          <p class="nx-service-card__desc">「これって対象？」「いくらかかる？」LINEで物件などの写真から無料判定。営業なし。</p>
-          <p class="nx-service-card__price">相談 0円</p>
-          <a href="https://nishioka-gyosei.github.io/fuueihou_center.html" class="nx-service-card__link" target="_blank" rel="noopener noreferrer">無料で相談 →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🤝</div>
-          <h3 class="nx-service-card__title">風営法許可店の<wbr>事業承継</h3>
-          <p class="nx-service-card__desc">相続は60日以内の承認申請、合併・分割は事前の承認、譲渡や法人成りは新規の許可。引き継ぎ方を判定し、申請まで代行。</p>
-          <p class="nx-service-card__price">要見積もり</p>
-          <a href="fueihou-shoukei.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🌙</div>
@@ -2599,18 +2631,18 @@ a.nx-police-tag { cursor: pointer; }
           <a href="shinya-eigyou.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🍸</div>
-          <h3 class="nx-service-card__title">ガールズバー・<wbr>コンカフェを<wbr>始めるなら</h3>
-          <p class="nx-service-card__desc">接客と料金のしくみで、深夜営業届か風営法1号許可かを判定。図面作成から警察署への手続きまで代行。</p>
-          <p class="nx-service-card__price">深夜営業届77,000円〜・風営法許可198,000円〜</p>
-          <a href="girlsbar-concafe.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🥃</div>
           <h3 class="nx-service-card__title">スナックを<wbr>始めるなら</h3>
           <p class="nx-service-card__desc">ママの接客やカラオケの使い方で、必要な手続きを判定。飲食店営業許可とあわせて代行。</p>
           <p class="nx-service-card__price">105,000円〜（接待なしの場合）</p>
           <a href="snack.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🍸</div>
+          <h3 class="nx-service-card__title">ガールズバー・<wbr>コンカフェを<wbr>始めるなら</h3>
+          <p class="nx-service-card__desc">接客と料金のしくみで、深夜営業届か風営法1号許可かを判定。図面作成から警察署への手続きまで代行。</p>
+          <p class="nx-service-card__price">深夜営業届77,000円〜・風営法許可198,000円〜</p>
+          <a href="girlsbar-concafe.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🏮</div>
@@ -2619,20 +2651,12 @@ a.nx-police-tag { cursor: pointer; }
           <p class="nx-service-card__price">風営法の許可198,000円〜・深夜営業77,000円〜（税込）</p>
           <a href="nagarekawa-kaigyou.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
-
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🎧</div>
           <h3 class="nx-service-card__title">ナイトクラブ・<wbr>DJバーの<wbr>許可</h3>
           <p class="nx-service-card__desc">深夜にDJやショーで客を楽しませるお店の許可。流川地区の確認から申請まで。</p>
           <p class="nx-service-card__price">198,000円〜（税込）</p>
           <a href="nightclub.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">📐</div>
-          <h3 class="nx-service-card__title">夜のお店の<wbr>物件チェック</h3>
-          <p class="nx-service-card__desc">スナック・バーの物件を契約前に。図面と住所をLINEで送るだけで、用途地域や距離を確かめます。</p>
-          <p class="nx-service-card__price">無料</p>
-          <a href="yoru-bukken-check.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🃏</div>
@@ -2642,19 +2666,160 @@ a.nx-police-tag { cursor: pointer; }
           <a href="amusement.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🔑</div>
-          <h3 class="nx-service-card__title">無人店舗・<wbr>無人営業</h3>
-          <p class="nx-service-card__desc">無人の古着店やお酒の販売、レンタルスペースなどに。業態ごとの決まりを調べ、警察署との協議の資料づくりと同行まで。</p>
-          <p class="nx-service-card__price">法令調査55,000円〜・協議の同行22,000円〜（税込）</p>
-          <a href="mujin.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">💨</div>
           <h3 class="nx-service-card__title">シーシャバーの<wbr>開業</h3>
           <p class="nx-service-card__desc">シーシャ（水たばこ）を出すお店に。たばこ小売販売業許可と喫煙目的施設の条件、飲食店営業許可、深夜営業の届出までまとめて。</p>
           <p class="nx-service-card__price">飲食店＋深夜営業のセット105,000円・たばこ許可55,000円〜（税込）</p>
           <a href="shisha-bar.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🌿</div>
+          <h3 class="nx-service-card__title">訪問メンズエステ</h3>
+          <p class="nx-service-card__desc">訪問（出張）型のメンズエステを始める方へ。風営法の届出（無店舗型性風俗特殊営業）が要るかの判断から、警察署への届出まで。</p>
+          <p class="nx-service-card__price">77,000円（税込）</p>
+          <a href="mens-esthe.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🤝</div>
+          <h3 class="nx-service-card__title">風営法許可店の<wbr>事業承継</h3>
+          <p class="nx-service-card__desc">相続は60日以内の承認申請、合併・分割は事前の承認、譲渡や法人成りは新規の許可。引き継ぎ方を判定し、申請まで代行。</p>
+          <p class="nx-service-card__price">要見積もり</p>
+          <a href="fueihou-shoukei.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">📐</div>
+          <h3 class="nx-service-card__title">夜のお店の<wbr>物件チェック</h3>
+          <p class="nx-service-card__desc">スナック・バーの物件を契約前に。図面と住所をLINEで送るだけで、用途地域や距離を確かめます。</p>
+          <p class="nx-service-card__price">無料</p>
+          <a href="yoru-bukken-check.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🍁</div>
+          <h3 class="nx-service-card__title">風営法 <wbr>無料相談センター</h3>
+          <p class="nx-service-card__desc">「これって対象？」「いくらかかる？」LINEで物件などの写真から無料判定。営業なし。</p>
+          <p class="nx-service-card__price">相談 0円</p>
+          <a href="https://nishioka-gyosei.github.io/fuueihou_center.html" class="nx-service-card__link" target="_blank" rel="noopener noreferrer">無料で相談 →</a>
+        </article>
+        </div>
+      </details>
+      <details class="nx-cat" id="cat-inshoku">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">飲食店・お酒・たばこ</span><span class="nx-cat__eg">開業、キッチンカー、酒の販売</span></span><span class="nx-cat__n">8件</span></summary>
+        <div class="nx-service-grid nx-service-grid--3">
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🍜</div>
+          <h3 class="nx-service-card__title">飲食店営業許可</h3>
+          <p class="nx-service-card__desc">保健所への営業許可の申請。工事前の図面の確認から施設検査の立会いまで。</p>
+          <p class="nx-service-card__price">55,000円〜（税込）</p>
+          <a href="inshokuten.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🍽️</div>
+          <h3 class="nx-service-card__title">飲食店開業まる<wbr>ごと</h3>
+          <p class="nx-service-card__desc">保健所の許可・深夜営業の届出・会社設立・創業融資を、開店日から逆算してまとめて代行。</p>
+          <p class="nx-service-card__price">260,000円〜（合同会社の場合・成功報酬別）</p>
+          <a href="inshokuten-kaigyou.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🚚</div>
+          <h3 class="nx-service-card__title">キッチンカーの<wbr>営業許可</h3>
+          <p class="nx-service-card__desc">広島県内は車庫のある場所の保健所で1つ取れば県内全域で営業可。県外の出店先や道路使用許可まで、出店計画から逆算して。</p>
+          <p class="nx-service-card__price">77,000円〜・2か所目から1か所22,000円〜（税込）</p>
+          <a href="kitchencar.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🎪</div>
+          <h3 class="nx-service-card__title">お祭り・<wbr>イベントへの<wbr>出店</h3>
+          <p class="nx-service-card__desc">屋台を出すときの保健所の届出・営業許可、露店の道路使用許可、火を使うときの消防署への届出まで、出店する方の手続きをまとめて。</p>
+          <p class="nx-service-card__price">お見積もり（税込でご案内）</p>
+          <a href="event-shutten.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🍶</div>
+          <h3 class="nx-service-card__title">酒類販売業免許</h3>
+          <p class="nx-service-card__desc">税務署への免許の申請。店頭販売・ネット販売・卸売・イベントでの販売。角打ちのお店のご相談も。</p>
+          <p class="nx-service-card__price">一般小売 220,000円（税込）</p>
+          <a href="shuhan.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🍻</div>
+          <h3 class="nx-service-card__title">角打ち</h3>
+          <p class="nx-service-card__desc">酒屋の店内でお酒を飲んでもらう営業。税務署の免許と保健所の許可、売場と飲む場所の分け方の相談をまとめて。</p>
+          <p class="nx-service-card__price">220,000円（税込）</p>
+          <a href="kakuuchi.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🚬</div>
+          <h3 class="nx-service-card__title">たばこ<wbr>小売販売業<wbr>許可</h3>
+          <p class="nx-service-card__desc">飲食店・ホテルの中で売る特定小売販売業と、コンビニ・商店の一般小売販売業。JTの支社への申請を、お店の開業と一緒に。</p>
+          <p class="nx-service-card__price">55,000円〜（税込）</p>
+          <a href="tabako.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🤝</div>
+          <h3 class="nx-service-card__title">飲食店の<wbr>事業承継</h3>
+          <p class="nx-service-card__desc">店を譲り受ける・親から継ぐ・会社にする。保健所の営業許可は地位承継届で引き継ぎ、深夜営業や酒類の手続きもまとめて段取り。</p>
+          <p class="nx-service-card__price">要見積もり</p>
+          <a href="inshokuten-shoukei.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        </div>
+      </details>
+      <details class="nx-cat" id="cat-shisetsu">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">宿・美容室・そのほかのお店</span><span class="nx-cat__eg">旅館業、民泊、サロン、ペット</span></span><span class="nx-cat__n">7件</span></summary>
+        <div class="nx-service-grid nx-service-grid--3">
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🏨</div>
+          <h3 class="nx-service-card__title">旅館業許可<wbr>（ホテル・<wbr>旅館・<wbr>簡易宿所）</h3>
+          <p class="nx-service-card__desc">通年で営業する宿の許可。用途地域・建物・消防の確認から、標識の設置、事前審査、許可申請まで代行。</p>
+          <p class="nx-service-card__price">要見積もり</p>
+          <a href="ryokangyo.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🛏️</div>
+          <h3 class="nx-service-card__title">民泊<wbr>（住宅宿泊事業）</h3>
+          <p class="nx-service-card__desc">年間180日までの住宅宿泊事業の届出。消防・建築の確認や、管理の委託まで、まとめてサポート。</p>
+          <p class="nx-service-card__price">要見積もり</p>
+          <a href="minpaku.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">💇</div>
+          <h3 class="nx-service-card__title">美容所・<wbr>まつげエクステ</h3>
+          <p class="nx-service-card__desc">美容室やまつげエクステのサロンを開くときの、保健所への開設届。工事前の図面の確認から、検査の立会いまで。</p>
+          <p class="nx-service-card__price">88,000円（税込）</p>
+          <a href="biyousho.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🐾</div>
+          <h3 class="nx-service-card__title">動物取扱業の<wbr>登録</h3>
+          <p class="nx-service-card__desc">ペットショップ、トリミング、ペットホテル、ペットシッターに。業種の整理と動物取扱責任者の要件の確認から、動物愛護センターへの登録申請まで。</p>
+          <p class="nx-service-card__price">新規66,000円・更新44,000円（税込）</p>
+          <a href="doubutsu-toriatsukai.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🧖</div>
+          <h3 class="nx-service-card__title">個室サウナ・<wbr>貸切サウナの<wbr>開業</h3>
+          <p class="nx-service-card__desc">サウナを主とするお店は、保健所の公衆浴場法の許可が要ります。事前審査と許可申請、消防のサウナ設備の手続き、扉や非常用ブザーなどの安全対策まで。</p>
+          <p class="nx-service-card__price">お見積もり（税込でご案内）</p>
+          <a href="sauna.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🔑</div>
+          <h3 class="nx-service-card__title">レンタルスペース・<wbr>パーティールームの<wbr>開業</h3>
+          <p class="nx-service-card__desc">泊まれるなら旅館業、料理やお酒を出すなら飲食店の許可。使い方に合わせて、要る手続きの整理から利用規約づくりまで。</p>
+          <p class="nx-service-card__price">ご相談無料・飲食店営業許可55,000円〜（税込）</p>
+          <a href="rental-space.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🔑</div>
+          <h3 class="nx-service-card__title">無人店舗・<wbr>無人営業</h3>
+          <p class="nx-service-card__desc">無人の古着店やお酒の販売、レンタルスペースなどに。業態ごとの決まりを調べ、警察署との協議の資料づくりと同行まで。</p>
+          <p class="nx-service-card__price">法令調査55,000円〜・協議の同行22,000円〜（税込）</p>
+          <a href="mujin.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        </div>
+      </details>
+      <details class="nx-cat" id="cat-douro">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">道路・車</span><span class="nx-cat__eg">道路使用、縁石、車庫証明など</span></span><span class="nx-cat__n">8件</span></summary>
+        <div class="nx-service-grid nx-service-grid--3">
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🚗</div>
           <h3 class="nx-service-card__title">道路使用・<wbr>占用許可</h3>
@@ -2684,11 +2849,11 @@ a.nx-police-tag { cursor: pointer; }
           <a href="noriire.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🚛</div>
-          <h3 class="nx-service-card__title">特殊車両<wbr>通行許可</h3>
-          <p class="nx-service-card__desc">一般的制限値を超えるトレーラや重機の回送車両に。道路管理者への申請と、警察の制限外積載許可・道路使用許可の整理まで。</p>
-          <p class="nx-service-card__price">新規33,000円〜・更新22,000円〜（税込）</p>
-          <a href="tokusha.html" class="nx-service-card__link">詳しく見る →</a>
+          <div class="nx-service-card__icon" aria-hidden="true">🚙</div>
+          <h3 class="nx-service-card__title">車庫証明</h3>
+          <p class="nx-service-card__desc">中古車販売店・整備工場など業者さんの定期依頼に。所在図・配置図の作成から、警察署への申請と受け取りまで。</p>
+          <p class="nx-service-card__price">1件 5,500円〜（税込）</p>
+          <a href="shako.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🚚</div>
@@ -2698,11 +2863,37 @@ a.nx-police-tag { cursor: pointer; }
           <a href="kuro-number.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🚛</div>
+          <h3 class="nx-service-card__title">特殊車両<wbr>通行許可</h3>
+          <p class="nx-service-card__desc">一般的制限値を超えるトレーラや重機の回送車両に。道路管理者への申請と、警察の制限外積載許可・道路使用許可の整理まで。</p>
+          <p class="nx-service-card__price">新規33,000円〜・更新22,000円〜（税込）</p>
+          <a href="tokusha.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🚗</div>
+          <h3 class="nx-service-card__title">運転代行業の<wbr>認定</h3>
+          <p class="nx-service-card__desc">運転代行を始める方へ。二種免許の運転者・安全運転管理者・保険の段取りから、警察署の交通課への申請、認定後の標識まで。</p>
+          <p class="nx-service-card__price">77,000円〜（税込）</p>
+          <a href="unten-daiko.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        </div>
+      </details>
+      <details class="nx-cat" id="cat-kobutsu">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">中古品・警備・探偵</span><span class="nx-cat__eg">古物商、中古車、質屋、警備業</span></span><span class="nx-cat__n">6件</span></summary>
+        <div class="nx-service-grid nx-service-grid--3">
+        <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">♻️</div>
           <h3 class="nx-service-card__title">古物商許可</h3>
           <p class="nx-service-card__desc">リサイクルショップ・中古車・フリマ転売事業者向け。警察署への申請を代行。標準処理期間 約40日。</p>
           <p class="nx-service-card__price">個人44,000円〜・法人66,000円〜（税込）</p>
           <a href="kobutu.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🚗</div>
+          <h3 class="nx-service-card__title">中古車販売の<wbr>開業</h3>
+          <p class="nx-service-card__desc">開業の前に古物商許可（品目：自動車）、開業してからは車を売るたびに車庫証明。許可の申請から毎月の定期依頼まで。</p>
+          <p class="nx-service-card__price">古物商44,000円〜・車庫証明1件5,500円〜（税込）</p>
+          <a href="chukosha.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🏮</div>
@@ -2712,18 +2903,11 @@ a.nx-police-tag { cursor: pointer; }
           <a href="shichiya.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🚙</div>
-          <h3 class="nx-service-card__title">車庫証明</h3>
-          <p class="nx-service-card__desc">中古車販売店・整備工場など業者さんの定期依頼に。所在図・配置図の作成から、警察署への申請と受け取りまで。</p>
-          <p class="nx-service-card__price">1件 5,500円〜（税込）</p>
-          <a href="shako.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🚗</div>
-          <h3 class="nx-service-card__title">中古車販売の<wbr>開業</h3>
-          <p class="nx-service-card__desc">開業の前に古物商許可（品目：自動車）、開業してからは車を売るたびに車庫証明。許可の申請から毎月の定期依頼まで。</p>
-          <p class="nx-service-card__price">古物商44,000円〜・車庫証明1件5,500円〜（税込）</p>
-          <a href="chukosha.html" class="nx-service-card__link">詳しく見る →</a>
+          <div class="nx-service-card__icon" aria-hidden="true">📦</div>
+          <h3 class="nx-service-card__title">不用品回収・<wbr>遺品整理を<wbr>始めるなら</h3>
+          <p class="nx-service-card__desc">古物商・産廃・一般廃棄物のどの許可が要るかを整理し、申請と作業依頼書・作業約款づくりまで。</p>
+          <p class="nx-service-card__price">古物商44,000円〜・作業約款55,000円〜（税込）</p>
+          <a href="fuyouhin-kaishu.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
           <div class="nx-service-card__icon" aria-hidden="true">🛡️</div>
@@ -2739,25 +2923,152 @@ a.nx-police-tag { cursor: pointer; }
           <p class="nx-service-card__price">44,000円（税込）</p>
           <a href="tantei.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
+        </div>
+      </details>
+      <details class="nx-cat" id="cat-kensetsu">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">建設・不動産・土地</span><span class="nx-cat__eg">建設業、宅建業、農地、産廃</span></span><span class="nx-cat__n">7件</span></summary>
+        <div class="nx-service-grid nx-service-grid--3">
         <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🚗</div>
-          <h3 class="nx-service-card__title">運転代行業の<wbr>認定</h3>
-          <p class="nx-service-card__desc">運転代行を始める方へ。二種免許の運転者・安全運転管理者・保険の段取りから、警察署の交通課への申請、認定後の標識まで。</p>
-          <p class="nx-service-card__price">77,000円〜（税込）</p>
-          <a href="unten-daiko.html" class="nx-service-card__link">詳しく見る →</a>
+          <div class="nx-service-card__icon" aria-hidden="true">🏗️</div>
+          <h3 class="nx-service-card__title">建設業許可</h3>
+          <p class="nx-service-card__desc">新規取得・更新・業種追加・決算変更。道路使用許可とのセット依頼も対応。</p>
+          <p class="nx-service-card__price">新規150,000円〜（税込）</p>
+          <a href="kensetsu.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
         <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🌿</div>
-          <h3 class="nx-service-card__title">訪問メンズエステ</h3>
-          <p class="nx-service-card__desc">訪問（出張）型のメンズエステを始める方へ。風営法の届出（無店舗型性風俗特殊営業）が要るかの判断から、警察署への届出まで。</p>
-          <p class="nx-service-card__price">77,000円（税込）</p>
-          <a href="mens-esthe.html" class="nx-service-card__link">詳しく見る →</a>
+          <div class="nx-service-card__icon" aria-hidden="true">🧱</div>
+          <h3 class="nx-service-card__title">解体工事業の<wbr>登録</h3>
+          <p class="nx-service-card__desc">建設業許可を持たない業者さんの解体工事に。技術管理者の要件の確認から、県の建設事務所への登録申請まで。</p>
+          <p class="nx-service-card__price">新規55,000円・更新44,000円（税込）</p>
+          <a href="kaitai.html" class="nx-service-card__link">詳しく見る →</a>
         </article>
-      </div>
-    </div>
-
-    <div class="nx-quick reveal" id="quick-table">
-      <h3 class="nx-quick__title">警察署への<wbr>申請 早見表<wbr>（報酬・<wbr>手数料・<wbr>期間）</h3>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🏠</div>
+          <h3 class="nx-service-card__title">宅建業免許</h3>
+          <p class="nx-service-card__desc">不動産業を始めるときの免許申請。5年ごとの更新、役員や事務所が変わったときの変更届まで。</p>
+          <p class="nx-service-card__price">新規132,000円・更新88,000円（税込）</p>
+          <a href="takken.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🏘️</div>
+          <h3 class="nx-service-card__title">賃貸住宅管理業登録</h3>
+          <p class="nx-service-card__desc">管理戸数200戸以上は国土交通大臣登録が義務。gBizID取得から電子申請・補正対応まで一括代行。電子申請のため全国対応。</p>
+          <p class="nx-service-card__price">132,000円〜（税込）</p>
+          <a href="chintai-kanri.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🌾</div>
+          <h3 class="nx-service-card__title">農地転用<wbr>（3条・<wbr>4条・<wbr>5条）</h3>
+          <p class="nx-service-card__desc">農地を宅地・駐車場・店舗などに変えるときの許可申請。農業委員会への申請を代行。</p>
+          <p class="nx-service-card__price">要見積もり</p>
+          <a href="nochi.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🚛</div>
+          <h3 class="nx-service-card__title">産業廃棄物<wbr>収集運搬業<wbr>許可</h3>
+          <p class="nx-service-card__desc">頼まれて産業廃棄物を運ぶ仕事に。講習会の日程から逆算して新規の申請、5年ごとの更新まで。</p>
+          <p class="nx-service-card__price">新規110,000円〜・更新88,000円〜（税込）</p>
+          <a href="sanpai.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">☀️</div>
+          <h3 class="nx-service-card__title">太陽光発電の<wbr>名義変更</h3>
+          <p class="nx-service-card__desc">太陽光付きの土地・建物を買ったときのFIT・FIPの変更認定。説明会・事前周知が要るかの確認から、電子申請まで。</p>
+          <p class="nx-service-card__price">お見積もり（税込でご案内）</p>
+          <a href="taiyoukou-meigi.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        </div>
+      </details>
+      <details class="nx-cat" id="cat-kaisha">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">会社・お金・書類</span><span class="nx-cat__eg">会社設立、融資、契約書など</span></span><span class="nx-cat__n">6件</span></summary>
+        <div class="nx-service-grid nx-service-grid--3">
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🏢</div>
+          <h3 class="nx-service-card__title">会社設立</h3>
+          <p class="nx-service-card__desc">株式会社・合同会社。定款作成〜公証人手続き〜司法書士と連携した登記まで一括サポート。</p>
+          <p class="nx-service-card__price">合同会社100,000円〜・株式会社150,000円〜（税込・実費別）</p>
+          <a href="kaisha-setsuritsu.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🔁</div>
+          <h3 class="nx-service-card__title">法人成りの<wbr>許可の取り直し</h3>
+          <p class="nx-service-card__desc">個人の事業を会社にするとき。取り直す許可と引き継げる許可を分け、順番を決めます。</p>
+          <p class="nx-service-card__price">ご相談は無料</p>
+          <a href="houjinnari.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">💰</div>
+          <h3 class="nx-service-card__title">創業融資サポート</h3>
+          <p class="nx-service-card__desc">日本政策金融公庫向け。事業計画書作成から面談の準備まで。</p>
+          <p class="nx-service-card__price">合計で融資額の5%（着手金55,000円〜込み・税込）</p>
+          <a href="sogyo-yushi.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">📝</div>
+          <h3 class="nx-service-card__title">お店の<wbr>契約書・<wbr>規約づくり</h3>
+          <p class="nx-service-card__desc">スタッフの誓約書、業務委託契約書、会員規約、キャンセルの決まり、利用規約など。今お使いの書面の見直しも。</p>
+          <p class="nx-service-card__price">誓約書22,000円〜・契約書44,000円〜・規約55,000円〜（税込）</p>
+          <a href="keiyakusho-kiyaku.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🗓️</div>
+          <h3 class="nx-service-card__title">許可の<wbr>更新・変更届の<wbr>出し忘れ</h3>
+          <p class="nx-service-card__desc">建設業・宅建業・古物商・警備業などの更新や変更届を出し忘れた方へ。期限の確認から提出まで。</p>
+          <p class="nx-service-card__price">宅建業の変更届33,000円〜／建設業の更新100,000円〜</p>
+          <a href="koushin-henkou.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">📋</div>
+          <h3 class="nx-service-card__title">持続化補助金の<wbr>報告代行</h3>
+          <p class="nx-service-card__desc">実績報告・事業効果報告の書類づくりを代行。事務局から催促が来ている方もご相談ください。</p>
+          <p class="nx-service-card__price">1件55,000円（お急ぎ66,000円）</p>
+          <a href="jizokuka-houkoku.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        </div>
+      </details>
+      <details class="nx-cat" id="cat-kurashi">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">暮らし・ビザ</span><span class="nx-cat__eg">遺言書、墓じまい、在留資格</span></span><span class="nx-cat__n">5件</span></summary>
+        <div class="nx-service-grid nx-service-grid--3">
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">📜</div>
+          <h3 class="nx-service-card__title">遺言書作成</h3>
+          <p class="nx-service-card__desc">自筆証書・公正証書。公証人とのやり取りまでサポート。</p>
+          <p class="nx-service-card__price">66,000円〜（税込）</p>
+          <a href="igon.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🪦</div>
+          <h3 class="nx-service-card__title">墓じまい<wbr>（改葬許可）</h3>
+          <p class="nx-service-card__desc">お墓の引っ越し・整理。書類作成から関係機関への連絡まで代行。</p>
+          <p class="nx-service-card__price">44,000円〜（税込）</p>
+          <a href="hakajimai.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🌳</div>
+          <h3 class="nx-service-card__title">家系図作成</h3>
+          <p class="nx-service-card__desc">戸籍をたどって、明治の戸籍までご先祖さまのつながりを一枚に。PDFでお渡し、収集した戸籍に基づいた直しは何度でも無料。</p>
+          <p class="nx-service-card__price">33,000円〜（税込）</p>
+          <a href="kakeizu.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true"></div>
+          <h3 class="nx-service-card__title">ビザ・<wbr>在留資格</h3>
+          <p class="nx-service-card__desc">家族の呼び寄せ、在留期間の更新、結婚や就職による変更、永住、帰化。要る手続きの整理と、書類づくりをお手伝いします。</p>
+          <p class="nx-service-card__price">更新55,000円〜・変更99,000円〜（税込）</p>
+          <a href="visa.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        <article class="nx-service-card">
+          <div class="nx-service-card__icon" aria-hidden="true">🏛️</div>
+          <h3 class="nx-service-card__title">納骨堂・墓地の<wbr>経営許可</h3>
+          <p class="nx-service-card__desc">お寺さま向け。距離の基準、周辺の方への説明と意見書、広島市への申請、工事後の検査まで。</p>
+          <p class="nx-service-card__price">お見積もり（申請550,000円〜・税込）</p>
+          <a href="noukotsudou.html" class="nx-service-card__link">詳しく見る →</a>
+        </article>
+        </div>
+      </details>
+      <details class="nx-cat" id="cat-quick">
+        <summary class="nx-cat__sum"><span class="nx-cat__txt"><span class="nx-cat__name">警察署への申請 早見表</span><span class="nx-cat__eg">報酬・手数料・期間を一覧で</span></span></summary>
+        <div class="nx-quick" id="quick-table">
       <div class="nx-quick__wrap">
         <table class="nx-quick__table">
           <caption class="nx-sr">警察署が窓口の手続きについて、西岡行政書士事務所の報酬、窓口に払う手数料、期間や期限の目安をまとめた表</caption>
@@ -2812,249 +3123,51 @@ a.nx-police-tag { cursor: pointer; }
       </div>
       <p class="nx-quick__note">報酬は税込です。手数料は警察署の窓口で払う実費で、広島県・広島県警察の案内にもとづいています（2026年11月時点）。金額や期間は変わることがあるため、ご依頼の前に確かめてお伝えします。根拠は各ページに載せています。</p>
     </div>
-
-    <div class="nx-service-group reveal">
-      <span class="nx-group-label nx-group-label--gold">事業・開業サポート</span>
-      <div class="nx-service-grid">
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🏗️</div>
-          <h3 class="nx-service-card__title">建設業許可</h3>
-          <p class="nx-service-card__desc">新規取得・更新・業種追加・決算変更。道路使用許可とのセット依頼も対応。</p>
-          <p class="nx-service-card__price">要見積もり</p>
-          <a href="kensetsu.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🧱</div>
-          <h3 class="nx-service-card__title">解体工事業の<wbr>登録</h3>
-          <p class="nx-service-card__desc">建設業許可を持たない業者さんの解体工事に。技術管理者の要件の確認から、県の建設事務所への登録申請まで。</p>
-          <p class="nx-service-card__price">新規55,000円・更新44,000円（税込）</p>
-          <a href="kaitai.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🌾</div>
-          <h3 class="nx-service-card__title">農地転用<wbr>（3条・<wbr>4条・<wbr>5条）</h3>
-          <p class="nx-service-card__desc">農地を宅地・駐車場・店舗などに変えるときの許可申請。農業委員会への申請を代行。</p>
-          <p class="nx-service-card__price">要見積もり</p>
-          <a href="nochi.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">☀️</div>
-          <h3 class="nx-service-card__title">太陽光発電の<wbr>名義変更</h3>
-          <p class="nx-service-card__desc">太陽光付きの土地・建物を買ったときのFIT・FIPの変更認定。説明会・事前周知が要るかの確認から、電子申請まで。</p>
-          <p class="nx-service-card__price">お見積もり（税込でご案内）</p>
-          <a href="taiyoukou-meigi.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🏠</div>
-          <h3 class="nx-service-card__title">宅建業免許</h3>
-          <p class="nx-service-card__desc">不動産業を始めるときの免許申請。5年ごとの更新、役員や事務所が変わったときの変更届まで。</p>
-          <p class="nx-service-card__price">新規132,000円・更新88,000円（税込）</p>
-          <a href="takken.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🏘️</div>
-          <h3 class="nx-service-card__title">賃貸住宅管理業登録</h3>
-          <p class="nx-service-card__desc">管理戸数200戸以上は国土交通大臣登録が義務。gBizID取得から電子申請・補正対応まで一括代行。電子申請のため全国対応。</p>
-          <p class="nx-service-card__price">132,000円〜（税込）</p>
-          <a href="chintai-kanri.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🏢</div>
-          <h3 class="nx-service-card__title">会社設立</h3>
-          <p class="nx-service-card__desc">株式会社・合同会社。定款作成〜公証人手続き〜司法書士と連携した登記まで一括サポート。</p>
-          <p class="nx-service-card__price">150,000円〜（税込・実費別）</p>
-          <a href="kaisha-setsuritsu.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🔁</div>
-          <h3 class="nx-service-card__title">法人成りの<wbr>許可の取り直し</h3>
-          <p class="nx-service-card__desc">個人の事業を会社にするとき。取り直す許可と引き継げる許可を分け、順番を決めます。</p>
-          <p class="nx-service-card__price">ご相談は無料</p>
-          <a href="houjinnari.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">💰</div>
-          <h3 class="nx-service-card__title">創業融資サポート</h3>
-          <p class="nx-service-card__desc">日本政策金融公庫向け。事業計画書作成から面談の準備まで。</p>
-          <p class="nx-service-card__price">合計で融資額の5%（着手金55,000円〜込み・税込）</p>
-          <a href="sogyo-yushi.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🍜</div>
-          <h3 class="nx-service-card__title">飲食店営業許可</h3>
-          <p class="nx-service-card__desc">保健所への営業許可の申請。工事前の図面の確認から施設検査の立会いまで。</p>
-          <p class="nx-service-card__price">55,000円〜（税込）</p>
-          <a href="inshokuten.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🍽️</div>
-          <h3 class="nx-service-card__title">飲食店開業まる<wbr>ごと</h3>
-          <p class="nx-service-card__desc">保健所の許可・深夜営業の届出・会社設立・創業融資を、開店日から逆算してまとめて代行。</p>
-          <p class="nx-service-card__price">260,000円〜（合同会社の場合・成功報酬別）</p>
-          <a href="inshokuten-kaigyou.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🚚</div>
-          <h3 class="nx-service-card__title">キッチンカーの<wbr>営業許可</h3>
-          <p class="nx-service-card__desc">広島県内は車庫のある場所の保健所で1つ取れば県内全域で営業可。県外の出店先や道路使用許可まで、出店計画から逆算して。</p>
-          <p class="nx-service-card__price">77,000円〜・2か所目から1か所22,000円〜（税込）</p>
-          <a href="kitchencar.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🍶</div>
-          <h3 class="nx-service-card__title">酒類販売業免許</h3>
-          <p class="nx-service-card__desc">税務署への免許の申請。店頭販売・ネット販売・卸売・イベントでの販売。角打ちのお店のご相談も。</p>
-          <p class="nx-service-card__price">一般小売 220,000円（税込）</p>
-          <a href="shuhan.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🤝</div>
-          <h3 class="nx-service-card__title">飲食店の<wbr>事業承継</h3>
-          <p class="nx-service-card__desc">店を譲り受ける・親から継ぐ・会社にする。保健所の営業許可は地位承継届で引き継ぎ、深夜営業や酒類の手続きもまとめて段取り。</p>
-          <p class="nx-service-card__price">要見積もり</p>
-          <a href="inshokuten-shoukei.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🍻</div>
-          <h3 class="nx-service-card__title">角打ち</h3>
-          <p class="nx-service-card__desc">酒屋の店内でお酒を飲んでもらう営業。税務署の免許と保健所の許可、売場と飲む場所の分け方の相談をまとめて。</p>
-          <p class="nx-service-card__price">220,000円（税込）</p>
-          <a href="kakuuchi.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🚬</div>
-          <h3 class="nx-service-card__title">たばこ<wbr>小売販売業<wbr>許可</h3>
-          <p class="nx-service-card__desc">飲食店・ホテルの中で売る特定小売販売業と、コンビニ・商店の一般小売販売業。JTの支社への申請を、お店の開業と一緒に。</p>
-          <p class="nx-service-card__price">55,000円〜（税込）</p>
-          <a href="tabako.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">💇</div>
-          <h3 class="nx-service-card__title">美容所・<wbr>まつげエクステ</h3>
-          <p class="nx-service-card__desc">美容室やまつげエクステのサロンを開くときの、保健所への開設届。工事前の図面の確認から、検査の立会いまで。</p>
-          <p class="nx-service-card__price">88,000円（税込）</p>
-          <a href="biyousho.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🐾</div>
-          <h3 class="nx-service-card__title">動物取扱業の<wbr>登録</h3>
-          <p class="nx-service-card__desc">ペットショップ、トリミング、ペットホテル、ペットシッターに。業種の整理と動物取扱責任者の要件の確認から、動物愛護センターへの登録申請まで。</p>
-          <p class="nx-service-card__price">新規66,000円・更新44,000円（税込）</p>
-          <a href="doubutsu-toriatsukai.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🧖</div>
-          <h3 class="nx-service-card__title">個室サウナ・<wbr>貸切サウナの<wbr>開業</h3>
-          <p class="nx-service-card__desc">サウナを主とするお店は、保健所の公衆浴場法の許可が要ります。事前審査と許可申請、消防のサウナ設備の手続き、扉や非常用ブザーなどの安全対策まで。</p>
-          <p class="nx-service-card__price">お見積もり（税込でご案内）</p>
-          <a href="sauna.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🔑</div>
-          <h3 class="nx-service-card__title">レンタルスペース・<wbr>パーティールームの<wbr>開業</h3>
-          <p class="nx-service-card__desc">泊まれるなら旅館業、料理やお酒を出すなら飲食店の許可。使い方に合わせて、要る手続きの整理から利用規約づくりまで。</p>
-          <p class="nx-service-card__price">ご相談無料・飲食店営業許可55,000円〜（税込）</p>
-          <a href="rental-space.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🎪</div>
-          <h3 class="nx-service-card__title">お祭り・<wbr>イベントへの<wbr>出店</h3>
-          <p class="nx-service-card__desc">屋台を出すときの保健所の届出・営業許可、露店の道路使用許可、火を使うときの消防署への届出まで、出店する方の手続きをまとめて。</p>
-          <p class="nx-service-card__price">お見積もり（税込でご案内）</p>
-          <a href="event-shutten.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🛏️</div>
-          <h3 class="nx-service-card__title">民泊<wbr>（住宅宿泊事業）</h3>
-          <p class="nx-service-card__desc">年間180日までの住宅宿泊事業の届出。消防・建築の確認や、管理の委託まで、まとめてサポート。</p>
-          <p class="nx-service-card__price">要見積もり</p>
-          <a href="minpaku.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🏨</div>
-          <h3 class="nx-service-card__title">旅館業許可<wbr>（ホテル・<wbr>旅館・<wbr>簡易宿所）</h3>
-          <p class="nx-service-card__desc">通年で営業する宿の許可。用途地域・建物・消防の確認から、標識の設置、事前審査、許可申請まで代行。</p>
-          <p class="nx-service-card__price">要見積もり</p>
-          <a href="ryokangyo.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🚛</div>
-          <h3 class="nx-service-card__title">産業廃棄物<wbr>収集運搬業<wbr>許可</h3>
-          <p class="nx-service-card__desc">頼まれて産業廃棄物を運ぶ仕事に。講習会の日程から逆算して新規の申請、5年ごとの更新まで。</p>
-          <p class="nx-service-card__price">新規110,000円〜・更新88,000円〜（税込）</p>
-          <a href="sanpai.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">📦</div>
-          <h3 class="nx-service-card__title">不用品回収・<wbr>遺品整理を<wbr>始めるなら</h3>
-          <p class="nx-service-card__desc">古物商・産廃・一般廃棄物のどの許可が要るかを整理し、申請と作業依頼書・作業約款づくりまで。</p>
-          <p class="nx-service-card__price">古物商44,000円〜・作業約款55,000円〜（税込）</p>
-          <a href="fuyouhin-kaishu.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">📝</div>
-          <h3 class="nx-service-card__title">お店の<wbr>契約書・<wbr>規約づくり</h3>
-          <p class="nx-service-card__desc">スタッフの誓約書、業務委託契約書、会員規約、キャンセルの決まり、利用規約など。今お使いの書面の見直しも。</p>
-          <p class="nx-service-card__price">誓約書22,000円〜・契約書44,000円〜・規約55,000円〜（税込）</p>
-          <a href="keiyakusho-kiyaku.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">📋</div>
-          <h3 class="nx-service-card__title">持続化補助金の<wbr>報告代行</h3>
-          <p class="nx-service-card__desc">実績報告・事業効果報告の書類づくりを代行。事務局から催促が来ている方もご相談ください。</p>
-          <p class="nx-service-card__price">1件55,000円（お急ぎ66,000円）</p>
-          <a href="jizokuka-houkoku.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🗓️</div>
-          <h3 class="nx-service-card__title">許可の<wbr>更新・変更届の<wbr>出し忘れ</h3>
-          <p class="nx-service-card__desc">建設業・宅建業・古物商・警備業などの更新や変更届を出し忘れた方へ。期限の確認から提出まで。</p>
-          <p class="nx-service-card__price">宅建業の変更届33,000円〜／建設業の更新100,000円〜</p>
-          <a href="koushin-henkou.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-      </div>
+      </details>
     </div>
+    <ul class="nx-svc-links">
+      <li><a href="ryoukin.html">料金一覧</a></li>
+      <li><a href="haru-kaigyou.html">4月に開業したい方のスケジュール</a></li>
+      <li><a href="english.html" hreflang="en" lang="en">Permits in English</a></li>
+    </ul>
+  </div>
+</section>
 
-    <div class="nx-service-group reveal">
-      <span class="nx-group-label nx-group-label--navy">暮らしのサポート</span>
-      <div class="nx-service-grid nx-service-grid--3">
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">📜</div>
-          <h3 class="nx-service-card__title">遺言書作成</h3>
-          <p class="nx-service-card__desc">自筆証書・公正証書。公証人とのやり取りまでサポート。</p>
-          <p class="nx-service-card__price">66,000円〜（税込）</p>
-          <a href="igon.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🪦</div>
-          <h3 class="nx-service-card__title">墓じまい<wbr>（改葬許可）</h3>
-          <p class="nx-service-card__desc">お墓の引っ越し・整理。書類作成から関係機関への連絡まで代行。</p>
-          <p class="nx-service-card__price">44,000円〜（税込）</p>
-          <a href="hakajimai.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🏛️</div>
-          <h3 class="nx-service-card__title">納骨堂・墓地の<wbr>経営許可</h3>
-          <p class="nx-service-card__desc">お寺さま向け。距離の基準、周辺の方への説明と意見書、広島市への申請、工事後の検査まで。</p>
-          <p class="nx-service-card__price">お見積もり（申請550,000円〜・税込）</p>
-          <a href="noukotsudou.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true">🌳</div>
-          <h3 class="nx-service-card__title">家系図作成</h3>
-          <p class="nx-service-card__desc">戸籍をたどって、明治の戸籍までご先祖さまのつながりを一枚に。PDFでお渡し、収集した戸籍に基づいた直しは何度でも無料。</p>
-          <p class="nx-service-card__price">33,000円〜（税込）</p>
-          <a href="kakeizu.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-        <article class="nx-service-card">
-          <div class="nx-service-card__icon" aria-hidden="true"></div>
-          <h3 class="nx-service-card__title">ビザ・<wbr>在留資格</h3>
-          <p class="nx-service-card__desc">家族の呼び寄せ、在留期間の更新、結婚や就職による変更、永住、帰化。要る手続きの整理と、書類づくりをお手伝いします。</p>
-          <p class="nx-service-card__price">更新55,000円〜・変更99,000円〜（税込）</p>
-          <a href="visa.html" class="nx-service-card__link">詳しく見る →</a>
-        </article>
-      </div>
+<!-- ===== 05 VOICE ===== -->
+<section class="nx-section nx-voice" id="voice" data-screen-label="13 Voice">
+  <div class="nx-section__num" aria-hidden="true" data-num="05"></div>
+  <div class="nx-bracket nx-bracket--tl"></div>
+  <div class="nx-bracket nx-bracket--br"></div>
+  <div class="nx-voice__inner">
+    <div class="reveal"><div class="nx-eyebrow nx-eyebrow--gold">VOICE</div></div>
+    <div class="reveal reveal--delay-1"><h2 class="nx-section-title nx-section-title--navy">お客様の<wbr>声</h2></div>
+    <div class="reveal reveal--delay-2">
+      <p class="nx-lead nx-lead--mid">Googleマップにいただいた口コミを、原文のまま紹介します。お名前はイニシャルにしています。</p>
     </div>
+    <div class="nx-voice__grid">
+      <figure class="nx-voice-card reveal reveal--delay-1">
+        <blockquote class="nx-voice-card__text"><p>わかりやすく、丁寧　誠意ある対応をしていただきました。お人柄も抜群です。</p></blockquote>
+        <figcaption class="nx-voice-card__meta"><strong>T様</strong>Googleマップの口コミ・2026年10月</figcaption>
+      </figure>
+      <figure class="nx-voice-card reveal reveal--delay-2">
+        <blockquote class="nx-voice-card__text"><p>新規事業での許可申請について、迅速でわかりやすく説明いただきました。今後とも宜しくお願い致します。</p></blockquote>
+        <figcaption class="nx-voice-card__meta"><span class="nx-voice-card__topic">新規事業の許可申請</span><strong>G様</strong>Googleマップの口コミ・2025年8月</figcaption>
+      </figure>
+      <figure class="nx-voice-card nx-voice-card--wide reveal reveal--delay-3">
+        <blockquote class="nx-voice-card__text"><p>建設業についてお話をさせて頂きました。
+こちらが相談したこと以外にも提案して下さり、大変助かりました。
+手続きの完了も大変早かったです！
+また何かありましたらご相談させて頂きたいと思います。
+本当にありがとうございました。</p></blockquote>
+        <figcaption class="nx-voice-card__meta"><span class="nx-voice-card__topic">建設業のご相談</span><strong>S.M様</strong>Googleマップの口コミ・2025年4月</figcaption>
+      </figure>
+    </div>
+    <div class="nx-voice__links reveal reveal--delay-2">
+      <a href="koe.html" class="nx-arrow-link nx-arrow-link--navy">お客様の声をすべて見る →</a>
+      <a href="jirei.html" class="nx-arrow-link nx-arrow-link--navy">相談事例を読む →</a>
+      <a href="https://maps.google.com/?cid=16992030545009074796" target="_blank" rel="noopener noreferrer" class="nx-arrow-link nx-arrow-link--navy">Googleマップで口コミを見る ↗</a>
+    </div>
+    <p class="nx-voice__note">2026年11月7日時点の内容です。</p>
   </div>
 </section>
 
@@ -3158,43 +3271,6 @@ a.nx-police-tag { cursor: pointer; }
       <a href="simulator.html" class="nx-sim__row"><span class="nx-sim__row-left"><span class="nx-sim__row-icon"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></span><span class="nx-sim__row-name">会社設立</span></span><span class="nx-sim__row-price">15万円〜</span></a>
       <a class="nx-sim__all-link" href="simulator.html">全11サービスのシミュレーターを開く →</a>
     </div>
-  </div>
-</section>
-
-<!-- ===== 05 VOICE ===== -->
-<section class="nx-section nx-voice" id="voice" data-screen-label="13 Voice">
-  <div class="nx-section__num" aria-hidden="true" data-num="05"></div>
-  <div class="nx-bracket nx-bracket--tl"></div>
-  <div class="nx-bracket nx-bracket--br"></div>
-  <div class="nx-voice__inner">
-    <div class="reveal"><div class="nx-eyebrow nx-eyebrow--gold">VOICE</div></div>
-    <div class="reveal reveal--delay-1"><h2 class="nx-section-title nx-section-title--navy">お客様の<wbr>声</h2></div>
-    <div class="reveal reveal--delay-2">
-      <p class="nx-lead nx-lead--mid">Googleマップにいただいた口コミを、原文のまま紹介します。お名前はイニシャルにしています。</p>
-    </div>
-    <div class="nx-voice__grid">
-      <figure class="nx-voice-card reveal reveal--delay-1">
-        <blockquote class="nx-voice-card__text"><p>わかりやすく、丁寧　誠意ある対応をしていただきました。お人柄も抜群です。</p></blockquote>
-        <figcaption class="nx-voice-card__meta"><strong>T様</strong>Googleマップの口コミ・2026年10月</figcaption>
-      </figure>
-      <figure class="nx-voice-card reveal reveal--delay-2">
-        <blockquote class="nx-voice-card__text"><p>新規事業での許可申請について、迅速でわかりやすく説明いただきました。今後とも宜しくお願い致します。</p></blockquote>
-        <figcaption class="nx-voice-card__meta"><span class="nx-voice-card__topic">新規事業の許可申請</span><strong>G様</strong>Googleマップの口コミ・2025年8月</figcaption>
-      </figure>
-      <figure class="nx-voice-card nx-voice-card--wide reveal reveal--delay-3">
-        <blockquote class="nx-voice-card__text"><p>建設業についてお話をさせて頂きました。
-こちらが相談したこと以外にも提案して下さり、大変助かりました。
-手続きの完了も大変早かったです！
-また何かありましたらご相談させて頂きたいと思います。
-本当にありがとうございました。</p></blockquote>
-        <figcaption class="nx-voice-card__meta"><span class="nx-voice-card__topic">建設業のご相談</span><strong>S.M様</strong>Googleマップの口コミ・2025年4月</figcaption>
-      </figure>
-    </div>
-    <div class="nx-voice__links reveal reveal--delay-2">
-      <a href="koe.html" class="nx-arrow-link nx-arrow-link--navy">お客様の声をすべて見る →</a>
-      <a href="https://maps.google.com/?cid=16992030545009074796" target="_blank" rel="noopener noreferrer" class="nx-arrow-link nx-arrow-link--navy">Googleマップで口コミを見る ↗</a>
-    </div>
-    <p class="nx-voice__note">2026年11月7日時点の内容です。</p>
   </div>
 </section>
 
@@ -3582,6 +3658,21 @@ a.nx-police-tag { cursor: pointer; }
       track('service_click', { service_name: t ? t.textContent.trim() : 'unknown' });
     });
   });
+  document.querySelectorAll('.nx-pick').forEach(function (el) {
+    el.addEventListener('click', function () {
+      track('service_click', { service_name: el.querySelector('.nx-pick__name').textContent, service_location: 'pick' });
+    });
+  });
+  document.querySelectorAll('.nx-cat').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) track('category_open', { category: d.querySelector('.nx-cat__name').textContent }); });
+  });
+  /* #cat-… や #quick-table で来たときは、その分野を開いておく */
+  var openByHash = function () {
+    var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var d = t && t.closest('.nx-cat');
+    if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', openByHash); openByHash();
   document.querySelectorAll('.nx-btn--sim, .nx-sim__all-link').forEach(function (el) {
     el.addEventListener('click', function () { track('cta_click', { cta_type: 'simulator', cta_location: 'sim_card' }); });
   });
