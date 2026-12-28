@@ -95,6 +95,7 @@
 - [必要な許可が分かる診断](https://nishioka-gyosei.github.io/kyoka-shindan.html): 業種と営業のしかた（お酒を出すか、午前0時を過ぎるか、接待をするか、DJ・ショーで盛り上げるか）を選ぶと、32種類の手続きから要りそうな許可と窓口・期間の目安・報酬を一覧にする無料の診断（広島県向け。入力内容は送信しない）。業種別の許可の一覧表つき
 - [4月オープンに間に合う許可のスケジュール](https://nishioka-gyosei.github.io/haru-kaigyou.html): 4月1日に開業する場合の申請の目安（広島）。旅館業（広島市）は標識から許可まで少なくとも2か月半で1月上旬に標識、酒類販売業免許は標準処理期間2か月以内で1月中に申請、風営法1号は申請から55日前後で2月5日ごろまで、古物商は2月20日ごろ（広島県警察は日数非公表・他県40日以内の例）、飲食店営業許可（広島市）は3月18日ごろ、深夜営業の届出は営業開始の10日前（3月22日）まで、防火対象物使用開始届は7日前、宿泊税の登録は5日前まで。開店日を入れて逆算する計算ツールつき。
 - [Permits in English (guesthouse, minpaku, restaurant, bar)](https://nishioka-gyosei.github.io/english.html): English guide for foreign owners in Hiroshima. Ryokan business license (Hiroshima City: sign, preliminary review and license, at least about 2.5 months, fee 22,000 yen), minpaku notification (up to 180 nights a year, 14 days standard in Hiroshima City), restaurant business license (fee 17,000 yen in Hiroshima City, license about 7 days after inspection), late-night alcohol notification (10 days before opening), adult entertainment permit category 1 (about 55 days), accommodation tax (200 yen from 6,000 yen per night). Office fees in yen, tax included.
+- [許可申請の相談事例](https://nishioka-gyosei.github.io/jirei.html): 実際にお受けした相談6件（オープン7日前の深夜営業の届出、内装が風営法の基準に合わなかった物件、コンカフェの深夜営業から風営法の許可への切り替え、引き継いだ店の届出、変更届の期限切れ、許可の基準を確かめる前に進んだ工事）を、相談・したこと・結果の順に紹介
 - [お客様の声](https://nishioka-gyosei.github.io/koe.html): Googleマップにいただいた口コミの紹介
 - [士業の先生方へ（業務連携）](https://nishioka-gyosei.github.io/sagyoshi-renkai.html): 弁護士・司法書士・税理士・社労士からの許認可案件の受任
 
