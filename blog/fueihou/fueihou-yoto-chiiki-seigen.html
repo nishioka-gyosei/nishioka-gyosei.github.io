@@ -795,5 +795,15 @@ tbody > tr > td > .ng:not(#nx-z) { color: #4b5873 !important; }
   <a href="../../privacy.html" class="footer-back">プライバシーポリシー</a>
 </footer>
 
+<script>
+/* LINE・電話ボタンが押されたことをGA4に記録する（業務ページと同じ cta_click） */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a || typeof window.gtag !== 'function') return;
+  var h = a.getAttribute('href');
+  var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+});
+</script>
 </body>
 </html>
