@@ -184,3 +184,21 @@ a, button, summary { touch-action: manipulation; }
 .svc-link__a > .svc-link__sub:not(#nx-z) { color: #4b5873 !important; }
 .wrap > .int-badge:not(#nx-z) { color: #1d2c45 !important; }
 .wrap > .monologue:not(#nx-z)::before { color: #1d2c45 !important; }
+
+/* 記事の前半に置く「広島で頼む場合の料金」。白木の札。余白は8の倍数 */
+.fee-box { background: #f3eadb; border: 1px solid #e6dac4; border-radius: 4px; padding: 24px; margin: 32px 0; box-sizing: border-box; }
+.wrap > .fee-box { margin: 32px 0; }
+.fee-box__ttl { font-family: var(--font-min); font-weight: 800; font-size: 17px; line-height: 1.5; color: #1d2c45; margin: 0 0 8px; }
+.fee-box ul.fee-box__rows { list-style: none; margin: 0; padding: 0; }
+.fee-box ul.fee-box__rows > li { margin: 0; padding: 0; border-bottom: 1px solid #e0d2b8; }
+.fee-box ul.fee-box__rows > li::before { content: none; }
+.fee-box a.fee-box__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 8px 0; box-sizing: border-box; color: #1d2c45; text-decoration: none; font-size: 15px; line-height: 1.6; }
+.fee-box__name { word-break: auto-phrase; text-decoration: underline; text-decoration-color: #b9a988; text-underline-offset: 4px; }
+.fee-box a.fee-box__row:hover .fee-box__name { text-decoration-color: #1d2c45; }
+.fee-box__price { flex: none; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.fee-box p.fee-box__note { margin: 16px 0; font-size: 13px; line-height: 1.8; color: #4b5873; }
+.fee-box__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.fee-box a.fee-box__line { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 24px; box-sizing: border-box; border-radius: 4px; background: #048639; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+.fee-box a.fee-box__line:hover { background: #036b2e; }
+.fee-box a.fee-box__tel { display: inline-flex; align-items: center; min-height: 48px; color: #1d2c45; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 480px) { .fee-box { padding: 24px 16px; } .fee-box a.fee-box__line { width: 100%; } .fee-box__btns { justify-content: center; } }

@@ -165,7 +165,7 @@
       "headline": "深夜営業届を出さずに営業したらどうなる？無届営業の罰則とリスク",
       "description": "深夜営業届を出さずに営業するとどうなるか。50万円以下の罰金・前科・発覚4ルートを解説。",
       "datePublished": "2026-05-16T10:00:00+09:00",
-      "dateModified": "2026-11-04T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -571,6 +571,22 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
   <p>無届営業は風営法違反です。罰則は50万円以下の罰金（刑事罰・前科あり）。警察が立入調査に来る時点で違反はほぼ確定しています。気づいた時点で即座に届出の準備を始めてください。</p>
 </div>
 
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="広島で頼む場合の料金（税込）">
+  <div class="fee-box__ttl">広島で頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/shinya-eigyou.html"><span class="fee-box__name">深夜営業の届出（図面作成込み）</span><span class="fee-box__price">77,000円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/inshokuten.html"><span class="fee-box__name">飲食店営業許可と深夜営業の届出のセット</span><span class="fee-box__price">105,000円〜</span></a></li>
+  </ul>
+  <p class="fee-box__note">すでに営業を始めている方のご相談もお受けしています。証明書の取得費などの実費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで無料相談する</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
+
 <h2>1. 深夜営業届とは何か（おさらい）</h2>
 
 <p>「深夜営業届」とは正式には深夜酒類提供飲食店営業開始届出のことで、深夜0時以降にお酒を提供して飲食営業を行う場合に、営業開始前に警察署へ届け出る義務があるものです（風営法第33条）。</p>
@@ -853,7 +869,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>

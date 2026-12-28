@@ -180,7 +180,7 @@
       "headline": "道路法24条の承認とは？駐車場や店舗の出入口をつくる乗り入れ工事の手続き",
       "description": "道路法第24条の承認について、条文の内容と軽易な維持の例外、歩道の切り下げ・側溝・ガードレールの移設などの乗り入れ工事の例、道路管理者ごとの申請先（広島県の建設事務所、広島市の区役所維持管理課、尾道市建設部用地課、国土交通省中国地方整備局）、広島県の申請書と添付図書・手数料無料・標準処理期間1か月、尾道市の申請の手引、呉市の乗入れ幅員の基準の例、道路占用許可と道路使用許可との違い、申請から完了までの流れ、第71条の監督処分、費用負担を解説。",
       "datePublished": "2026-11-01T10:00:00+09:00",
-      "dateModified": "2026-11-01T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -559,6 +559,22 @@ body > .svc-link { max-width: 696px; margin: 48px auto; padding: 0 24px; }
     <p>敷地の出入口のために歩道や側溝、ガードレールに手を加えるときは、まず、その道路が国道、県道、市道のどれかを確かめ、管理している道路管理者の窓口に相談してください。承認の審査には1か月ほどかかり、工事のときには警察の道路使用許可も必要になります。開業の日が決まっている場合は、建物や駐車場の計画と同じ時期に、出入口の工事の相談も始めておくと日程に無理が出ません。</p>
   </div>
 
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="広島で頼む場合の料金（税込）">
+  <div class="fee-box__ttl">広島で頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/noriire.html"><span class="fee-box__name">道路法24条の承認（図面作成込み）</span><span class="fee-box__price">88,000円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/noriire.html"><span class="fee-box__name">道路使用許可の図面を流用できる場合</span><span class="fee-box__price">44,000円〜</span></a></li>
+  </ul>
+  <p class="fee-box__note">工事のときの道路使用許可も、あわせてお受けします。工事の費用と実費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで現場の住所を送る</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
+
   <nav class="toc" aria-label="目次">
     <div class="toc__ttl">目次</div>
     <ol>
@@ -772,7 +788,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>
