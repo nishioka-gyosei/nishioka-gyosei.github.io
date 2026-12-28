@@ -179,7 +179,7 @@
       "headline": "風営法の従業者名簿とは？書く項目と保存期間、接客する人の生年月日・国籍の確認方法",
       "description": "風営法第36条の従業者名簿（対象となる営業、名簿に載せる従業者の範囲、記載事項、退職後3年の保存、電磁的記録、労働者名簿での代替）と、第36条の2の接客従業者の生年月日・国籍等の確認（対象営業、確認書類、確認記録の保存、外国人の在留資格・資格外活動許可）、18歳未満の者を客に接する業務に従事させることの禁止、罰則を、警察庁の解釈運用基準（令和8年7月1日）と広島県の深夜酒類提供飲食店営業の届出の案内に沿って解説。",
       "datePublished": "2026-11-08T10:00:00+09:00",
-      "dateModified": "2026-11-08T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -573,6 +573,23 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
     <p>夜10時を過ぎて営業するバーや、接待をする店を開くなら、開店前に従業者名簿の様式を用意し、人を雇うたびに、働き始める前に本人確認の書類を見せてもらってください。確認に使った書類のコピーを名簿にとじ、辞めた人の分も退職から3年間残しておけば、立入りで名簿を求められても困りません。</p>
   </div>
 
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="許可・届出を頼む場合の料金（税込）">
+  <div class="fee-box__ttl">許可・届出を頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/shinya-eigyou.html"><span class="fee-box__name">深夜営業の届出（図面作成込み）</span><span class="fee-box__price">77,000円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/fueihou.html"><span class="fee-box__name">風営法の許可（1号・計測と図面作成込み）</span><span class="fee-box__price">198,000円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/koushin-henkou.html"><span class="fee-box__name">風営法・深夜営業の変更届</span><span class="fee-box__price">33,000円</span></a></li>
+  </ul>
+  <p class="fee-box__note">「うちの店にも名簿がいる？」という確認だけでも大丈夫です。手数料などの実費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで無料相談する</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
+
   <nav class="toc" aria-label="目次">
     <div class="toc__ttl">目次</div>
     <ol>
@@ -789,7 +806,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>

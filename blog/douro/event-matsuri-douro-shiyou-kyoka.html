@@ -166,7 +166,7 @@
       "headline": "お祭り・イベントで道路を使うには？主催者の道路使用許可を行政書士が解説",
       "description": "お祭り・イベントで道路を使うときの道路使用許可を主催者向けに解説。公益性・合意形成の審査、通行止めの事前協議、道路占用許可との関係を元警察官行政書士が解説。",
       "datePublished": "2026-06-21T10:00:00+09:00",
-      "dateModified": "2026-11-04T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -464,6 +464,23 @@ body > .svc-link { max-width: 696px; margin: 48px auto; padding: 0 24px; }
     </ul>
   </div>
 
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="広島で頼む場合の料金（税込）">
+  <div class="fee-box__ttl">広島で頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/douroshiyou.html"><span class="fee-box__name">道路使用許可（図面作成込み）</span><span class="fee-box__price">88,000円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/douroshiyou.html"><span class="fee-box__name">道路使用許可（図面をご用意いただく場合）</span><span class="fee-box__price">33,000円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/event-shutten.html"><span class="fee-box__name">屋台・露店を出す側の手続き</span><span class="fee-box__price">お見積もり</span></a></li>
+  </ul>
+  <p class="fee-box__note">通行止めをともなう行事は、早めにご相談ください。警察署の手数料などの実費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで行事の日程を相談する</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
+
   <div class="body-section">
 
   <h2>イベントの道路使用許可は「主催者」が取る（4号）</h2>
@@ -637,7 +654,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>

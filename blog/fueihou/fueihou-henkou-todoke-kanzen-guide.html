@@ -166,7 +166,7 @@
       "headline": "風営法の変更届完全ガイド",
       "description": "風営法の変更届が必要なケースを詳しく解説。管理者変更・役員変更（20日以内）・屋号変更・内装変更の必要書類・手数料・期限。期限を過ぎた変更届への対応実績あり。元警察官行政書士が整理します。許可を受けたお店が、気づかないうちに違反状態にならないための確認にどうぞ。",
       "datePublished": "2026-05-25T10:00:00+09:00",
-      "dateModified": "2026-11-04T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -555,6 +555,22 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
   <p>変更があったら「まず確認」が鉄則です。管理者変更・屋号変更は変更後10日以内、法人役員変更は20日以内、内装の大規模変更は工事前に届出が必要です。期限を過ぎた場合も、放置せず速やかに提出してください。</p>
 </div>
 
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="広島で頼む場合の料金（税込）">
+  <div class="fee-box__ttl">広島で頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/koushin-henkou.html"><span class="fee-box__name">風営法・深夜営業の変更届</span><span class="fee-box__price">33,000円</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/fueihou-shoukei.html"><span class="fee-box__name">相続・合併などでお店を引き継ぐとき</span><span class="fee-box__price">お見積もり</span></a></li>
+  </ul>
+  <p class="fee-box__note">期限を過ぎてしまった場合もご相談ください。証明書の取得費などの実費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで無料相談する</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
+
 <h2>1. 変更届とは何か</h2>
 
 <p>風俗営業許可は「許可を受けた時点の内容」で交付されます。その後、許可内容に変更が生じた場合は、変更届を管轄警察署に提出する義務があります（根拠：風営法第9条・第11条）。</p>
@@ -901,7 +917,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>

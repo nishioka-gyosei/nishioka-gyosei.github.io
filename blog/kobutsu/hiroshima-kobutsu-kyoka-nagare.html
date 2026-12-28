@@ -155,7 +155,7 @@
       "headline": "広島で古物商許可を取るには？申請の流れと必要書類【2026年版】",
       "description": "広島での古物商許可申請を完全ガイド。手数料・期間・管轄署・必要書類を解説。",
       "datePublished": "2026-05-20T10:00:00+09:00",
-      "dateModified": "2026-11-04T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -554,6 +554,22 @@ td.num { color: #86621f !important; }
   <p>古物商許可は「業として」中古品を売買する場合に必要。申請は営業所の管轄警察署へ。最大のつまずきポイントは「身分証明書は本籍地の役場で取る」という点。法人は役員全員分の書類が必要。</p>
 </div>
 
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="広島で頼む場合の料金（税込）">
+  <div class="fee-box__ttl">広島で頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/kobutu.html"><span class="fee-box__name">古物商許可（個人）</span><span class="fee-box__price">44,000円〜</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/kobutu.html"><span class="fee-box__name">古物商許可（法人）</span><span class="fee-box__price">66,000円〜</span></a></li>
+  </ul>
+  <p class="fee-box__note">警察署に払う手数料19,000円と、証明書の取得費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで無料相談する</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
+
 <h2>1. 古物商許可が必要なケース・不要なケース</h2>
 
 <p>まず「自分は許可が必要か」を確認しましょう。</p>
@@ -570,6 +586,8 @@ td.num { color: #86621f !important; }
     <tr><td>古本・中古CD・ゲームの売買</td><td><span class="badge-req">必要</span></td></tr>
   </tbody>
 </table>
+
+<p>不用品回収や遺品整理で品物を買い取って売る場合も、古物商許可が必要です。ただし、値段のつかない家庭のごみは、古物商許可だけでは運べません。仕事の中身ごとに要る許可は、<a href="https://nishioka-gyosei.github.io/fuyouhin-kaishu.html">不用品回収・遺品整理を始めるときの許可</a>にまとめています。</p>
 
 <h3>許可が不要なケース</h3>
 <table>
@@ -819,7 +837,7 @@ td.num { color: #86621f !important; }
   </tbody>
 </table>
 
-<p style="font-size:13px;color:var(--muted);margin-top:-8px;">※上記はあくまで一般的な目安です。当事務所の正確な料金はお問い合わせください。</p>
+<p style="font-size:13px;color:var(--muted);margin-top:-8px;">※上記は一般的な目安です。当事務所の報酬は、個人44,000円〜、法人66,000円〜（税込、手数料は別）です。</p>
 
 <p>行政書士に依頼することで、①身分証明書の取得先ミスを防げる、②法人の役員全員分の書類収集をサポートできる、③欠格事由の事前確認ができる、④警察署への持参・受け取りを代行できる、といったメリットがあります。</p>
 
@@ -941,7 +959,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>

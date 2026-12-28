@@ -166,7 +166,7 @@
       "headline": "風営法の保護対象施設とは？学校・病院から何メートル離せばOK？",
       "description": "風営法の保護対象施設からの距離要件を、広島県の用途地域別に元警察官の行政書士が解説します。",
       "datePublished": "2026-05-05T10:00:00+09:00",
-      "dateModified": "2026-11-04T10:00:00+09:00",
+      "dateModified": "2026-12-28T15:00:00+09:00",
       "author": {
         "@id": "https://nishioka-gyosei.github.io/#nishioka"
       },
@@ -539,6 +539,22 @@ aside.nk-judge a:focus-visible{outline:2px solid #D4B876;outline-offset:2px}
 <div class="conclusion-box">
   <p>保護対象施設とは「学校・病院・図書館・児童福祉施設」など。広島県の場合、用途地域と営業区分により距離が定められており、最も厳しいケース(その他地域・1〜4号営業)で100m以上の距離確保が必要です。物件契約前に「半径100m以上に余裕を持って保護対象施設がないか」を必ず確認してください。</p>
 </div>
+
+<!-- fee-box:start -->
+<aside class="fee-box" aria-label="広島で頼む場合の料金（税込）">
+  <div class="fee-box__ttl">広島で頼む場合の料金（税込）</div>
+  <ul class="fee-box__rows">
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/yoru-bukken-check.html"><span class="fee-box__name">物件の事前チェック（図面と住所から）</span><span class="fee-box__price">無料</span></a></li>
+    <li><a class="fee-box__row" href="https://nishioka-gyosei.github.io/fueihou.html"><span class="fee-box__name">風営法の許可（1号・計測と図面作成込み）</span><span class="fee-box__price">198,000円〜</span></a></li>
+  </ul>
+  <p class="fee-box__note">契約の前に、住所と図面を送ってください。申請手数料24,000円などの実費は別です。</p>
+  <div class="fee-box__btns">
+    <a class="fee-box__line" href="https://lin.ee/UKhZQbE" target="_blank" rel="noopener noreferrer"><svg class="nx-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>LINEで物件の住所を送る</span></a>
+    <a class="fee-box__tel" href="tel:09080688527">電話 090-8068-8527</a>
+  </div>
+</aside>
+<!-- fee-box:end -->
+
 
 <h2>1. 保護対象施設とは</h2>
 
@@ -978,7 +994,7 @@ document.addEventListener('click', function (e) {
   if (!a || typeof window.gtag !== 'function') return;
   var h = a.getAttribute('href');
   var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
-  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'blog' });
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: a.closest('.fee-box') ? 'blog-fee' : 'blog' });
 });
 </script>
 </body>
