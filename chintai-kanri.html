@@ -729,5 +729,15 @@
   </footer>
 
 </div>
+<script>
+/* LINE・電話ボタンが押されたことをGA4に記録する（業務ページと同じ cta_click） */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a || typeof window.gtag !== 'function') return;
+  var h = a.getAttribute('href');
+  var type = h.indexOf('lin.ee') >= 0 ? 'line' : h.indexOf('tel:') === 0 ? 'phone' : '';
+  if (type) window.gtag('event', 'cta_click', { cta_type: type, cta_location: 'page' });
+});
+</script>
 </body>
 </html>
