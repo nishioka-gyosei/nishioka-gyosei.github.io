@@ -137,7 +137,7 @@
 - 土日や夜でも相談できる？ → 受付は9:00〜19:00で土日祝も対応。LINEは24時間受付で、返信はふつう24時間以内。
 - 依頼の流れは？ → LINEか電話で無料相談 → 正式な見積もり → 納得のうえで着手 → 書類の収集・図面や申請書の作成 → 窓口への申請 → 許可証の交付・届出の完了。
 
-## コラム記事一覧（許認可の実務解説・全159本）
+## コラム記事一覧（許認可の実務解説・全157本）
 
 > 広島の許認可・行政手続きについて、広島県警察に13年勤めた行政書士が実務にもとづき解説した記事群。各記事は要点ブロック（この記事の要点）・結論・FAQ・根拠（法令や公的資料）を備える。
 
@@ -145,15 +145,15 @@
 
 - [広島の風営法許可とは？5種類の営業許可をわかりやすく解説](https://nishioka-gyosei.github.io/blog/fueihou/hiroshima-fueihou-kyoka-4shurui.html)
 - [風俗営業許可の費用相場｜広島で許可取得にいくらかかる？](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kyoka-hiyou-souba.html)
-- [【元警察官行政書士が語る】風営法申請で不許可になる典型パターン5選](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-fukyoka-pattern-5.html)
+- [風営法の許可が下りない5つの理由｜申請前に確かめるところ](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-fukyoka-pattern-5.html)
 - [広島でキャバクラを開業する手順｜物件選びから営業開始までの流れ](https://nishioka-gyosei.github.io/blog/fueihou/hiroshima-cabaclub-kaigyou-tejun.html)
 - [風営法の保護対象施設とは？学校・病院から何メートル離せばOK？](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-hogo-taishou-shisetsu.html)
 - [ガールズバーは風営法に該当する？セットでの料金システムの落とし穴](https://nishioka-gyosei.github.io/blog/fueihou/girlsbar-fueihou-set-ryokin.html)
 - [ホストクラブ開業ガイド｜広島での許可取得から営業開始までの流れ](https://nishioka-gyosei.github.io/blog/fueihou/hostclub-kaigyou-hiroshima.html)
-- [【現場の本音】広島中央署の風営法担当に好印象を持たれる申請書とは](https://nishioka-gyosei.github.io/blog/fueihou/hiroshima-chuo-fueihou-shinseisho-koinshou.html)
-- [風営法の管理者・名義人になれる人なれない人｜欠格事由を完全解説](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kanrisha-meiginin-kakkaku-jiyu.html)
-- [風営法の用途地域制限｜出店できるエリア・できないエリアの判定方法](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-yoto-chiiki-seigen.html)
-- [風俗営業許可の構造設備基準｜図面に落とすべき数値と確認方法](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kozo-setsubi-kijun.html)
+- [風営法の申請書を警察署に出すときの準備｜書類のそろえ方と受け答え](https://nishioka-gyosei.github.io/blog/fueihou/hiroshima-chuo-fueihou-shinseisho-koinshou.html)
+- [風営法の許可が取れない人とは｜名義人・役員・管理者の欠格事由](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kanrisha-meiginin-kakkaku-jiyu.html)
+- [広島で風営法の許可が取れる場所｜用途地域と学校・病院からの距離](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-yoto-chiiki-seigen.html)
+- [風俗営業1号の構造設備の基準｜照度5ルクス・仕切り1m・客室16.5㎡](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kozo-setsubi-kijun.html)
 - [風営法の申請から許可までの期間｜広島県警の標準処理期間と短縮のコツ](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kyoka-kikan-hyojun.html)
 - [【元警察官の視点】風営法違反で摘発される店の共通点](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-ihan-taiho-kyotsu-ten.html)
 - [風営法の変更届ガイド｜内装変更・管理者変更・役員変更で必要な手続き](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-henkou-todoke-kanzen-guide.html)
@@ -165,7 +165,7 @@
 - [【元警察官が語る】風営法の立入検査で見られるポイント](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-tachiiri-kensa-mirareru-point.html)
 - [ゲームセンターと風営法｜5号営業の許可が必要なケースと10%ルール](https://nishioka-gyosei.github.io/blog/fueihou/game-center-fueihou-5gou-kyoka.html)
 - [コンセプトカフェ・メイドカフェは風営法対象？接待の線引きと最新の注意点](https://nishioka-gyosei.github.io/blog/fueihou/concafe-meidcafe-fueihou.html)
-- [【西岡が答える】風営法相談で一番多い「これってOK？」事例集](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-korette-ok-jireishu.html)
+- [風営法の「これってOK？」8つの質問｜隣に座る・会員制・名義貸し](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-korette-ok-jireishu.html)
 - [映像送信型性風俗特殊営業の届出代行｜必要書類・期限・管轄警察署](https://nishioka-gyosei.github.io/blog/eizo-haishin-fuzoku-todokede-daiko.html)
 - [特定遊興飲食店営業許可とは？深夜にショーやダンスで客を楽しませる店の許可と、広島で営業できる地域](https://nishioka-gyosei.github.io/blog/fueihou/tokutei-yuukyou-inshokuten-kyoka.html)
 - [風営法の従業者名簿とは？書く項目と保存期間、接客する人の生年月日・国籍の確認方法](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-jugyousha-meibo-kakunin.html)
@@ -180,17 +180,16 @@
 
 ### 深夜営業（深夜酒類提供飲食店）（16本）
 
-- [広島で深夜営業を始めるには？届出が必要な業態と手続きの全体像](https://nishioka-gyosei.github.io/blog/shinya/hiroshima-shinya-eigyo-guide.html)
-- [深夜営業届出の費用相場｜行政書士に頼むといくら？](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-hiyou-souba.html)
+- [広島の深夜営業の届出｜要る店・要らない店の見分け方と出し方](https://nishioka-gyosei.github.io/blog/shinya/hiroshima-shinya-eigyo-guide.html)
+- [深夜営業の届出の費用｜警察の手数料は0円、代行は77,000円〜](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-hiyou-souba.html)
 - [深夜営業届出に必要な書類一覧【2026年版・広島県警対応】](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-hitsuyou-shorui.html)
 - [【元警察官の実話】深夜営業届で警察が本当に見ているポイント](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-keisatsu-honne.html)
 - [深夜営業届出はいつまでに出せばいい？開店日から逆算した提出スケジュール](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-schedule-gyakusan.html)
 - [バー開業に深夜営業届は必要？営業形態ごとに必要な手続きを整理](https://nishioka-gyosei.github.io/blog/shinya/bar-kaigyou-tetsuduki-hantei.html)
-- [深夜営業の図面作成｜自分で作れる？行政書士に依頼すべき判断基準](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-zumen-handan.html)
+- [深夜営業の届出の図面の書き方｜差し戻される5つの理由と確認リスト](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-zumen-handan.html)
 - [スナックの深夜営業届出｜カラオケがある場合の注意点](https://nishioka-gyosei.github.io/blog/shinya/snack-shinya-eigyo-karaoke.html)
 - [深夜営業中に営業内容を変更した場合の手続き｜変更届の出し方](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-henkou-todoke.html)
 - [深夜営業届を出さずに営業したらどうなる？無届営業の罰則とリスク](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-mutoddoke-bassoku-risk.html)
-- [深夜営業届出の図面が通らないケース｜警察に差し戻される図面の特徴](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-zumen-tooranai-case.html)
 - [深夜営業届の名義変更はできる？事業承継・法人化のときの手続き](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-meigi-henkou.html)
 - [深夜営業中の風営法接客で要注意｜こんな営業はNG](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-settai-ng.html)
 - [深夜営業届出の手数料は？広島県警の窓口で必要な実費まとめ](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-tesuryo-jippi.html)
@@ -210,8 +209,8 @@
 ### 古物商許可（9本）
 
 - [広島で古物商許可を取るには？申請の流れと必要書類【2026年版】](https://nishioka-gyosei.github.io/blog/kobutsu/hiroshima-kobutsu-kyoka-nagare.html)
-- [古物商許可の欠格事由とは？許可を取れない人・取れなくなる人の条件](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-kyoka-kakkaku-jiyu.html)
-- [古物商許可の費用｜行政書士に頼む場合と自分で取る場合の比較](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-kyoka-hiyou-hikaku.html)
+- [古物商許可が取れない人とは｜罰金・執行猶予・取消しから何年で取れるか](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-kyoka-kakkaku-jiyu.html)
+- [古物商許可の費用｜手数料19,000円と、代行を頼む場合の金額](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-kyoka-hiyou-hikaku.html)
 - [中古車販売で古物商許可は必要？自動車商の特殊ルール](https://nishioka-gyosei.github.io/blog/kobutsu/chukosha-kobutsu-tokushu-rule.html)
 - [ネット販売・メルカリ転売で古物商は必要？個人副業の境界線](https://nishioka-gyosei.github.io/blog/kobutsu/mercari-tenbai-kobutsu-hitsuyo.html)
 - [古物商の品目選びで失敗しないために｜13品目の意味と選び方](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-13hinmoku-erabikata.html)
@@ -251,7 +250,7 @@
 
 ### 建設業（7本）
 
-- [建設業許可とは？広島で取るための5要件・費用・期間](https://nishioka-gyosei.github.io/blog/kensetsu/hiroshima-kensetsugyou-kyoka-towa.html)
+- [広島県の建設業許可｜500万円以上の工事に要る許可の条件・費用・日数](https://nishioka-gyosei.github.io/blog/kensetsu/hiroshima-kensetsugyou-kyoka-towa.html)
 - [経営業務の管理責任者とは？要件と証明方法](https://nishioka-gyosei.github.io/blog/kensetsu/keiei-gyomu-kanri-sekininsha.html)
 - [専任技術者（営業所技術者）とは？3つのルートと2024年改正](https://nishioka-gyosei.github.io/blog/kensetsu/senin-gijutsusha-eigyosho-gijutsusha.html)
 - [一般建設業と特定建設業の違いは？5,000万円の基準と財産4要件](https://nishioka-gyosei.github.io/blog/kensetsu/ippan-tokutei-kensetsugyou-chigai.html)
@@ -349,8 +348,7 @@
 
 ### 横断・基礎知識（6本）
 
-- [【独立開業の方へ】広島で水商売を始めるなら、警察申請はこの順番で](https://nishioka-gyosei.github.io/blog/mizushobai-kaigyo-junban.html)
-- [【完全保存版】広島で夜の店を開業する手続きフローチャート](https://nishioka-gyosei.github.io/blog/yoru-no-mise-kaigyou-flowchart.html)
+- [広島で夜のお店を開く手続きの順番｜要る許可の早見表と開業までの流れ](https://nishioka-gyosei.github.io/blog/mizushobai-kaigyo-junban.html)
 - [【総まとめ】広島の警察申請ガイド｜風営法・深夜営業・古物商の全知識](https://nishioka-gyosei.github.io/blog/hiroshima-keisatsu-shinsei-guide.html)
 - [許可・届出・認可・登録・認定はどう違う？](https://nishioka-gyosei.github.io/blog/kyoka-todokede-ninka-touroku-chigai.html)
 - [行政書士・司法書士・弁護士はどう違う？許認可は誰に頼む？](https://nishioka-gyosei.github.io/blog/gyosei-shihoshoshi-bengoshi-chigai.html)
