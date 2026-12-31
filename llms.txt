@@ -149,8 +149,8 @@
 - [風営法の許可の費用｜手数料24,000円、代行は198,000円〜（税込）](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kyoka-hiyou-souba.html)
 - [風営法の許可が下りない5つの理由｜申請前に確かめるところ](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-fukyoka-pattern-5.html)
 - [広島でキャバクラを開業する手順｜物件選びから営業開始までの流れ](https://nishioka-gyosei.github.io/blog/fueihou/hiroshima-cabaclub-kaigyou-tejun.html)
-- [風営法の保護対象施設とは？学校・病院から何メートル離せばOK？](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-hogo-taishou-shisetsu.html)
-- [ガールズバーは風営法に該当する？セットでの料金システムの落とし穴](https://nishioka-gyosei.github.io/blog/fueihou/girlsbar-fueihou-set-ryokin.html)
+- [風営法では学校・病院から何メートル離す？保護対象施設と距離の基準](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-hogo-taishou-shisetsu.html)
+- [ガールズバーに風営法の許可は必要？カウンター越しの接客とセット料金の落とし穴](https://nishioka-gyosei.github.io/blog/fueihou/girlsbar-fueihou-set-ryokin.html)
 - [ホストクラブ開業ガイド｜広島での許可取得から営業開始までの流れ](https://nishioka-gyosei.github.io/blog/fueihou/hostclub-kaigyou-hiroshima.html)
 - [風営法の申請書を警察署に出すときの準備｜書類のそろえ方と受け答え](https://nishioka-gyosei.github.io/blog/fueihou/hiroshima-chuo-fueihou-shinseisho-koinshou.html)
 - [風営法の許可が取れない人とは｜名義人・役員・管理者の欠格事由](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kanrisha-meiginin-kakkaku-jiyu.html)
@@ -172,7 +172,7 @@
 - [特定遊興飲食店営業許可とは？深夜にショーやダンスで客を楽しませる店の許可と、広島で営業できる地域](https://nishioka-gyosei.github.io/blog/fueihou/tokutei-yuukyou-inshokuten-kyoka.html)
 - [風営法の従業者名簿とは？書く項目と保存期間、接客する人の生年月日・国籍の確認方法](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-jugyousha-meibo-kakunin.html)
 - [麻雀店（雀荘）を開くには？風営法の許可（4号営業）の要件と、広島での申請の流れ](https://nishioka-gyosei.github.io/blog/fueihou/mahjong-jansou-fueihou-kyoka.html)
-- [2025年の風営法改正で何が変わった？キャバクラ・スナック・ホストクラブが守る新しいルール](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kaisei-2025-point.html)
+- [風営法改正（2025年）で何が変わった？キャバクラ・スナック・ガールズバー・ホストクラブが守る新しいルール](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-kaisei-2025-point.html)
 - [深夜営業の届出から風俗営業の許可に切り替えるには？スナック・ガールズバーが接待をしたいときの手順](https://nishioka-gyosei.github.io/blog/fueihou/shinya-kara-fueihou-kyoka-kirikae.html)
 - [広島で風俗営業は何時まで営業できる？午前1時まで営業できる日と地域、パチンコ店の営業時間](https://nishioka-gyosei.github.io/blog/fueihou/fueihou-eigyou-jikan-hiroshima.html)
 - [広島県の「ぼったくり防止条例」とは？料金表示の義務と、禁止される勧誘・取立て、客引きのルール](https://nishioka-gyosei.github.io/blog/fueihou/hiroshima-bottakuri-jourei.html)
@@ -193,7 +193,7 @@
 - [深夜営業中に営業内容を変更した場合の手続き｜変更届の出し方](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-henkou-todoke.html)
 - [深夜営業届を出さずに営業したらどうなる？無届営業の罰則とリスク](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-mutoddoke-bassoku-risk.html)
 - [深夜営業届の名義変更はできる？事業承継・法人化のときの手続き](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-meigi-henkou.html)
-- [深夜営業中の風営法接客で要注意｜こんな営業はNG](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-settai-ng.html)
+- [無許可接待とは？深夜営業のお店で「接待」になる行為、ならない行為](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-settai-ng.html)
 - [深夜営業届出の手数料は？広島県警の窓口で必要な実費まとめ](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-tesuryo-jippi.html)
 - [深夜営業届と飲食店営業許可の関係｜どっちが先？両方いる？](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-inshokuten-kyoka-kankei.html)
 - [深夜営業届・風営法を頼む行政書士の選び方｜見極めポイント5つ](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-gyosei-erabikata.html)
@@ -202,7 +202,7 @@
 
 - [広島で飲食店営業許可を取るには？保健所への申請の流れ・施設基準・手数料](https://nishioka-gyosei.github.io/blog/inshoku/hiroshima-inshokuten-eigyo-kyoka.html)
 - [広島でキッチンカーを始めるには？飲食店営業（自動車）の許可と給水タンクの容量](https://nishioka-gyosei.github.io/blog/inshoku/hiroshima-kitchencar-eigyo-kyoka.html)
-- [食品衛生責任者とは？広島市の養成講習会と講習なしでなれる資格](https://nishioka-gyosei.github.io/blog/inshoku/shokuhin-eisei-sekininsha.html)
+- [食品衛生責任者になるには？広島市の養成講習会と講習なしでなれる資格](https://nishioka-gyosei.github.io/blog/inshoku/shokuhin-eisei-sekininsha.html)
 - [飲食店営業の許可でテイクアウトやネット販売はできる？菓子製造業・そうざい製造業が必要になる場合](https://nishioka-gyosei.github.io/blog/inshoku/inshokuten-takeout-tsuhan-kyoka.html)
 - [飲食店の喫煙ルール｜スナック・バーで店内喫煙を続けるには？喫煙可能室・喫煙目的室の要件と広島市への届出](https://nishioka-gyosei.github.io/blog/inshoku/inshokuten-kitsuen-room-todokede.html)
 - [飲食店を開く前に消防署へ出す届出｜防火対象物使用開始届と、消火器・防火管理者・防炎物品の確認](https://nishioka-gyosei.github.io/blog/inshoku/inshokuten-shoubou-shiyou-kaishi-todoke.html)
@@ -225,14 +225,14 @@
 - [広島の道路使用許可とは？必要なケース・費用・取り方を解説](https://nishioka-gyosei.github.io/blog/douro/hiroshima-douro-shiyou-kyoka-towa.html)
 - [キッチンカーは公道で営業できる？道路使用許可の実際](https://nishioka-gyosei.github.io/blog/douro/kitchencar-douro-shiyou-kyoka.html)
 - [お祭り・イベントで道路を使うには？主催者が取る道路使用許可](https://nishioka-gyosei.github.io/blog/douro/event-matsuri-douro-shiyou-kyoka.html)
-- [道路占用許可とは？突出看板・足場に必要な許可と広島市の窓口](https://nishioka-gyosei.github.io/blog/douro/douro-senyou-kyoka-kanban.html)
-- [工事や作業で道路を使うときの道路使用許可｜足場・クレーン・高所作業車・引越しと広島県警の手続き](https://nishioka-gyosei.github.io/blog/douro/kouji-sagyou-douro-shiyou-kyoka.html)
-- [道路法24条の承認とは？駐車場や店舗の出入口をつくる乗り入れ工事の手続き](https://nishioka-gyosei.github.io/blog/douro/dourohou-24jou-shounin-noriire.html)
+- [道路占用許可とは？突出看板・足場の基準と占用料、広島市の窓口](https://nishioka-gyosei.github.io/blog/douro/douro-senyou-kyoka-kanban.html)
+- [工事・引越し・高所作業車の道路使用許可｜何日前に出す？荷物の積み下ろしと駐車許可の違い【広島】](https://nishioka-gyosei.github.io/blog/douro/kouji-sagyou-douro-shiyou-kyoka.html)
+- [道路法24条の申請とは？歩道を切り下げて車の出入口をつくる工事の承認](https://nishioka-gyosei.github.io/blog/douro/dourohou-24jou-shounin-noriire.html)
 
 ### 車庫証明（自動車保管場所証明）（4本）
 
 - [広島で車庫証明を取るには？必要書類・手数料と2kmルール](https://nishioka-gyosei.github.io/blog/shako/hiroshima-shako-shomei.html)
-- [車庫証明の所在図・配置図の書き方｜広島県警の記載例から必要な項目を整理](https://nishioka-gyosei.github.io/blog/shako/shako-shomei-shozaizu-haichizu.html)
+- [車庫証明の配置図・所在図の書き方｜寸法と地図の使い方、広島県警の記載例](https://nishioka-gyosei.github.io/blog/shako/shako-shomei-shozaizu-haichizu.html)
 - [駐車場を変えたら15日以内に届出｜保管場所の変更届と引越しのときの車庫証明](https://nishioka-gyosei.github.io/blog/shako/shako-hokanbasho-henkou-todokede.html)
 - [車を相続したときの名義変更｜運輸支局での移転登録と車庫証明が必要な場合](https://nishioka-gyosei.github.io/blog/shako/kuruma-souzoku-meigi-henkou.html)
 
@@ -255,7 +255,7 @@
 - [広島県の建設業許可｜500万円以上の工事に要る許可の条件・費用・日数](https://nishioka-gyosei.github.io/blog/kensetsu/hiroshima-kensetsugyou-kyoka-towa.html)
 - [経営業務の管理責任者とは？要件と証明方法](https://nishioka-gyosei.github.io/blog/kensetsu/keiei-gyomu-kanri-sekininsha.html)
 - [専任技術者（営業所技術者）とは？3つのルートと2024年改正](https://nishioka-gyosei.github.io/blog/kensetsu/senin-gijutsusha-eigyosho-gijutsusha.html)
-- [一般建設業と特定建設業の違いは？5,000万円の基準と財産4要件](https://nishioka-gyosei.github.io/blog/kensetsu/ippan-tokutei-kensetsugyou-chigai.html)
+- [特定建設業とは？一般建設業との違いと、5,000万円の基準・財産4要件](https://nishioka-gyosei.github.io/blog/kensetsu/ippan-tokutei-kensetsugyou-chigai.html)
 - [建設業許可の29業種とは？一式工事の誤解と附帯工事](https://nishioka-gyosei.github.io/blog/kensetsu/kensetsugyou-kyoka-29gyoshu.html)
 - [建設業許可の更新と決算変更届｜5年ごと・毎年・2週間の期限](https://nishioka-gyosei.github.io/blog/kensetsu/kyoka-koushin-kessan-henkou.html)
 - [経営事項審査（経審）とは？P点の仕組みと2026年7月改正](https://nishioka-gyosei.github.io/blog/kensetsu/keiei-jikou-shinsa-keishin.html)
@@ -265,9 +265,9 @@
 - [酒類販売業免許とは？種類・4要件・費用と広島の窓口](https://nishioka-gyosei.github.io/blog/shuhan/hiroshima-shurui-hanbai-menkyo-towa.html)
 - [飲食店でお酒を販売するには？店内小売の免許と区画の分け方](https://nishioka-gyosei.github.io/blog/shuhan/inshokuten-shurui-kouri-menkyo.html)
 - [通信販売酒類小売業免許とは？ネットで酒を売る3つの壁](https://nishioka-gyosei.github.io/blog/shuhan/tsushin-hanbai-shurui-kouri-menkyo.html)
-- [期限付酒類小売業免許とは？イベント・祭りで酒を売る手続き](https://nishioka-gyosei.github.io/blog/shuhan/kigenzuki-shurui-kouri-menkyo.html)
+- [期限付酒類小売業免許とは？イベント・祭りで酒を売る届出と申請の手続き](https://nishioka-gyosei.github.io/blog/shuhan/kigenzuki-shurui-kouri-menkyo.html)
 - [酒類卸売業免許とは？8区分と抽選・広島の免許可能件数](https://nishioka-gyosei.github.io/blog/shuhan/shurui-oroshiuri-menkyo.html)
-- [酒類販売業免許を取ったあとにやること｜販売管理者の選任・研修、記帳、毎年の報告](https://nishioka-gyosei.github.io/blog/shuhan/shurui-menkyo-shutokugo-gimu.html)
+- [酒類販売管理者の選任届と、酒類販売業免許を取ったあとにやること](https://nishioka-gyosei.github.io/blog/shuhan/shurui-menkyo-shutokugo-gimu.html)
 - [角打ちを始めるには？酒屋の店内でお酒を飲んでもらうときの飲食店営業許可と酒類販売業免許](https://nishioka-gyosei.github.io/blog/shuhan/kakuuchi-kyoka-menkyo.html)
 
 ### 産業廃棄物（4本）
@@ -281,7 +281,7 @@
 
 - [自動車運転代行業の認定とは？二種免許・標識・2024年改正](https://nishioka-gyosei.github.io/blog/daiko/hiroshima-unten-daiko-nintei.html)
 - [運転代行の認定申請に必要な書類と流れ｜広島の窓口・手数料・審査期間](https://nishioka-gyosei.github.io/blog/daiko/unten-daiko-nintei-shorui-nagare.html)
-- [飲食店が問われる飲酒運転の責任とは？酒類提供の罰則と運転代行の使い方](https://nishioka-gyosei.github.io/blog/daiko/inshokuten-insyu-unten-sekinin.html)
+- [飲酒運転で問われるお店側の責任は？酒を出した店の罰則と運転代行の使い方](https://nishioka-gyosei.github.io/blog/daiko/inshokuten-insyu-unten-sekinin.html)
 
 ### 賃貸管理（賃貸住宅管理業）（4本）
 - [賃貸住宅管理業者登録とは？200戸の数え方と業務管理者](https://nishioka-gyosei.github.io/blog/chintai/chintai-kanrigyou-touroku-towa.html)
