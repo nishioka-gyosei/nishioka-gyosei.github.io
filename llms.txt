@@ -45,6 +45,7 @@
 - [角打ち（酒屋の店内での立ち飲み）](https://nishioka-gyosei.github.io/kakuuchi.html): 220,000円、保健所の飲食店営業許可とセットで253,000円（税込。税抜は200,000円・セット230,000円）。お酒を売る部分は税務署の酒類販売業免許、店内で飲んでもらう部分は保健所の飲食店営業許可。売場と飲む場所の分け方は、内装を決める前に税務署の酒類指導官に相談
 - [創業融資サポート](https://nishioka-gyosei.github.io/sogyo-yushi.html): 着手金55,000円〜、合計で融資額の5%（着手金込み・税込）
 - [持続化補助金の報告代行（実績報告・事業効果報告）](https://nishioka-gyosei.github.io/jizokuka-houkoku.html): 1件55,000円（税込）。事務局から催促が来ているなどお急ぎの場合は66,000円（税込）。実績報告は補助事業の完了日から30日を過ぎる日か最終提出期限の早いほうまで（出さないと交付決定取消し・補助金を受け取れないおそれ）。事業効果報告は補助事業終了月の翌月から1年間の売上高・売上総利益などを、その期間終了の翌日から30日以内に報告（出さないと次回以降の持続化補助金に申請できない）。電子申請のため県外も対応。※「持続化給付金」（2020年）には事後の報告の仕組みはない。
+- [建設業の決算変更届（事業年度終了届）](https://nishioka-gyosei.github.io/kessan-henkou.html): 建設業の許可を受けている会社と個人事業主が、毎年、決算から4か月以内に出す届出（建設業法第11条第2項）。個人事業主と12月決算の会社は4月末、3月決算の会社は7月末が期限。工事経歴書・財務諸表の作成から建設事務所への提出まで、1年分55,000円〜（税込）。何年分か溜まっている場合は見積もり。県の手数料はなし。決算の月から期限が分かる道具あり
 - [許可の更新・変更届を出し忘れた方へ](https://nishioka-gyosei.github.io/koushin-henkou.html): 建設業許可・宅建業免許は5年ごとに更新（建設業は満了日の30日前まで・広島県は3か月前から受付、宅建業は満了日の90日前から30日前まで）。期限内に申請していれば処分まで従前の許可が有効、満了日を過ぎると失効し新規申請。変更届は建設業30日以内（経営業務の管理責任者等・営業所技術者は2週間以内）、宅建業30日以内、古物商14日以内（登記事項証明書を付けるものは20日以内、営業所の移転等は3日前まで）。建設業の決算変更届（事業年度終了後4か月以内）が未提出だと更新に進めない。報酬（税込）：建設業の更新100,000円〜、決算変更届55,000円〜、変更届55,000円〜、宅建業の更新88,000円、変更届33,000円〜、警備業の認定の更新110,000円、風営法・深夜営業の変更届33,000円。古物商の許可に更新はない。
 - [飲食店開業まるごと](https://nishioka-gyosei.github.io/inshokuten-kaigyou.html): 飲食店営業許可（55,000円〜）・深夜酒類提供飲食店営業の届出（77,000円〜）・会社設立（合同会社100,000円〜／株式会社150,000円〜）・創業融資（着手金55,000円〜を含めて融資額の5%・税込）をまとめて代行。飲食店営業許可と深夜営業の届出のセットは105,000円〜。合同会社をつくってバー・居酒屋を開き融資も受ける場合で260,000円〜（税込・成功報酬別）。防火対象物使用開始届は広島市では使用開始の7日前まで（ほかの手続きとセットなら報酬33,000円）、深夜営業の届出は営業開始の10日前まで。
 - [産業廃棄物収集運搬業許可](https://nishioka-gyosei.github.io/sanpai.html): 新規110,000円〜・更新88,000円〜（税込）。他人から頼まれて産業廃棄物を運ぶなら処分をしなくても許可が必要。積替え保管なしなら広島県知事の許可1つで広島市・呉市・福山市を含む県内全域。県の手数料は新規81,000円・更新73,000円・変更71,000円。日本産業廃棄物処理振興センターの講習会の修了証が必須（写しのない申請は受け付けない、更新時も新しい修了証）。有効期間5年（優良認定で7年）、更新は有効期限のおおむね2か月前から受付。変更届は10日以内（登記事項証明書を添付する場合30日以内）。
@@ -183,7 +184,7 @@
 
 - [広島の深夜営業の届出｜要る店・要らない店の見分け方と出し方](https://nishioka-gyosei.github.io/blog/shinya/hiroshima-shinya-eigyo-guide.html)
 - [深夜営業の届出の費用｜警察の手数料は0円、代行は77,000円〜](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-hiyou-souba.html)
-- [深夜営業届出に必要な書類一覧【2026年版・広島県警対応】](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-hitsuyou-shorui.html)
+- [深夜営業届出に必要な書類一覧【2027年版・広島県警対応】](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-hitsuyou-shorui.html)
 - [【元警察官の実話】深夜営業届で警察が本当に見ているポイント](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-keisatsu-honne.html)
 - [深夜営業届出はいつまでに出せばいい？開店日から逆算した提出スケジュール](https://nishioka-gyosei.github.io/blog/shinya/shinya-eigyo-schedule-gyakusan.html)
 - [バー開業に深夜営業届は必要？営業形態ごとに必要な手続きを整理](https://nishioka-gyosei.github.io/blog/shinya/bar-kaigyou-tetsuduki-hantei.html)
@@ -209,14 +210,14 @@
 
 ### 古物商許可（9本）
 
-- [広島で古物商許可を取るには？申請の流れと必要書類【2026年版】](https://nishioka-gyosei.github.io/blog/kobutsu/hiroshima-kobutsu-kyoka-nagare.html)
+- [広島で古物商許可を取るには？申請の流れと必要書類【2027年版】](https://nishioka-gyosei.github.io/blog/kobutsu/hiroshima-kobutsu-kyoka-nagare.html)
 - [古物商許可が取れない人とは｜罰金・執行猶予・取消しから何年で取れるか](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-kyoka-kakkaku-jiyu.html)
 - [古物商許可の費用｜手数料19,000円と、代行を頼む場合の金額](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-kyoka-hiyou-hikaku.html)
 - [中古車販売で古物商許可は必要？自動車商の特殊ルール](https://nishioka-gyosei.github.io/blog/kobutsu/chukosha-kobutsu-tokushu-rule.html)
 - [ネット販売・メルカリ転売で古物商は必要？個人副業の境界線](https://nishioka-gyosei.github.io/blog/kobutsu/mercari-tenbai-kobutsu-hitsuyo.html)
 - [古物商の品目選びで失敗しないために｜13品目の意味と選び方](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-13hinmoku-erabikata.html)
 - [古物商許可を取った後にやること｜標識・帳簿・URL届出](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-kyoka-go-yarukoto.html)
-- [古物商のURL届出とは？ネット販売を始めるときの届出義務【2026年版】](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-url-todokede.html)
+- [古物商のURL届出とは？ネット販売を始めるときの届出義務【2027年版】](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-url-todokede.html)
 - [古物商の変更届は、いつまでに出す？住所・役員・管理者・営業所が変わったときの手続き](https://nishioka-gyosei.github.io/blog/kobutsu/kobutsu-henkou-todoke.html)
 
 ### 道路（道路使用許可・道路占用許可）（6本）
