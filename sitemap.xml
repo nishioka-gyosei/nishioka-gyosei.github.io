@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://nishioka-gyosei.github.io/</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>1.0</priority>
 </url>
 <url>
@@ -82,7 +82,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/fueihou-shoukei.html</loc>
-<lastmod>2026-12-24</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -97,7 +97,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/fueihou.html</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -152,7 +152,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/nagarekawa-kaigyou.html</loc>
-<lastmod>2026-12-24</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -277,7 +277,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/ryoukin.html</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -292,7 +292,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/jirei.html</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.7</priority>
 </url>
 <url>
@@ -302,17 +302,17 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/shinya-eigyou.html</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/girlsbar-concafe.html</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/snack.html</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -332,7 +332,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/koushin-henkou.html</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -1062,7 +1062,7 @@
 </url>
 <url>
 <loc>https://nishioka-gyosei.github.io/nightclub.html</loc>
-<lastmod>2026-12-24</lastmod>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
@@ -1093,6 +1093,11 @@
 <url>
 <loc>https://nishioka-gyosei.github.io/yoru-bukken-check.html</loc>
 <lastmod>2026-12-28</lastmod>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://nishioka-gyosei.github.io/omise-tenken.html</loc>
+<lastmod>2026-12-31</lastmod>
 <priority>0.9</priority>
 </url>
 <url>
