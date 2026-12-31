@@ -138,7 +138,7 @@
 - 土日や夜でも相談できる？ → 受付は9:00〜19:00で土日祝も対応。LINEは24時間受付で、返信はふつう24時間以内。
 - 依頼の流れは？ → LINEか電話で無料相談 → 正式な見積もり → 納得のうえで着手 → 書類の収集・図面や申請書の作成 → 窓口への申請 → 許可証の交付・届出の完了。
 
-## コラム記事一覧（許認可の実務解説・全157本）
+## コラム記事一覧（許認可の実務解説・全158本）
 
 > 広島の許認可・行政手続きについて、広島県警察に13年勤めた行政書士が実務にもとづき解説した記事群。各記事は要点ブロック（この記事の要点）・結論・FAQ・根拠（法令や公的資料）を備える。
 
@@ -333,12 +333,13 @@
 - [お墓は誰が継ぐ？祭祀承継者の決め方と名義変更の手続き](https://nishioka-gyosei.github.io/blog/hakajimai/haka-shoukei-meigi-henkou.html)
 - [広島市で納骨堂を設けるには？墓地埋葬法の経営許可と申請の流れ](https://nishioka-gyosei.github.io/blog/hakajimai/noukotsudou-keiei-kyoka.html)
 
-### 在留資格・帰化（4本）
+### 在留資格・帰化（5本）
 
 - [帰化申請の要件と流れ｜2026年4月からの審査の見直しと広島法務局での相談](https://nishioka-gyosei.github.io/blog/nyukan/kika-shinsei-youken-2026.html)
 - [在留資格の更新・変更の手数料が改定｜2026年10月からの金額と注意点](https://nishioka-gyosei.github.io/blog/nyukan/zairyu-tesuuryou-kaitei-2026.html)
 - [外国人を雇うときの在留カードの確認｜働ける範囲の見分け方と不法就労助長罪](https://nishioka-gyosei.github.io/blog/nyukan/gaikokujin-koyou-zairyu-card-kakunin.html)
 - [永住許可の要件と申請の流れ｜原則10年・公的義務の確認と2027年からの取消し制度](https://nishioka-gyosei.github.io/blog/nyukan/eiju-kyoka-youken.html)
+- [外国人が広島で飲食店を開くとき｜在留資格「経営・管理」の新しい基準と、お店の許可の順番](https://nishioka-gyosei.github.io/blog/nyukan/gaikokujin-inshokuten-kaigyou-keiei-kanri.html)
 
 ### 融資・補助金（創業融資・補助金）（4本）
 
