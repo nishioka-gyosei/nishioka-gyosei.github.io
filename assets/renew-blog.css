@@ -202,3 +202,8 @@ a, button, summary { touch-action: manipulation; }
 .fee-box a.fee-box__line:hover { background: #036b2e; }
 .fee-box a.fee-box__tel { display: inline-flex; align-items: center; min-height: 48px; color: #1d2c45; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 480px) { .fee-box { padding: 24px 16px; } .fee-box a.fee-box__line { width: 100%; } .fee-box__btns { justify-content: center; } }
+
+/* 一番下の事務所名：トップページへのリンク（2026-12） */
+.foot-home { display: inline-block; color: inherit; text-decoration: none; }
+.foot-home:hover, .foot-home:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.foot-home > small:not(#nx-z) { display: block; margin-top: 8px; font-family: var(--font-sans); font-style: normal; font-weight: 500; font-size: 12px; line-height: 1.6; letter-spacing: 0.04em; color: rgba(255,255,255,0.78); }

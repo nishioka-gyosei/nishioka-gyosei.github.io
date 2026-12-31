@@ -511,3 +511,8 @@ tbody > tr > td > .nx-ng:not(#nx-z) { color: #1d2c45 !important; }
 .nx-notice { max-width: 840px; margin: 0 auto 8px; box-sizing: border-box; }
 .nx-notice .nx-precheck__note { margin-bottom: 0; color: var(--sumi); }
 .nx-notice a { color: var(--ai); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 一番下の事務所名：トップページへのリンク（2026-12） */
+.foot-home { display: inline-block; color: inherit; text-decoration: none; }
+.foot-home:hover, .foot-home:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.foot-home > small:not(#nx-z) { display: block; margin-top: 8px; font-family: var(--font-sans); font-style: normal; font-weight: 500; font-size: 12px; line-height: 1.6; letter-spacing: 0.04em; color: rgba(255,255,255,0.78); }

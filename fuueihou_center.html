@@ -594,6 +594,15 @@ img { max-width: 100%; display: block; }
 .s-footer__mark { width: 52px; height: 52px; margin: 0 auto 16px; display: block; }
 .s-footer__wordmark { font-family: var(--font-serif); font-weight: 700; color: #fff; font-size: 14px; }
 .s-footer__wordmark small { display: block; font-family: var(--font-display); color: var(--gold); font-size: 9px; letter-spacing: 0.16em; margin-top: 0; }
+/* スマホ：上の帯の文字が縦に割れないように */
+@media (max-width: 600px) {
+  .s-header { padding: 8px 16px; }
+  .s-nav a:not(.s-nav__cta), .s-brand__en { display: none; }
+  .s-nav__cta, .s-brand__ja { white-space: nowrap; }
+}
+.foot-home { display: inline-block; color: inherit; text-decoration: none; }
+.foot-home:hover, .foot-home:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.s-footer__wordmark .foot-home small { margin-top: 8px; font-family: inherit; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: rgba(255,255,255,0.78); }
 .s-footer p { margin-top: 16px; font-size: 12px; color: rgba(255,255,255,0.5); }
 .s-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 16px; }
 .s-footer__links a { font-size: 11px; color: rgba(255,255,255,0.45); transition: color 0.2s ease; }
@@ -984,7 +993,7 @@ img { max-width: 100%; display: block; }
 
 <!-- HEADER -->
 <header class="s-header">
-  <a href="index.html" class="s-brand">
+  <a href="./" class="s-brand">
     <img src="assets/logo-transparent.png" alt="西岡行政書士事務所のロゴ" aria-hidden="true" class="s-brand__mark">
     <div class="s-brand__txt">
       <div class="s-brand__ja">西岡行政書士事務所</div>
@@ -1264,14 +1273,11 @@ img { max-width: 100%; display: block; }
 <!-- Footer -->
 <footer class="s-footer">
   <img src="assets/logo-transparent.png" alt="西岡行政書士事務所のロゴ" aria-hidden="true" class="s-footer__mark">
-  <div class="s-footer__wordmark">
-    西岡行政書士事務所
-    <small>NISHIOKA GYOSEI SHOSHI OFFICE</small>
-  </div>
+  <div class="s-footer__wordmark"><a class="foot-home" href="./">西岡行政書士事務所<small>広島の行政書士</small></a></div>
   <p>© 西岡行政書士事務所 ｜ 広島県行政書士会所属 ｜ 登録番号 22341036</p>
   <p>広島市中区大手町4-6-22 ｜ TEL: 090-8068-8527 ｜ 9:00–19:00（土日祝対応可）</p>
   <div class="s-footer__links">
-    <a href="index.html">トップ</a>
+    <a href="./">トップ</a>
     <a href="fueihou.html">風営法 詳細</a>
     <a href="shinya-eigyou.html">深夜営業届</a>
     <a href="police.html">警察申請まとめ</a>
