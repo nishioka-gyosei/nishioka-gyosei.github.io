@@ -232,6 +232,9 @@
     {
       "@type": "WebPage",
       "@id": "https://nishioka-gyosei.github.io/ryoukin.html#webpage",
+      "hasPart": {
+        "@id": "https://nishioka-gyosei.github.io/ryoukin.html#faq"
+      },
       "url": "https://nishioka-gyosei.github.io/ryoukin.html",
       "name": "料金一覧｜広島の許認可申請費用｜西岡行政書士事務所",
       "description": "西岡行政書士事務所（広島市中区）の料金一覧です。風営法許可・深夜営業届（77,000円〜）・古物商許可（個人44,000円〜）・建設業許可・会社設立（150,000円〜）・旅館業許可など、広島の許認可申請の報酬と実費を一覧でご確認いただけます。表示は税込。初回相談は無料です。",
@@ -245,7 +248,53 @@
         "@id": "https://nishioka-gyosei.github.io/ryoukin.html#breadcrumb"
       },
       "inLanguage": "ja",
-      "dateModified": "2026-12-31"
+      "dateModified": "2027-01-01"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nishioka-gyosei.github.io/ryoukin.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "表の金額のほかに、かかるお金はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "役所に納める手数料や、住民票などの証明書の取得費が、実費として別にかかります。広島市の外へうかがう場合は、交通費をいただくことがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手数料と報酬を合わせると、いくらになりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "申請の手数料を足した目安は、風営法1号の許可が222,000円〜（報酬198,000円〜と手数料24,000円）、古物商許可が個人で63,000円〜（報酬44,000円〜と手数料19,000円）です。深夜営業の届出は手数料がかからないので、報酬の77,000円〜です。証明書の取得費は別にかかります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「〜」が付いた金額は、いつ決まりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "お店の広さ、図面や書類の量などをうかがって、ご依頼の前にお見積もりでお伝えします。お見積もりのあとにキャンセルしても、費用はかかりません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "いくつかの手続きをまとめて頼むと、安くなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "安くなる組み合わせがあります。飲食店営業許可（55,000円〜）と深夜営業の届出（77,000円〜）は、セットで105,000円〜です。道路使用許可と道路占用許可も、あわせてご依頼いただくと割引があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "相談だけでもお金はかかりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "初回のご相談は無料です。公式LINEかお電話でご連絡ください。"
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -270,6 +319,18 @@
 </script>
 <link rel="stylesheet" href="assets/renew.css">
 <link rel="stylesheet" href="assets/renew-simple.css">
+<style id="fee-faq">
+.fee-points { margin-bottom: 40px; }
+.fee-points p { margin: 8px 0 0; }
+.fee-links { margin-top: 0; }
+.nx-faq-item { border-top: 1px solid var(--line); padding: 24px 0; }
+.nx-faq .nx-faq-item:first-child { border-top: 0; padding-top: 8px; }
+.nx-faq-item:last-child { border-bottom: 1px solid var(--line); }
+.nx-faq-item__q { display: flex; gap: 16px; margin-bottom: 8px; color: var(--ai); line-height: 1.6; }
+.nx-faq-item__q::before { content: "Q."; flex-shrink: 0; }
+.nx-faq-item__a { color: var(--text-mid); }
+.nx-faq-item__a::before { content: "A."; }
+</style>
 <style id="nx-ic-style">.nx-ic--lead{margin-right:8px}.s-btn>.nx-ic--lead,.nx-calendar__note>.nx-ic--lead,.kk-you>.nx-ic--lead,.gbp-link>.nx-ic--lead,.btn-line>.nx-ic--lead,.btn-tel>.nx-ic--lead,.sticky-line>.nx-ic--lead,.sticky-tel>.nx-ic--lead,.btn>.nx-ic--lead,.fab>.nx-ic--lead,.cta-btn>.nx-ic--lead,.filter-btn>.nx-ic--lead,.nk-judge__line>.nx-ic--lead,.end-cta-btn>.nx-ic--lead,.footer-tel-btn>.nx-ic--lead{margin-right:0}.nx-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;flex:none;stroke:currentColor;fill:none}</style>
 <style id="nx-tone">
 .hero-inner > .hero-tag:not(#nx-z) { color: #1d2c45 !important; }
@@ -298,7 +359,7 @@
 </div>
  
 <div class="wrap">
-  <p class="price-lead">報酬はすべて税込です。役所に納める手数料などの実費は、別にかかります。正式な金額は、ご依頼の前にお見積もりでお伝えします。</p>
+  <div class="nx-keypoints fee-points"><div class="nx-keypoints__ttl">要点</div><p>西岡行政書士事務所（広島市中区大手町）の報酬は、風営法1号の許可が198,000円〜、深夜営業の届出が77,000円〜、古物商許可が個人44,000円〜・法人66,000円〜、飲食店営業許可が55,000円〜、建設業許可（新規）が150,000円〜です。報酬はすべて税込で、役所に納める手数料などの実費は別にかかります。正式な金額は、ご依頼の前にお見積もりでお伝えします。</p></div>
 <section class="group">
     <h2 class="group-title">警察署が窓口の申請<span class="badge-police">元警察官が得意</span></h2>
     <table class="price-table">
@@ -440,6 +501,27 @@
     <div class="note-box"><p class="note-ttl">実費の目安</p><ul><li>公証人の手数料・戸籍の手数料などは、内容によって変わります</li></ul></div>
   </section>
 
+<section class="group" id="hiyou-column">
+    <h2 class="group-title">費用をくわしく説明した記事</h2>
+    <div class="lp-links fee-links">
+      <a href="blog/fueihou/fueihou-kyoka-hiyou-souba.html" class="lp-link">風営法の許可の費用 →</a>
+      <a href="blog/shinya/shinya-eigyo-hiyou-souba.html" class="lp-link">深夜営業の届出の費用 →</a>
+      <a href="blog/kobutsu/kobutsu-kyoka-hiyou-hikaku.html" class="lp-link">古物商許可の費用 →</a>
+      <a href="blog/douro/hiroshima-douro-shiyou-kyoka-towa.html" class="lp-link">道路使用許可の費用と取り方 →</a>
+      <a href="blog/keibi/hiroshima-keibigyou-nintei.html" class="lp-link">警備業の認定の費用と流れ →</a>
+      <a href="blog/minpaku/ryokangyo-hiyou-kikan.html" class="lp-link">旅館業の許可の費用と期間 →</a>
+      <a href="blog/inshoku/hiroshima-inshokuten-eigyo-kyoka.html" class="lp-link">飲食店営業許可の手数料と流れ →</a>
+      <a href="blog/shuhan/hiroshima-shurui-hanbai-menkyo-towa.html" class="lp-link">酒類販売業免許の費用と要件 →</a>
+      <a href="blog/kensetsu/hiroshima-kensetsugyou-kyoka-towa.html" class="lp-link">建設業許可の費用と条件 →</a>
+      <a href="blog/sanpai/hiroshima-sanpai-shushu-unpan-kyoka.html" class="lp-link">産廃収集運搬業許可の費用と要件 →</a>
+      <a href="blog/souzoku/kousei-shousho-igon-tesuuryou.html" class="lp-link">公正証書遺言の費用と作り方 →</a>
+      <a href="blog/nyukan/zairyu-tesuuryou-kaitei-2026.html" class="lp-link">在留資格の手数料の改定 →</a>
+    </div>
+  </section>
+<section class="group" id="faq">
+    <h2 class="group-title">料金のよくあるご質問</h2>
+    <div class="nx-faq"><div class="nx-faq-item"><div class="nx-faq-item__q">表の金額のほかに、かかるお金はありますか？</div><div class="nx-faq-item__a"><div>役所に納める手数料や、住民票などの証明書の取得費が、実費として別にかかります。広島市の外へうかがう場合は、交通費をいただくことがあります。</div></div></div><div class="nx-faq-item"><div class="nx-faq-item__q">手数料と報酬を合わせると、いくらになりますか？</div><div class="nx-faq-item__a"><div>申請の手数料を足した目安は、風営法1号の許可が222,000円〜（報酬198,000円〜と手数料24,000円）、古物商許可が個人で63,000円〜（報酬44,000円〜と手数料19,000円）です。深夜営業の届出は手数料がかからないので、報酬の77,000円〜です。証明書の取得費は別にかかります。</div></div></div><div class="nx-faq-item"><div class="nx-faq-item__q">「〜」が付いた金額は、いつ決まりますか？</div><div class="nx-faq-item__a"><div>お店の広さ、図面や書類の量などをうかがって、ご依頼の前にお見積もりでお伝えします。お見積もりのあとにキャンセルしても、費用はかかりません。</div></div></div><div class="nx-faq-item"><div class="nx-faq-item__q">いくつかの手続きをまとめて頼むと、安くなりますか？</div><div class="nx-faq-item__a"><div>安くなる組み合わせがあります。飲食店営業許可（55,000円〜）と深夜営業の届出（77,000円〜）は、セットで105,000円〜です。道路使用許可と道路占用許可も、あわせてご依頼いただくと割引があります。</div></div></div><div class="nx-faq-item"><div class="nx-faq-item__q">相談だけでもお金はかかりますか？</div><div class="nx-faq-item__a"><div>初回のご相談は無料です。公式LINEかお電話でご連絡ください。</div></div></div></div>
+  </section>
   <!-- フリーダイヤルCTA -->
   <div class="free-box" id="contact">
     <div class="free-title">見積もりは無料です。まず相談してください。</div>
